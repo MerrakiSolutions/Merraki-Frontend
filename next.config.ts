@@ -232,7 +232,7 @@ const nextConfig: NextConfig = {
         destination: "/book-consultation",
         permanent: true,
       },
-      // Templates shop and calculators are hidden for now (Dec 2026); remove these to bring them back
+      // Templates shop is hidden for now (Dec 2026); remove these to bring them back
       {
         source: "/templates",
         destination: "/",
@@ -245,16 +245,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/TemplatesCalculators",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/calculators",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/calculators/:path*",
         destination: "/",
         permanent: false,
       },

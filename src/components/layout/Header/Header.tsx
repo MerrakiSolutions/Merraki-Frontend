@@ -46,6 +46,7 @@ export const NAV_LINKS: NavLink[] = [
   {
     label: "Resources",
     children: [
+      { label: "Calculators", href: "/calculators" },
       { label: "Founder's Test", href: "/founder-test" },
     ],
   },

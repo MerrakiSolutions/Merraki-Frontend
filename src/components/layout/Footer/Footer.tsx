@@ -56,6 +56,7 @@ const FOOTER_LINKS = {
     { label: "Virtual CFO", href: "/VirtualCFO" },
   ],
   Resources: [
+    { label: "Calculators", href: "/calculators" },
     { label: "Founder Test", href: "/founder-test" },
     { label: "Blogs", href: "/blog" },
   ],
