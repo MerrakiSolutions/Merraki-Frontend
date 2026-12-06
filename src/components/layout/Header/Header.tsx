@@ -5,11 +5,9 @@ import { Box, IconButton, Drawer, Collapse } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { ShoppingCart as CartIcon } from "@mui/icons-material";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MerrakiTextLogoAnimated } from "@/components/ui/Merrakitextlogo";
-import { useCartTotalItems, useCartActions } from "@/lib/stores/useCartStore";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 
@@ -43,14 +41,11 @@ export const NAV_LINKS: NavLink[] = [
       { label: "Valuation", href: "/Valuation" },
       { label: "Pitch Decks", href: "/PitchDeck" },
       { label: "Data Analysis", href: "/DataAnalysis" },
-      { label: "Templates & Calculators", href: "/TemplatesCalculators" },
     ],
   },
   {
     label: "Resources",
     children: [
-      { label: "Templates", href: "/templates" },
-      { label: "Calculators", href: "/calculators" },
       { label: "Founder's Test", href: "/founder-test" },
     ],
   },
@@ -63,10 +58,6 @@ export const NAV_LINKS: NavLink[] = [
 
 export function Header() {
   const pathname = usePathname();
-
-  // Cart — connected to real store
-  const totalItems = useCartTotalItems();
-  const { openCart } = useCartActions();
 
   // Scroll hide
   const [visible, setVisible] = useState(true);
@@ -246,65 +237,6 @@ export function Header() {
 
           {/* Right side */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            {/* Cart button — connected to store */}
-            <Box
-              component="button"
-              onClick={openCart}
-              aria-label={`Open cart (${totalItems} items)`}
-              sx={{
-                position: "relative",
-                width: 38,
-                height: 38,
-                borderRadius: "9px",
-                border: `1px solid ${T.border}`,
-                background: "transparent",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                transition: "background 0.15s, border-color 0.15s",
-                "&:hover": {
-                  background: "rgba(37,57,87,0.05)",
-                  borderColor: T.borderMid,
-                },
-              }}
-            >
-              <CartIcon sx={{ fontSize: "1.1rem", color: T.ink }} />
-
-              {/* Badge — brand ink color, only shown when items > 0 */}
-              {totalItems > 0 && (
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: -5,
-                    right: -5,
-                    minWidth: 16,
-                    height: 16,
-                    px: "3px",
-                    borderRadius: "100px",
-                    background: T.ink,          // brand #253957, NOT blue
-                    border: `1.5px solid ${T.bg}`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Box
-                    component="span"
-                    sx={{
-                      fontFamily: SANS,
-                      fontSize: "0.55rem",
-                      fontWeight: 700,
-                      color: "#fff",
-                      lineHeight: 1,
-                    }}
-                  >
-                    {totalItems > 99 ? "99+" : totalItems}
-                  </Box>
-                </Box>
-              )}
-            </Box>
-
             {/* Contact CTA */}
             <Link href="/book-consultation" style={{ textDecoration: "none" }}>
               <Box

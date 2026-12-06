@@ -232,6 +232,47 @@ const nextConfig: NextConfig = {
         destination: "/book-consultation",
         permanent: true,
       },
+      // Templates shop and calculators are hidden for now (Dec 2026); remove these to bring them back
+      {
+        source: "/templates",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/templates/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/TemplatesCalculators",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/calculators",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/calculators/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/checkout",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/checkout/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/order-tracking",
+        destination: "/",
+        permanent: false,
+      },
     ];
   },
 

@@ -12,18 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/templates`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
-      url: `${BASE_URL}/calculators`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
       url: `${BASE_URL}/founder-test`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -46,12 +34,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/order-tracking`,
-      lastModified: new Date(),
-      changeFrequency: "never",
-      priority: 0.5,
     },
   ];
 

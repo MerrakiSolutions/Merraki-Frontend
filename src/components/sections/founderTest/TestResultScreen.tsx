@@ -18,7 +18,6 @@ import { motion, useInView } from "framer-motion";
 import type { TestResult } from "@/lib/hooks/useFounderTestEngine";
 import { generateFounderTestPdf } from "@/lib/generateFounderTestPdf";
 import { notifyLead } from "@/lib/notifyLead";
-import Link from "next/link";
 
 /* ── Tokens ─────────────────────────────────────── */
 const T = {
@@ -932,95 +931,6 @@ export function TestResultsScreen({ result, contact }: Props) {
           </Box>
         </Section>
 
-        {/* ── TEMPLATES UPSELL ── */}
-        <Section delay={0.36}>
-          <Box
-            sx={{
-              background: T.white,
-              borderRadius: "10px",
-              border: `1px solid ${T.border}`,
-              p: { xs: 3, md: 4 },
-              mb: 3,
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" },
-              alignItems: { md: "center" },
-              justifyContent: "space-between",
-              gap: 3,
-            }}
-          >
-            <Box>
-              <Typography
-                sx={{
-                  fontFamily: MONO,
-                  fontSize: "0.5rem",
-                  letterSpacing: "0.16em",
-                  color: T.inkFaint,
-                  textTransform: "uppercase",
-                  mb: 1,
-                }}
-              >
-                While you're here
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: SANS,
-                  fontWeight: 700,
-                  fontSize: "1.125rem",
-                  color: T.ink,
-                  letterSpacing: "-0.02em",
-                  mb: 0.5,
-                }}
-              >
-                The exact templates top founders use to track finances
-              </Typography>
-              <Typography
-                sx={{
-                  fontFamily: SANS,
-                  fontSize: "0.875rem",
-                  color: T.inkMuted,
-                  lineHeight: 1.6,
-                }}
-              >
-                Burn rate tracker · Cash runway model · Break-even calculator ·
-                Investor-ready P&L — all pre-built.
-              </Typography>
-            </Box>
-            <motion.div
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              style={{ flexShrink: 0 }}
-            >
-              <Box
-                component={Link}
-                href="/templates"
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 1.25,
-                  px: 2.5,
-                  py: "12px",
-                  borderRadius: "8px",
-                  background: T.btn,
-                  textDecoration: "none",
-                  boxShadow: T.btnShadow,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontFamily: SANS,
-                    fontWeight: 700,
-                    fontSize: "0.9rem",
-                    color: T.white,
-                  }}
-                >
-                  See All Templates
-                </Typography>
-                <ArrowIcon sx={{ fontSize: "0.9rem", color: T.white }} />
-              </Box>
-            </motion.div>
-          </Box>
-        </Section>
 
         {/* ── CONSULTATION CTA ── */}
         <Section delay={0.42}>

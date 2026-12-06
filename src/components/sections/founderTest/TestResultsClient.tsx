@@ -3,7 +3,6 @@
 import { Box, Container, Typography } from "@mui/material";
 import {
   CalendarMonth as CalendlyIcon,
-  GridView as TemplatesIcon,
 } from "@mui/icons-material";
 import {
   RadarChart,
@@ -14,7 +13,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import type {
   TestResult,
   PersonalityType,
@@ -752,44 +750,6 @@ export function TestResultsClient({ result }: Props) {
                       }}
                     >
                       Book Free Consultation
-                    </Typography>
-                  </Box>
-                </motion.div>
-                <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  <Box
-                    component={Link}
-                    href="/templates"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 1.25,
-                      px: 2.5,
-                      py: "12px",
-                      borderRadius: "8px",
-                      border: `1px solid ${T.darkBorder}`,
-                      textDecoration: "none",
-                      transition: "border-color 0.15s, background 0.15s",
-                      "&:hover": {
-                        borderColor: "rgba(255,255,255,0.22)",
-                        background: "rgba(255,255,255,0.04)",
-                      },
-                    }}
-                  >
-                    <TemplatesIcon
-                      sx={{ fontSize: "0.95rem", color: T.darkMuted }}
-                    />
-                    <Typography
-                      sx={{
-                        fontFamily: SANS,
-                        fontWeight: 600,
-                        fontSize: "0.9375rem",
-                        color: T.darkMuted,
-                      }}
-                    >
-                      Explore Templates
                     </Typography>
                   </Box>
                 </motion.div>

@@ -147,7 +147,7 @@ export default function NotFound() {
               <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
                 <Button
                   component={Link}
-                  href="/templates"
+                  href="/book-consultation"
                   endIcon={<ArrowIcon />}
                   sx={{
                     textTransform: "none",
@@ -164,7 +164,7 @@ export default function NotFound() {
                     },
                   }}
                 >
-                  Explore
+                  Book a call
                 </Button>
               </motion.div>
             </Box>

@@ -61,14 +61,6 @@ const SERVICES = [
     tags: ["Analytics", "Dashboards", "Insights"],
     img: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1775502177/data_ghlvfb.jpg",
   },
-  {
-    num: "06",
-    title: "Templates & Calculators",
-    href: "/TemplatesCalculators",
-    desc: "Save time and make faster decisions with our financial templates and calculators, designed for simplicity and accuracy. From pricing models and breakeven analysis to financial planning tools, our plug-and-play resources help you get instant clarity without building everything from scratch. Perfect for founders, operators, and teams who need reliable tools - quickly. Because sometimes, the smartest solution is the simplest one.",
-    tags: ["Templates", "Calculators", "Tools"],
-    img: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1775502176/t_c_dyxssr.jpg",
-  },
 ];
 
 export default function ServicesPage() {

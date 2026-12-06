@@ -53,15 +53,11 @@ const FOOTER_LINKS = {
     { label: "Valuation", href: "/Valuation" },
     { label: "Pitch Decks", href: "/PitchDeck" },
     { label: "Data Analysis & Visualization", href: "/DataAnalysis" },
-    { label: "Templates & Calculators", href: "/TemplatesCalculators" },
     { label: "Virtual CFO", href: "/VirtualCFO" },
   ],
   Resources: [
-    { label: "Templates", href: "/templates" },
-    { label: "Calculators", href: "/calculators" },
     { label: "Founder Test", href: "/founder-test" },
     { label: "Blogs", href: "/blog" },
-    { label: "Order Tracking", href: "/order-tracking" },
   ],
   Company: [
     { label: "About Us", href: "/about" },
