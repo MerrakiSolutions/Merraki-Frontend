@@ -159,17 +159,7 @@ export function AboutPageClient() {
               md: 580,
             },
 
-            borderRadius: {
-              xs: "12px",
-              sm: "16px",
-              md: "20px",
-            },
-
             overflow: "hidden",
-            boxShadow: {
-              xs: "0 10px 30px rgba(0,0,0,0.07)",
-              md: "0 20px 60px rgba(0,0,0,0.08)",
-            },
 
             display: "flex",
             alignItems: "center",
@@ -181,7 +171,6 @@ export function AboutPageClient() {
             sx={{
               position: "absolute",
               inset: 0,
-              background: "#ffffff",
               "@media (prefers-reduced-motion: reduce)": { "& *": { animation: "none !important" } },
             }}
           >
@@ -241,16 +230,6 @@ export function AboutPageClient() {
                 <circle cx="1500" cy="160" r="7" fill="#2f7a5b" />
               </Box>
             </Box>
-            <Box
-              sx={{
-                position: "absolute",
-                inset: 0,
-                background: {
-                  xs: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 55%)",
-                  md: "linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 50%)",
-                },
-              }}
-            />
           </Box>
 
           {/* HERO CONTENT */}
