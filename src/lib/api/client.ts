@@ -63,6 +63,8 @@ export async function apiFetch<T>(
         headers: {
             "Content-Type": "application/json",
         },
+        // Don't let a slow API stall page builds
+        signal: AbortSignal.timeout(10_000),
     });
 
     if (!res.ok) {
