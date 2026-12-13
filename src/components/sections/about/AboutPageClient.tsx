@@ -181,7 +181,7 @@ export function AboutPageClient() {
             sx={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(160deg, #1b2b42 0%, #253957 55%, #2e4a6b 100%)",
+              background: "#ffffff",
               "@media (prefers-reduced-motion: reduce)": { "& *": { animation: "none !important" } },
             }}
           >
@@ -193,11 +193,11 @@ export function AboutPageClient() {
             >
               <defs>
                 <pattern id="about-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                  <path d="M80 0 L0 0 0 80" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={1} />
+                  <path d="M80 0 L0 0 0 80" fill="none" stroke="rgba(37,57,87,0.06)" strokeWidth={1} />
                 </pattern>
               </defs>
               <rect width="1600" height="600" fill="url(#about-grid)" />
-              <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(255,255,255,0.18)" strokeWidth={1} />
+              <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(37,57,87,0.18)" strokeWidth={1} />
               {BARS.map(([x, h], i) => (
                 <Box
                   component="rect"
@@ -207,7 +207,7 @@ export function AboutPageClient() {
                   width={52}
                   height={h}
                   rx={6}
-                  fill={i === BARS.length - 1 ? "rgba(143,207,176,0.55)" : "rgba(255,255,255,0.09)"}
+                  fill={i === BARS.length - 1 ? "#2f7a5b" : "#e6ebf2"}
                   sx={{
                     transformOrigin: `${x}px 520px`,
                     animation: `${rise} 0.9s cubic-bezier(.2,.8,.2,1) ${0.2 + i * 0.12}s both`,
@@ -218,7 +218,7 @@ export function AboutPageClient() {
                 component="path"
                 d="M60 470 C220 455 360 440 520 420 S760 390 860 370 S1020 345 1100 300 S1260 262 1340 250 S1460 200 1500 160"
                 fill="none"
-                stroke="#8FCFB0"
+                stroke="#2f7a5b"
                 strokeWidth={3}
                 strokeLinecap="round"
                 strokeDasharray="2000"
@@ -231,7 +231,7 @@ export function AboutPageClient() {
                   cx={x}
                   cy={y}
                   r={5}
-                  fill="#8FCFB0"
+                  fill="#2f7a5b"
                   sx={{ transformOrigin: `${x}px ${y}px`, animation: `${pop} 0.4s ease-out ${2 + i * 0.6}s both` }}
                 />
               ))}
@@ -241,10 +241,10 @@ export function AboutPageClient() {
                   cx={1500}
                   cy={160}
                   r={16}
-                  fill="rgba(143,207,176,0.25)"
+                  fill="rgba(47,122,91,0.18)"
                   sx={{ animation: `${breathe} 2.8s ease-in-out 4.6s infinite` }}
                 />
-                <circle cx="1500" cy="160" r="7" fill="#8FCFB0" />
+                <circle cx="1500" cy="160" r="7" fill="#2f7a5b" />
               </Box>
             </Box>
             <Box
@@ -252,8 +252,8 @@ export function AboutPageClient() {
                 position: "absolute",
                 inset: 0,
                 background: {
-                  xs: "linear-gradient(180deg, rgba(23,37,56,0.55) 0%, rgba(23,37,56,0) 55%)",
-                  md: "linear-gradient(90deg, rgba(23,37,56,0.65) 0%, rgba(23,37,56,0) 55%)",
+                  xs: "linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 55%)",
+                  md: "linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 50%)",
                 },
               }}
             />
@@ -288,7 +288,7 @@ export function AboutPageClient() {
                   xs: 1.15,
                   md: 1.15,
                 },
-                color: "#fff",
+                color: "#1b2b42",
                 textAlign: "left",
                 mb: {
                   xs: 1.5,
@@ -317,7 +317,7 @@ export function AboutPageClient() {
                   md: "1.02rem",
                   lg: "1.05rem",
                 },
-                color: "rgba(255,255,255,0.94)",
+                color: "#3a4652",
                 lineHeight: {
                   xs: 1.6,
                   sm: 1.65,
