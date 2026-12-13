@@ -200,34 +200,7 @@ export function BlogPostClient({ post }: Props) {
 
       {/* ── Article ────────────────────────────────────────────── */}
       <Box sx={{ pt: { xs: "56px", md: "60px" } }}>
-        {/* Cover image */}
-        {post.coverImage && (
-          <Box
-            sx={{
-              width: "100%",
-              maxHeight: { xs: 260, md: 500 },
-              overflow: "hidden",
-            }}
-          >
-            <motion.div
-              initial={{ scale: 1.05, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              <Box
-                component="img"
-                src={post.coverImage}
-                alt={post.title}
-                sx={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
-            </motion.div>
-          </Box>
-        )}
+        {/* Cover image is used on blog cards and link previews, not at the top of the article */}
 
         {/* Article header */}
         <Container maxWidth="sm" sx={{ pt: { xs: 5, md: 7 } }}>
