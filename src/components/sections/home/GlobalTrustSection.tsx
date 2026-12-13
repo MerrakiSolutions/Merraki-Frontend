@@ -210,7 +210,7 @@ export default function GlobalTrustSection() {
             fontSize: { xs: "1rem", md: "1.35rem" },
           }}
         >
-          Merraki has helped 300+ founders with their financial decisions
+          Merraki has helped 50+ founders across 10+ countries with their financial decisions
         </Typography>
 
         <Box sx={{ height: { xs: 32, md: 48 } }} />

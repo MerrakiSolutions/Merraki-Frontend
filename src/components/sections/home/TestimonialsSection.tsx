@@ -281,7 +281,7 @@ export function TestimonialsSection() {
             },
           }}
         >
-          Real leaders share how they crushed dead-end leads
+          Founders share what changed once their numbers were clear
         </Typography>
 
         {/* ================= AVATARS ================= */}

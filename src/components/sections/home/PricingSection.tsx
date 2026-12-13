@@ -348,7 +348,7 @@ export function PricingSection() {
             },
           }}
         >
-          OUR PlANS →
+          OUR PLANS →
         </Button>
       </Box>
     </Box>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Box, Typography } from "@mui/material";
-import { ArrowForward as ArrowIcon, AccessTime as TimeIcon, PictureAsPdf as PdfIcon, Star as StarIcon, Psychology as BrainIcon } from "@mui/icons-material";
+import { ArrowForward as ArrowIcon, AccessTime as TimeIcon, PictureAsPdf as PdfIcon, Psychology as BrainIcon } from "@mui/icons-material";
 import { motion } from "framer-motion";
 
 const T = {
@@ -205,7 +205,6 @@ export function TestIntroScreen({ isLoading, isError, totalQuestions, onStart }:
             {[
               { icon: <TimeIcon sx={{ fontSize: "0.875rem" }} />,  label: "5 minutes"       },
               { icon: <PdfIcon  sx={{ fontSize: "0.875rem" }} />,  label: "Free PDF report" },
-              { icon: <StarIcon sx={{ fontSize: "0.875rem" }} />,  label: "15,000+ taken"   },
             ].map((item) => (
               <Box key={item.label} sx={{ display: "flex", alignItems: "center", gap: 0.625 }}>
                 <Box sx={{ color: T.faint }}>{item.icon}</Box>

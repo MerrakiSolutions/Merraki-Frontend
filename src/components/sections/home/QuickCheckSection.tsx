@@ -54,7 +54,7 @@ export function QuickCheckSection() {
           letterSpacing: "-0.5px",
         }}
       >
-        Where your business is right now?
+        Where is your business right now?
       </Typography>
 
       {/* SUBTEXT */}
