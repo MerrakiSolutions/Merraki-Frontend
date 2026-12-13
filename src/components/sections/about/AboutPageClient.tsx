@@ -263,8 +263,7 @@ export function AboutPageClient() {
           <Box
             sx={{
               position: "absolute",
-              top: { xs: 40, sm: 56, md: "50%" },
-              transform: { md: "translateY(-50%)" },
+              top: { xs: 40, sm: 56, md: 88, lg: 104 },
               left: { xs: 20, sm: 40, md: 72, lg: 96 },
               right: { xs: 20, sm: "auto" },
               zIndex: 2,
