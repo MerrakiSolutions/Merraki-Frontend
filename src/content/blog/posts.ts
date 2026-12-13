@@ -21,6 +21,103 @@ const cat = (slug: string) => {
 
 export const LOCAL_POSTS: BlogPostForPage[] = [
   {
+    id: "local-profit-per-order",
+    slug: "profit-per-order",
+    title: "Profit Per Order: What's Really Left After Every Sale",
+    excerpt:
+      "Revenue is growing but the bank balance isn't. Here is how to work out what each order actually leaves you after discounts, product cost, shipping, fees, returns and ads.",
+    coverImage: "/blog/profit-per-order-cover.png",
+    category: cat("ecommerce"),
+    tags: ["Profit per order", "Unit economics", "Ecommerce", "Daily P&L"],
+    readingTime: 6,
+    publishedAt: "2026-12-13T19:00:00.000Z",
+    createdAt: "2026-12-13T19:00:00.000Z",
+    seoTitle: "Profit Per Order: How to Calculate It for Your Ecommerce Brand",
+    seoDescription:
+      "Work out your real profit per order after discounts, COGS, shipping, fees, returns and ad spend, with a worked example and a simple weekly routine.",
+    author: AUTHOR,
+    content: `
+<p>A lot of ecommerce founders have the same complaint: sales are up, the dashboard looks great, and yet there never seems to be any cash in the bank. Usually the reason is simple. Nobody has worked out what a single order actually leaves behind.</p>
+
+<p>Revenue tells you how much came in. <strong>Profit per order</strong> tells you how much you get to keep. Until you know that number, growing faster can make things worse, not better.</p>
+
+<h2>What goes into profit per order</h2>
+
+<p>Start with what the customer paid and take away every cost that comes with that order:</p>
+
+<ul>
+<li><strong>Discounts</strong> from codes, bundles and free gifts</li>
+<li><strong>Product cost (COGS)</strong>, including inbound freight and duties if you import</li>
+<li><strong>Shipping and packaging</strong> to the customer</li>
+<li><strong>Payment and platform fees</strong>, such as Shopify, Stripe, PayPal or marketplace commissions</li>
+<li><strong>Returns and refunds</strong>, as an average cost per order</li>
+<li><strong>Ad spend per order</strong>, meaning total marketing spend divided by total orders</li>
+</ul>
+
+<p>What is left is your profit per order before fixed costs like salaries, rent and software.</p>
+
+<h2>A worked example</h2>
+
+<p>Take an activewear brand with an average order of $80. These figures are assumptions for illustration, so swap in your own:</p>
+
+<p><img src="/blog/profit-per-order-waterfall.png" alt="Waterfall chart showing an $80 order reduced by discount, product cost, shipping, fees, returns and ads to $11.80 profit" style="width:100%;height:auto" /></p>
+
+<ul>
+<li>Discount: $6</li>
+<li>Product cost: $24</li>
+<li>Shipping and packaging: $9</li>
+<li>Payment and platform fees (about 3%): $2.20</li>
+<li>Returns and refunds: $5</li>
+<li>Ad spend per order: $22</li>
+</ul>
+
+<p>That leaves about <strong>$11.80</strong> per order, roughly <strong>15%</strong> of the order value. Out of an $80 sale, less than $12 is actually yours.</p>
+
+<h2>Why the bank balance doesn't match the dashboard</h2>
+
+<p>Now add fixed costs. Say the brand spends $15,000 a month on salaries, rent, software and agencies, and ships 1,000 orders a month. That is $15 of fixed cost for every order.</p>
+
+<p>So each order leaves $11.80, but needs $15 to cover the overheads. The brand is losing around $3 on every order, and more orders at the same economics just mean bigger monthly losses. Revenue goes up, cash goes down.</p>
+
+<p>The fix is rarely "sell more". It is usually one of these:</p>
+
+<ul>
+<li>Raise the average order value with bundles or a free-shipping threshold</li>
+<li>Cut discounting that isn't bringing in new customers</li>
+<li>Renegotiate product or shipping costs</li>
+<li>Bring ad spend per order down by fixing weak campaigns</li>
+<li>Get more repeat orders, which come with little or no ad cost</li>
+</ul>
+
+<h2>Track it daily, not quarterly</h2>
+
+<p>Most brands only see these numbers when the accountant closes the books, weeks after the money is gone. By then a bad promotion or an expensive campaign has already done its damage.</p>
+
+<p>A <strong>daily P&amp;L</strong> fixes that. It pulls orders from your store and marketplaces, matches them to product costs, shipping, fees and ad spend, and shows profit per order for each day and each channel. When a discount code or a campaign starts losing money, you see it the next morning instead of next quarter.</p>
+
+<h2>Common mistakes</h2>
+
+<ul>
+<li><strong>Using one average for every product.</strong> A hero product and a low-margin add-on can have completely different profit per order.</li>
+<li><strong>Forgetting discounts.</strong> Discount codes quietly eat a big share of margin, especially during sale periods.</li>
+<li><strong>Counting returns too late.</strong> Returns land weeks after the sale, so the original day looks better than it really was.</li>
+<li><strong>Taking ad platform numbers at face value.</strong> Use your total ad spend divided by your total orders, not what each platform claims.</li>
+</ul>
+
+<h2>What to do this week</h2>
+
+<ol>
+<li>Take last month's total revenue, discounts, product cost, shipping, fees, refunds and ad spend.</li>
+<li>Divide each by the number of orders to get your cost per order.</li>
+<li>Subtract them from your average order value to get profit per order, then compare it with your fixed costs per order.</li>
+</ol>
+
+<p>If profit per order doesn't cover fixed costs per order, that is the first thing to fix before you spend more on growth.</p>
+
+<p><em>Want to check your own margins? Try our <a href="/calculators">free calculators</a>, or <a href="/book-consultation">book a call</a> and we will help you set up a daily P&amp;L for your brand.</em></p>
+`,
+  },
+  {
     id: "local-break-even-roas",
     slug: "break-even-roas",
     title: "Break-Even ROAS: The Number to Know Before You Scale Ads",
