@@ -1,5 +1,6 @@
 import { apiFetch, ApiList, ApiSuccess } from "./client"
 import { tiptapToHtml, estimateReadingTime } from "../tiptap-to-html"
+import { LOCAL_POSTS, LOCAL_CATEGORIES } from "@/content/blog/posts"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -122,36 +123,57 @@ export async function getBlogPosts(params?: BlogListParams): Promise<{
     posts: BlogPostForCard[]
     pagination: ApiList<BlogPostSummary>["pagination"]
 }> {
-    const [postsRes, categoriesRes] = await Promise.all([
-        apiFetch<ApiList<BlogPostSummary>>("/blog/posts", {
-            revalidate: 60,
-            tags: ["blog-posts"],
-            params: {
-                page: params?.page ?? 1,
-                limit: params?.limit ?? 12,
-                search: params?.search,
-                category: params?.category,
-                tag: params?.tag,
-                sort: params?.sort ?? "newest",
-            },
-        }),
-        apiFetch<ApiSuccess<BlogCategory[]>>("/blog/categories", {
-            revalidate: 300,
-            tags: ["blog-categories"],
-        }),
-    ])
+    const page = params?.page ?? 1
+    const limit = params?.limit ?? 12
 
-    const categories = categoriesRes.data ?? []
+    // Posts from the admin panel (skipped quietly if the API is down)
+    let apiPosts: BlogPostForCard[] = []
+    try {
+        const [postsRes, categoriesRes] = await Promise.all([
+            apiFetch<ApiList<BlogPostSummary>>("/blog/posts", {
+                revalidate: 60,
+                tags: ["blog-posts"],
+                params: { page: 1, limit: 100, sort: "newest" },
+            }),
+            apiFetch<ApiSuccess<BlogCategory[]>>("/blog/categories", {
+                revalidate: 300,
+                tags: ["blog-categories"],
+            }),
+        ])
+        apiPosts = postsRes.data.map((p) => adaptPostToCard(p, categoriesRes.data ?? []))
+    } catch {
+        apiPosts = []
+    }
 
+    // Posts stored in the website itself, plus API posts with a different slug
+    const localSlugs = new Set(LOCAL_POSTS.map((p) => p.slug))
+    let all: BlogPostForCard[] = [
+        ...LOCAL_POSTS.map(({ content: _c, seoTitle: _t, seoDescription: _d, author: _a, ...card }) => card),
+        ...apiPosts.filter((p) => !localSlugs.has(p.slug)),
+    ]
+
+    if (params?.category) all = all.filter((p) => p.category?.slug === params.category)
+    if (params?.tag) all = all.filter((p) => p.tags.some((t) => t.toLowerCase() === params.tag!.toLowerCase()))
+    if (params?.search) {
+        const q = params.search.toLowerCase()
+        all = all.filter((p) => `${p.title} ${p.excerpt ?? ""} ${p.tags.join(" ")}`.toLowerCase().includes(q))
+    }
+    const time = (p: BlogPostForCard) => new Date(p.publishedAt ?? p.createdAt).getTime()
+    all.sort((a, b) => (params?.sort === "oldest" ? time(a) - time(b) : time(b) - time(a)))
+
+    const total = all.length
+    const totalPages = Math.max(1, Math.ceil(total / limit))
     return {
-        posts: postsRes.data.map((p) => adaptPostToCard(p, categories)),
-        pagination: postsRes.pagination,
+        posts: all.slice((page - 1) * limit, page * limit),
+        pagination: { page, limit, total, totalPages, hasNext: page < totalPages, hasPrev: page > 1 },
     }
 }
 
 export async function getBlogPostBySlug(
     slug: string
 ): Promise<BlogPostForPage | null> {
+    const local = LOCAL_POSTS.find((p) => p.slug === slug)
+    if (local) return local
     try {
         const res = await apiFetch<ApiSuccess<BlogPostFull>>(
             `/blog/posts/${slug}`,
@@ -172,8 +194,9 @@ export async function getBlogCategories(): Promise<BlogCategory[]> {
             revalidate: 300,
             tags: ["blog-categories"],
         })
-        return res.data
+        const apiCats = res.data ?? []
+        return [...LOCAL_CATEGORIES, ...apiCats.filter((c) => !LOCAL_CATEGORIES.some((l) => l.slug === c.slug))]
     } catch {
-        return []
+        return LOCAL_CATEGORIES
     }
 }

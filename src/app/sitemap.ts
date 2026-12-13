@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { LOCAL_POSTS } from "@/content/blog/posts";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "https://merrakisolutions.com";
@@ -43,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return staticRoutes;
+  const blogRoutes: MetadataRoute.Sitemap = LOCAL_POSTS.map((p) => ({
+    url: `${BASE_URL}/blog/${p.slug}`,
+    lastModified: new Date(p.publishedAt ?? p.createdAt),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...blogRoutes];
 }
