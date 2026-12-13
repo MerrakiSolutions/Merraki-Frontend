@@ -307,7 +307,7 @@ export default function CareersPageClient({ roles }: { roles: JobListing[] }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE }}
             >
-              <Typography
+              <Typography component="h1"
                 sx={{
                   fontFamily: SANS,
                   fontWeight: 800,

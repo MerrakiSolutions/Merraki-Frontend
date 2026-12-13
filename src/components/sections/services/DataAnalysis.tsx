@@ -44,7 +44,7 @@ export default function DataAnalysisSection() {
             transition={{ duration: 0.7, ease: EASE }}
             viewport={{ once: true }}
           >
-            <Typography
+            <Typography component="h1"
               sx={{
                 fontFamily: SANS,
                 fontWeight: 800,

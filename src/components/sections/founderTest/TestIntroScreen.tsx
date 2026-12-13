@@ -99,7 +99,7 @@ export function TestIntroScreen({ isLoading, isError, totalQuestions, onStart }:
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
         >
-          <Typography sx={{
+          <Typography component="h1" sx={{
             fontFamily: SANS,
             fontWeight: 800,
             fontSize: { xs: "2.5rem", sm: "3.5rem", md: "4.5rem" },

@@ -55,7 +55,9 @@ export function HeroSection() {
           }}
         >
           <Box maxWidth={750}>
+            <Box component="h1" sx={{ m: 0, font: "inherit" }}>
             <Typography
+              component="span"
               sx={{
                 fontFamily: SANS,
                 fontWeight: 400,
@@ -63,6 +65,7 @@ export function HeroSection() {
                 lineHeight: 1.05,
                 letterSpacing: "-0.5px",
                 color: "#253957",
+                display: "block",
                 mt: { xs: -2, sm: -3, md: -5 }, // ✅ safer spacing
               }}
             >
@@ -74,6 +77,7 @@ export function HeroSection() {
             </Typography>
 
             <Typography
+              component="span"
               sx={{
                 fontFamily: SANS,
                 fontWeight: 400,
@@ -81,6 +85,7 @@ export function HeroSection() {
                 lineHeight: 1.05,
                 letterSpacing: "-0.5px",
                 color: "#253957",
+                display: "block",
                 mb: 2,
               }}
             >
@@ -89,6 +94,7 @@ export function HeroSection() {
                 UPWARD
               </Box>
             </Typography>
+            </Box>
 
             <Typography
               sx={{

@@ -164,7 +164,7 @@ export default function ServicesPage() {
             }}
           >
             {/* Line 1: "Stuck in your finances?" — mixed weight */}
-            <Typography
+            <Typography component="h1"
               sx={{
                 fontFamily: SANS,
                 fontSize: { xs: "1.9rem", md: "3rem" },

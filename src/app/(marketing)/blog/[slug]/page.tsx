@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlogPostBySlug(slug);
 
   if (!post) {
-    return { title: "Post Not Found MerrakiSolutions" };
+    return { title: "Post not found" };
   }
 
   return {
-    title: post.seoTitle ?? `${post.title} — MerrakiSolutions`,
+    title: post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.excerpt ?? "",
     openGraph: {
       title: post.seoTitle ?? post.title,

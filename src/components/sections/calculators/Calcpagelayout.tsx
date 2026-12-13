@@ -124,7 +124,7 @@ export function CalcPageLayout({
                     flexShrink: 0,
                   }}
                 />
-                <Typography
+                <Typography component="h1"
                   sx={{
                     fontFamily: SANS,
                     fontWeight: 800,

@@ -3,8 +3,8 @@ import { getBlogPosts, getBlogCategories } from "@/lib/api/blog";
 import { BlogPageClient } from "@/components/sections/blog/BlogPageClient";
 
 export const metadata: Metadata = {
-  title: "Blogs MerrakiSolutions",
-  description: "Insights and guides for founders.",
+  title: "Blog: Finance Guides for Ecommerce and SaaS Founders",
+  description: "Practical finance guides for ecommerce, D2C and SaaS founders: unit economics, ROAS, profit per order, cash and fundraising.",
 };
 
 // Revalidate every 60 seconds (ISR)

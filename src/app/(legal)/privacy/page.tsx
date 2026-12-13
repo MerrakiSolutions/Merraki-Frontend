@@ -31,7 +31,7 @@ const PrivacyPolicy = () => {
 
         {/* Header */}
         <Box sx={{ textAlign: 'center', mb: { xs: 6, md: 10 } }}>
-          <Typography sx={{
+          <Typography component="h1" sx={{
             fontFamily: SANS,
             fontWeight: 800,
             fontSize: { xs: '2rem', md: '3rem' },

@@ -72,7 +72,7 @@ export default function PricingPage() {
         </Typography>
 
         {/* TITLE */}
-        <Typography
+        <Typography component="h1"
           sx={{
             fontFamily: SANS,
             fontSize: { xs: "3rem", md: "4.8rem" },

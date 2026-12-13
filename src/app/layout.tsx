@@ -45,11 +45,11 @@ const cormorant = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Merraki Solutions Your Trusted Partner in Fiscal Fitness",
+    default: "Merraki Solutions | Fractional CFO and Financial Models for Ecommerce and SaaS",
     template: "%s | Merraki Solutions",
   },
   description:
-    "We simplify finance so businesses amplify growth. Financial modelling, Excel dashboards, templates, and founder consulting.",
+    "Fractional CFO support, financial models, daily P&Ls and fundraising help for ecommerce and D2C brands and SaaS companies.",
   keywords: [
     "financial modelling",
     "excel templates",
@@ -60,16 +60,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Merraki Solutions" }],
   creator: "Merraki Solutions",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://merrakisolutions.com",
-  ),
+  metadataBase: new URL("https://www.merrakisolutions.com"),
+  // Each page points Google to its own www address
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: process.env.NEXT_PUBLIC_APP_URL,
+    url: "https://www.merrakisolutions.com",
     siteName: "Merraki Solutions",
-    title: "Merraki Solutions Your Trusted Partner in Fiscal Fitness",
-    description: "We simplify finance so businesses amplify growth.",
+    title: "Merraki Solutions | Fractional CFO and Financial Models for Ecommerce and SaaS",
+    description: "Fractional CFO support, financial models and daily P&Ls for ecommerce brands and SaaS companies.",
     images: [
       {
         url: "/og-image.jpg",

@@ -2,7 +2,7 @@ import FinancialModellingSection from "@/components/sections/services/FinancialM
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Financial Modelling Services | Merraki",
+  title: "Financial Modelling Services",
   description: "Merraki's financial modelling services turn your assumptions into clear, dynamic roadmaps that speak to investors and operators alike.",
 };
 

@@ -79,7 +79,7 @@ export default function CalculatorsSelectionPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: EASE }}
           >
-            <Typography
+            <Typography component="h1"
               sx={{
                 fontFamily: SANS,
                 fontWeight: 800,

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_APP_URL ?? "https://merrakisolutions.com";
+const BASE_URL = "https://www.merrakisolutions.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -17,10 +16,6 @@ export default function robots(): MetadataRoute.Robots {
           "/founder-test/results/",
           "/api/",
         ],
-      },
-      {
-        userAgent: "GPTBot",
-        disallow: "/",
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
