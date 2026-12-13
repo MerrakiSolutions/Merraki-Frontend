@@ -15,6 +15,8 @@ const PAPER = "#fffdf9";
 const RULE = "#e6e1d6";
 
 const fadeUp = keyframes`from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; }`;
+const drawBg = keyframes`from { stroke-dashoffset: 3000; } to { stroke-dashoffset: 0; }`;
+const glow = keyframes`0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: .85; transform: scale(1.06); }`;
 const wordIn = keyframes`from { opacity: 0; transform: translateY(0.35em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); }`;
 const lineOut = keyframes`from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-0.25em); }`;
 
@@ -181,7 +183,7 @@ function Dashboard() {
         background: PAPER,
         border: `1px solid ${RULE}`,
         borderRadius: "6px",
-        boxShadow: "0 24px 60px rgba(27,43,66,0.07)",
+        boxShadow: "0 24px 60px rgba(27,43,66,0.10)",
         px: { xs: 3, sm: 5 },
         py: { xs: 3.5, sm: 5 },
       }}
@@ -399,8 +401,52 @@ export function HeroSection() {
   }, []);
 
   return (
-    <Box sx={{ background: "#f5f7fb" }}>
+    <Box sx={{ background: "#f5f7fb", position: "relative", overflow: "hidden" }}>
       {stage === "intro" && <Intro onDone={finish} />}
+
+      {/* Background: faint growth lines that draw themselves, and a soft glow behind the card */}
+      <Box key={`bg-${stage}`} aria-hidden="true" sx={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <Box
+          sx={{
+            position: "absolute",
+            right: { xs: "-30%", md: "2%" },
+            top: { xs: "45%", md: "12%" },
+            width: { xs: 520, md: 640 },
+            height: { xs: 520, md: 640 },
+            borderRadius: "50%",
+            background: "radial-gradient(circle, rgba(47,122,91,0.16) 0%, rgba(47,122,91,0) 65%)",
+            animation: `${glow} 9s ease-in-out infinite`,
+          }}
+        />
+        <Box
+          component="svg"
+          viewBox="0 0 1600 700"
+          preserveAspectRatio="none"
+          sx={{ position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height: { xs: "45%", md: "62%" } }}
+        >
+          <Box
+            component="path"
+            d="M0 610 C180 600 300 585 460 560 S760 520 900 470 S1180 360 1320 300 S1500 210 1600 160"
+            fill="none"
+            stroke="rgba(47,122,91,0.28)"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeDasharray="3000"
+            sx={{ animation: `${drawBg} 4.5s cubic-bezier(.4,0,.2,1) .2s both` }}
+          />
+          <Box
+            component="path"
+            d="M0 660 C200 655 360 640 520 625 S820 590 980 555 S1260 470 1400 430 S1540 380 1600 350"
+            fill="none"
+            stroke="rgba(27,43,66,0.10)"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeDasharray="3000"
+            sx={{ animation: `${drawBg} 5.5s cubic-bezier(.4,0,.2,1) .6s both` }}
+          />
+        </Box>
+      </Box>
+
       <Box
         key={stage}
         sx={{
@@ -410,6 +456,8 @@ export function HeroSection() {
           pt: { xs: 6, md: 6 },
           pb: { xs: 8, md: 8 },
           minHeight: { md: "calc(100svh - 72px)" },
+          position: "relative",
+          zIndex: 1,
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
           gap: { xs: 6, md: 10 },
