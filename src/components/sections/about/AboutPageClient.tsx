@@ -364,12 +364,12 @@ export function AboutPageClient() {
           <Typography sx={para}>
             Merraki started in 2024 to fix that. We build the financial models,
             daily P&amp;Ls and dashboards that show founders what their business
-            really earns, from profit per order to cash runway, so they can grow
-            with confidence instead of guesswork.
+            really earns, from profit per order to MRR, churn and cash runway,
+            so they can grow with confidence instead of guesswork.
           </Typography>
           <Typography sx={{ ...para, mb: 0 }}>
-            Today we work with ecommerce brands and early-stage startups across
-            10+ countries.
+            Today we focus on two kinds of businesses: ecommerce and D2C brands,
+            and SaaS companies, across 10+ countries.
           </Typography>
         </Box>
       </Box>
@@ -452,14 +452,15 @@ export function AboutPageClient() {
           <Box sx={{ "& p": { fontFamily: SANS, fontSize: { xs: "0.95rem", md: "1.05rem" }, lineHeight: 1.85, color: "#222", mb: 2.5 } }}>
             <Typography component="p">
               I&apos;ve spent the last few years building financial models for
-              founders: more than 150 of them, across ecommerce, SaaS,
-              healthcare, fintech and more. The pattern I see again and again is
-              simple. Good businesses make expensive decisions because the
+              founders, more than 150 of them. Today I focus on two kinds of
+              businesses: ecommerce brands and SaaS companies. The pattern I see
+              again and again is simple. Good businesses make expensive decisions because the
               numbers are late, messy or missing.
             </Typography>
             <Typography component="p">
               A brand scales its ad spend on a “good” ROAS that is actually below
-              break-even. A startup raises without knowing its real runway.
+              break-even. A SaaS company raises without knowing its real churn or
+              runway.
               Nobody is careless; they just can&apos;t see clearly.
             </Typography>
             <Typography component="p">
