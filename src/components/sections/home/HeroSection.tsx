@@ -12,8 +12,6 @@ const INK = "#3a4652";
 const LINE = "#e3e8ef";
 
 const fadeUp = keyframes`from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; }`;
-const rise = keyframes`from { transform: scaleY(0); } to { transform: scaleY(1); }`;
-const draw = keyframes`from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; }`;
 const floatY = keyframes`0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); }`;
 const wordIn = keyframes`from { opacity: 0; transform: translateY(0.35em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); }`;
 const lineOut = keyframes`from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-0.25em); }`;
@@ -21,72 +19,210 @@ const pulse = keyframes`0% { box-shadow: 0 0 0 0 rgba(47,122,91,0.45); } 70% { b
 
 type View = "ecommerce" | "saas";
 
-// Example figures for the illustration only
-const VIEWS: Record<
-  View,
-  {
-    tab: string;
-    title: string;
-    kpis: { label: string; value: number; prefix?: string; suffix?: string; decimals?: number }[];
-    note: string;
-  }
-> = {
-  ecommerce: {
-    tab: "Ecommerce",
-    title: "Daily P&L",
-    kpis: [
-      { label: "Revenue today", value: 4820, prefix: "$" },
-      { label: "Profit per order", value: 11.8, prefix: "$", decimals: 2 },
-      { label: "Break-even ROAS", value: 2.0, suffix: "x", decimals: 1 },
-    ],
-    note: "Profit per order, last 7 days",
-  },
-  saas: {
-    tab: "SaaS",
-    title: "Cash runway",
-    kpis: [
-      { label: "MRR", value: 42300, prefix: "$" },
-      { label: "Monthly churn", value: 2.1, suffix: "%", decimals: 1 },
-      { label: "Runway", value: 18, suffix: " mo" },
-    ],
-    note: "MRR growth, last 9 months",
-  },
-};
+// Example figures for the illustration only (same as the blog examples)
+const ORDER = 80;
+const COSTS: [string, number][] = [
+  ["Discount", 6],
+  ["Product cost", 24],
+  ["Shipping", 9],
+  ["Fees", 2.2],
+  ["Returns", 5],
+  ["Ads", 22],
+];
+const STEP_MS = 520;
+const MONTHS = 18;
 
-const BARS = [38, 52, 44, 61, 57, 72, 88];
+const money = (v: number) =>
+  "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function useCountUp(target: number, decimals: number, runKey: string) {
-  const [val, setVal] = useState(0);
+// Smoothly moves a number toward its target
+function useTween(target: number, ms = 380) {
+  const [val, setVal] = useState(target);
+  const from = useRef(target);
   useEffect(() => {
     let raf = 0;
     const start = performance.now();
-    const dur = 1100;
+    const a = from.current;
     const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(target * eased);
+      const p = Math.min(1, (t - start) / ms);
+      const e = 1 - Math.pow(1 - p, 3);
+      const v = a + (target - a) * e;
+      setVal(v);
+      from.current = v;
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [target, runKey]);
-  return val.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }, [target, ms]);
+  return val;
 }
 
-function Kpi({ k, runKey }: { k: (typeof VIEWS)["ecommerce"]["kpis"][number]; runKey: string }) {
-  const v = useCountUp(k.value, k.decimals ?? 0, runKey);
+function OrderScene() {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setStep((s) => (s < COSTS.length ? s + 1 : s)), STEP_MS);
+    return () => clearInterval(id);
+  }, []);
+  const left = ORDER - COSTS.slice(0, step).reduce((t, [, v]) => t + v, 0);
+  const shown = useTween(left);
+  const done = step >= COSTS.length;
+
   return (
-    <Box sx={{ minWidth: 0 }}>
-      <Typography sx={{ fontFamily: SANS, fontSize: 12, color: "#6b7684", mb: 0.5, whiteSpace: "nowrap" }}>
-        {k.label}
-      </Typography>
-      <Typography
-        sx={{ fontFamily: SANS, fontSize: { xs: 20, sm: 24 }, fontWeight: 700, color: NAVY, letterSpacing: "-0.02em" }}
-      >
-        {k.prefix}
-        {v}
-        {k.suffix}
-      </Typography>
+    <Box>
+      <Box sx={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", mb: 1.5 }}>
+        <Box>
+          <Typography sx={{ fontFamily: SANS, fontSize: 12, color: "#6b7684" }}>
+            {done ? "Left from one $80 order" : "One $80 order"}
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: SANS,
+              fontSize: { xs: 40, sm: 52 },
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.05,
+              color: done ? GREEN : NAVY,
+              transition: "color .4s",
+            }}
+          >
+            {money(shown)}
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            opacity: done ? 1 : 0,
+            transform: done ? "none" : "translateY(6px)",
+            transition: "all .5s ease .15s",
+            background: "rgba(47,122,91,0.1)",
+            color: GREEN,
+            fontFamily: SANS,
+            fontSize: 13,
+            fontWeight: 700,
+            borderRadius: "999px",
+            px: 1.5,
+            py: 0.6,
+            mb: 1,
+            whiteSpace: "nowrap",
+          }}
+        >
+          Profit per order
+        </Box>
+      </Box>
+
+      {/* shrinking bar */}
+      <Box sx={{ height: 10, borderRadius: 10, background: "#eef1f5", overflow: "hidden", mb: 2.5 }}>
+        <Box
+          sx={{
+            height: "100%",
+            width: `${(left / ORDER) * 100}%`,
+            borderRadius: 10,
+            background: done ? GREEN : NAVY,
+            transition: "width .45s cubic-bezier(.2,.8,.2,1), background .4s",
+          }}
+        />
+      </Box>
+
+      {/* cost lines peeling off */}
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", columnGap: 3, rowGap: 1.25 }}>
+        {COSTS.map(([label, v], i) => (
+          <Box
+            key={label}
+            sx={{
+              display: "flex",
+              justifyContent: "space-between",
+              fontFamily: SANS,
+              fontSize: 14,
+              color: INK,
+              borderBottom: `1px dashed ${LINE}`,
+              pb: 0.75,
+              opacity: i < step ? 1 : 0.25,
+              transform: i < step ? "none" : "translateX(-6px)",
+              transition: "all .35s ease",
+            }}
+          >
+            <span>{label}</span>
+            <Box component="span" sx={{ fontWeight: 600, color: i < step ? "#b04a4a" : INK }}>
+              −{money(v).replace(".00", "")}
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
+function RunwayScene() {
+  const [lit, setLit] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setLit((n) => (n < MONTHS ? n + 1 : n)), 150);
+    return () => clearInterval(id);
+  }, []);
+  const done = lit >= MONTHS;
+  const cash = useTween(540000 - (540000 * lit) / MONTHS, 140);
+
+  return (
+    <Box>
+      <Box sx={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", mb: 2 }}>
+        <Box>
+          <Typography sx={{ fontFamily: SANS, fontSize: 12, color: "#6b7684" }}>
+            $540,000 in the bank, $30,000 burn a month
+          </Typography>
+          <Typography
+            sx={{
+              fontFamily: SANS,
+              fontSize: { xs: 40, sm: 52 },
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
+              lineHeight: 1.05,
+              color: done ? GREEN : NAVY,
+              transition: "color .4s",
+            }}
+          >
+            {lit} <Box component="span" sx={{ fontSize: "0.5em", fontWeight: 600 }}>months</Box>
+          </Typography>
+        </Box>
+        <Box
+          sx={{
+            opacity: done ? 1 : 0,
+            transform: done ? "none" : "translateY(6px)",
+            transition: "all .5s ease .15s",
+            background: "rgba(47,122,91,0.1)",
+            color: GREEN,
+            fontFamily: SANS,
+            fontSize: 13,
+            fontWeight: 700,
+            borderRadius: "999px",
+            px: 1.5,
+            py: 0.6,
+            mb: 1,
+            whiteSpace: "nowrap",
+          }}
+        >
+          Cash runway
+        </Box>
+      </Box>
+
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(9, minmax(0,1fr))", gap: 0.75, mb: 2.5 }}>
+        {Array.from({ length: MONTHS }).map((_, i) => (
+          <Box
+            key={i}
+            sx={{
+              aspectRatio: "1 / 1",
+              borderRadius: "6px",
+              background: i < lit ? (i === MONTHS - 1 ? GREEN : "#cfe3d8") : "#eef1f5",
+              transform: i < lit ? "scale(1)" : "scale(0.85)",
+              transition: "all .3s ease",
+            }}
+          />
+        ))}
+      </Box>
+
+      <Box sx={{ display: "flex", justifyContent: "space-between", fontFamily: SANS, fontSize: 14, color: INK }}>
+        <span>Cash left after the months shown</span>
+        <Box component="span" sx={{ fontWeight: 600, color: NAVY }}>
+          ${Math.round(cash).toLocaleString("en-US")}
+        </Box>
+      </Box>
     </Box>
   );
 }
@@ -94,23 +230,16 @@ function Kpi({ k, runKey }: { k: (typeof VIEWS)["ecommerce"]["kpis"][number]; ru
 function Dashboard() {
   const [view, setView] = useState<View>("ecommerce");
   const [paused, setPaused] = useState(false);
-  const [runKey, setRunKey] = useState("ecommerce-0");
-  const n = useRef(0);
+  const [run, setRun] = useState(0);
 
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => {
       setView((v) => (v === "ecommerce" ? "saas" : "ecommerce"));
-    }, 5500);
+      setRun((r) => r + 1);
+    }, 7000);
     return () => clearInterval(id);
   }, [paused]);
-
-  useEffect(() => {
-    n.current += 1;
-    setRunKey(`${view}-${n.current}`);
-  }, [view]);
-
-  const d = VIEWS[view];
 
   return (
     <Box
@@ -118,7 +247,6 @@ function Dashboard() {
       onMouseLeave={() => setPaused(false)}
       sx={{ position: "relative", animation: `${fadeUp} 0.9s ease-out 0.25s both` }}
     >
-      {/* main card */}
       <Box
         sx={{
           background: "#fff",
@@ -128,17 +256,15 @@ function Dashboard() {
           p: { xs: 2.5, sm: 3.5 },
         }}
       >
-        {/* header */}
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 3, gap: 2 }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
             <Box sx={{ width: 8, height: 8, borderRadius: "50%", background: GREEN, animation: `${pulse} 2s infinite` }} />
-            <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY }}>{d.title}</Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY }}>
+              {view === "ecommerce" ? "What's actually left?" : "How long will the cash last?"}
+            </Typography>
           </Box>
-          <Box
-            role="tablist"
-            sx={{ display: "flex", background: "#f1f4f8", borderRadius: "999px", p: "3px" }}
-          >
-            {(Object.keys(VIEWS) as View[]).map((k) => (
+          <Box role="tablist" sx={{ display: "flex", background: "#f1f4f8", borderRadius: "999px", p: "3px" }}>
+            {(["ecommerce", "saas"] as View[]).map((k) => (
               <Box
                 key={k}
                 role="tab"
@@ -146,6 +272,7 @@ function Dashboard() {
                 component="button"
                 onClick={() => {
                   setView(k);
+                  setRun((r) => r + 1);
                   setPaused(true);
                 }}
                 sx={{
@@ -162,73 +289,21 @@ function Dashboard() {
                   background: view === k ? NAVY : "transparent",
                 }}
               >
-                {VIEWS[k].tab}
+                {k === "ecommerce" ? "Ecommerce" : "SaaS"}
               </Box>
             ))}
           </Box>
         </Box>
 
-        {/* KPIs */}
-        <Box
-          key={`k-${runKey}`}
-          sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0,1fr))", gap: 2, mb: 3.5 }}
-        >
-          {d.kpis.map((k) => (
-            <Kpi key={k.label} k={k} runKey={runKey} />
-          ))}
+        <Box key={`${view}-${run}`} sx={{ animation: `${fadeUp} .45s ease-out both`, minHeight: { sm: 250 } }}>
+          {view === "ecommerce" ? <OrderScene /> : <RunwayScene />}
         </Box>
 
-        {/* chart */}
-        <Box key={`c-${runKey}`} sx={{ borderTop: `1px solid ${LINE}`, pt: 2.5 }}>
-          <Typography sx={{ fontFamily: SANS, fontSize: 12, color: "#6b7684", mb: 1.5 }}>{d.note}</Typography>
-          {view === "ecommerce" ? (
-            <Box sx={{ display: "flex", alignItems: "flex-end", gap: { xs: 1, sm: 1.5 }, height: 150 }}>
-              {BARS.map((h, i) => (
-                <Box
-                  key={i}
-                  sx={{
-                    flex: 1,
-                    height: `${h}%`,
-                    borderRadius: "6px",
-                    background: i === BARS.length - 1 ? GREEN : "#e6ebf2",
-                    transformOrigin: "bottom",
-                    animation: `${rise} .8s cubic-bezier(.2,.8,.2,1) ${i * 0.08}s both`,
-                  }}
-                />
-              ))}
-            </Box>
-          ) : (
-            <Box component="svg" viewBox="0 0 400 150" sx={{ width: "100%", height: 150, display: "block" }}>
-              <defs>
-                <linearGradient id="hero-mrr" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={GREEN} stopOpacity="0.18" />
-                  <stop offset="100%" stopColor={GREEN} stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0 130 C40 124 70 118 100 110 S160 98 200 86 S260 66 300 52 S360 26 400 14 L400 150 L0 150 Z"
-                fill="url(#hero-mrr)"
-              />
-              <Box
-                component="path"
-                d="M0 130 C40 124 70 118 100 110 S160 98 200 86 S260 66 300 52 S360 26 400 14"
-                fill="none"
-                stroke={GREEN}
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeDasharray="900"
-                sx={{ animation: `${draw} 1.6s cubic-bezier(.4,0,.2,1) both` }}
-              />
-              <circle cx="400" cy="14" r="5" fill={GREEN} />
-            </Box>
-          )}
-        </Box>
-        <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#97a1ad", mt: 2, textAlign: "right" }}>
-          Example dashboard, illustrative figures
+        <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#97a1ad", mt: 2.5, textAlign: "right" }}>
+          Example figures for illustration
         </Typography>
       </Box>
 
-      {/* floating chip */}
       <Box
         sx={{
           display: { xs: "none", sm: "flex" },
@@ -262,7 +337,7 @@ function Dashboard() {
           ✓
         </Box>
         <Typography sx={{ fontFamily: SANS, fontSize: 13, fontWeight: 600, color: NAVY, whiteSpace: "nowrap" }}>
-          Updated every morning
+          Your numbers, every morning
         </Typography>
       </Box>
     </Box>
