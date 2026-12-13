@@ -83,7 +83,9 @@ export function BlogCard({ post, index = 0, variant = "default" }: Props) {
                 width: featured ? { xs: "100%", md: "55%" } : "100%",
                 flexShrink: 0,
                 overflow: "hidden",
-                background: T.bgPage,
+                background: "#f5f7fb",
+                display: "flex",
+                alignItems: "center",
               }}
             >
               {post.coverImage ? (
@@ -95,7 +97,8 @@ export function BlogCard({ post, index = 0, variant = "default" }: Props) {
                   sx={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
+                    // Show the whole cover; its background matches the card
+                    objectFit: "contain",
                     display: "block",
                     transition: "transform 0.5s ease",
                   }}
