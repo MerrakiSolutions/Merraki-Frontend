@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { AboutPageClient } from '@/components/sections/about/AboutPageClient';
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: 'About Merraki',
   description:
-    'Meet Parag Bhutani and Khyati Gupta — the finance experts behind Merraki Solutions.',
+    'Why Merraki exists, how we work, and a note from founder Parag Bhutani. Financial models, daily P&Ls and fractional CFO support for ecommerce brands and startups.',
 };
 
 export default function AboutPage() {

@@ -4,44 +4,25 @@ import { Box, Typography, Button } from "@mui/material";
 
 const SANS = `"DM Sans","Mona Sans",system-ui,sans-serif`;
 
-const FOUNDERS = [
+const NUMBERS = [
+  { value: "150+", label: "financial models built" },
+  { value: "50+", label: "founders and companies" },
+  { value: "10+", label: "countries" },
+  { value: "2024", label: "the year Merraki started" },
+];
+
+const PRINCIPLES = [
   {
-    name: "Parag Bhutani",
-    role: "Co-Founder",
-    bio: (
-      <>
-        Calm at heart, sharp in mind - that's Parag.
-        <br />
-        <br />
-        He brings a sense of clarity and depth to everything he works on.
-        Whether it's building complex financial models or structuring
-        spreadsheets, he has a natural instinct for simplifying what seems
-        complicated. Outside of work, Parag finds joy in traveling, writing, and
-        consciously making time for himself and his family.
-      </>
-    ),
-    linkedIn: "https://www.linkedin.com/in/parag-bhutani-83a980198/",
-    photo:
-      "https://res.cloudinary.com/dalsvy7qk/image/upload/v1776930517/12._Parag_Profile_Image_ppmnnx.jpg",
+    title: "Numbers you can act on",
+    text: "Every model, P&L or dashboard we build has to answer a real question: can we spend more on ads, hire, or raise? If it doesn't change a decision, it doesn't make the cut.",
   },
   {
-    name: "Khyati Gupta",
-    role: "Co-Founder",
-    bio: (
-      <>
-        Impulsive in action, creative by instinct - that's Khyati.
-        <br />
-        <br />
-        She thrives on conversations, ideas, and the energy of meeting new
-        people. A naturally hardworking problem-solver, she enjoys taking
-        ownership and seeing things through - especially when there's a deadline
-        to chase. When she's not working, you'll find her traveling or immersed
-        in a good book.
-      </>
-    ),
-    linkedIn: "https://www.linkedin.com/in/khyati-gupta14/",
-    photo:
-      "https://res.cloudinary.com/dalsvy7qk/image/upload/v1773772968/khyati_pic_vbkp1u.jpg",
+    title: "Built in your tools",
+    text: "We work in your own Sheets or Excel, connected to the platforms you already use, so the numbers stay yours long after the project ends.",
+  },
+  {
+    title: "Plain language",
+    text: "No jargon and no 40-tab files nobody opens. We explain what the numbers mean and what to do about them.",
   },
 ];
 
@@ -82,56 +63,6 @@ const sectionTitle = {
     xs: 5,
     sm: 6,
     md: 8,
-  },
-};
-
-const nameStyle = {
-  fontFamily: SANS,
-  fontWeight: 700,
-  fontSize: {
-    xs: "1.3rem",
-    sm: "1.45rem",
-    md: "1.6rem",
-  },
-  lineHeight: 1.3,
-};
-
-const roleStyle = {
-  fontFamily: SANS,
-  color: "#666",
-  fontSize: {
-    xs: "0.9rem",
-    sm: "0.95rem",
-    md: "1rem",
-  },
-  mt: 0.5,
-  mb: {
-    xs: 2,
-    sm: 2.5,
-    md: 3,
-  },
-};
-
-const bioStyle = {
-  fontFamily: SANS,
-  fontSize: {
-    xs: "0.9rem",
-    sm: "0.95rem",
-    md: "1rem",
-  },
-  lineHeight: {
-    xs: 1.7,
-    sm: 1.75,
-    md: 1.8,
-  },
-  color: "#222",
-  width: "100%",
-  maxWidth: 420,
-  mx: "auto",
-  mb: {
-    xs: 3,
-    sm: 3.5,
-    md: 4,
   },
 };
 
@@ -393,188 +324,147 @@ export function AboutPageClient() {
       {/* ================= STORY ================= */}
       <Box
         sx={{
-          py: {
-            xs: 6,
-            sm: 8,
-            md: 11,
-            lg: 13,
-          },
-          px: {
-            xs: 2,
-            sm: 3,
-            md: 4,
-          },
+          py: { xs: 6, sm: 8, md: 11, lg: 13 },
+          px: { xs: 2, sm: 3, md: 4 },
           textAlign: "center",
           background: "#f5f7fb",
         }}
       >
-        <Typography
-          sx={{
-            fontFamily: SANS,
-            fontWeight: 600,
-            fontSize: {
-              xs: "2rem",
-              sm: "2.6rem",
-              md: "3.5rem",
-              lg: "4rem",
-            },
-            lineHeight: 1.15,
-            color: "#000",
-            mb: {
-              xs: 4,
-              sm: 5,
-              md: 6,
-            },
-            letterSpacing: "-0.01em",
-          }}
-        >
-          Our Story
+        <Typography component="h1" sx={sectionTitle}>
+          Why Merraki exists
         </Typography>
 
-        <Box
-          sx={{
-            width: "100%",
-            maxWidth: {
-              xs: "100%",
-              sm: 680,
-              md: 780,
-              lg: 820,
-            },
-            mx: "auto",
-          }}
-        >
+        <Box sx={{ width: "100%", maxWidth: { xs: "100%", sm: 680, md: 780, lg: 820 }, mx: "auto" }}>
           <Typography sx={para}>
-            Merraki didn&apos;t begin in a boardroom. It began in conversations.
-            <br />
-            Parag and Khyati met as colleagues and they were opposites in the
-            best way. Parag: calm, innovative, and visionary. Khyati: impulsive,
-            creative, with a mischievous spark.
+            Most founders don&apos;t fail from lack of effort. They fail because
+            the numbers arrive too late, or say too little, to guide the next
+            decision.
           </Typography>
-
           <Typography sx={para}>
-            Until one day, in the middle of a conversation, something clicked.
-            Their ideas matched, and for the first time, instead of overthinking
-            every possibility, they jumped into it. Post-office hours turned
-            into brainstorming sessions. A table at McDonald&apos;s became their
-            unofficial office filling Google Docs and making pitches.
+            Merraki started in 2024 to fix that. We build the financial models,
+            daily P&amp;Ls and dashboards that show founders what their business
+            really earns, from profit per order to cash runway, so they can grow
+            with confidence instead of guesswork.
           </Typography>
-
-          <Typography sx={para}>
-            That&apos;s where Merraki bloomed. The name comes from doing
-            something with soul, creativity, or love and that&apos;s exactly how
-            they approach every cell in a spreadsheet and every slide in a deck.
-          </Typography>
-
-          <Typography sx={para}>
-            Here to help founders make sense of their numbers. Let&apos;s
-            connect.
+          <Typography sx={{ ...para, mb: 0 }}>
+            Today we work with ecommerce brands and early-stage startups across
+            10+ countries.
           </Typography>
         </Box>
       </Box>
 
-      {/* ================= FOUNDERS ================= */}
-      <Box
-        sx={{
-          py: {
-            xs: 6,
-            sm: 8,
-            md: 11,
-            lg: 13,
-          },
-          px: {
-            xs: 2,
-            sm: 3,
-            md: 4,
-            lg: 5,
-          },
-          width: "100%",
-        }}
-      >
-        <Typography sx={sectionTitle}>Our Leadership</Typography>
-
+      {/* ================= NUMBERS ================= */}
+      <Box sx={{ px: { xs: 2, sm: 3, md: 4 }, pb: { xs: 6, md: 10 } }}>
         <Box
           sx={{
-            width: "100%",
-            maxWidth: "1100px",
+            maxWidth: 1100,
             mx: "auto",
-
             display: "grid",
-
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "1fr",
-              md: "repeat(2, minmax(0, 1fr))",
-            },
-
-            columnGap: {
-              md: 5,
-              lg: 8,
-            },
-
-            rowGap: {
-              xs: 7,
-              sm: 8,
-              md: 6,
-            },
+            gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" },
+            gap: { xs: 2, md: 3 },
           }}
         >
-          {FOUNDERS.map((f, i) => (
+          {NUMBERS.map((n) => (
             <Box
-              key={i}
-              sx={{
-                textAlign: "center",
-                width: "100%",
-                minWidth: 0,
-                px: {
-                  xs: 0,
-                  sm: 2,
-                  md: 1,
-                },
-              }}
+              key={n.label}
+              sx={{ background: "#fff", borderRadius: "16px", p: { xs: 2.5, md: 3.5 }, textAlign: "center", boxShadow: "0 1px 0 #e3e8ef" }}
             >
-              <Box
-                component="img"
-                src={f.photo}
-                alt={f.name}
-                sx={{
-                  width: {
-                    xs: 90,
-                    sm: 105,
-                    md: 120,
-                  },
-                  height: {
-                    xs: 90,
-                    sm: 105,
-                    md: 120,
-                  },
-                  borderRadius: "50%",
-                  objectFit: "cover",
-                  display: "block",
-                  mx: "auto",
-                  mb: {
-                    xs: 2,
-                    sm: 2.5,
-                    md: 3,
-                  },
-                }}
-              />
-
-              <Typography sx={nameStyle}>{f.name}</Typography>
-
-              <Typography sx={roleStyle}>{f.role}</Typography>
-
-              <Typography sx={bioStyle}>{f.bio}</Typography>
-
-              <Button
-                href={f.linkedIn}
-                target="_blank"
-                rel="noopener noreferrer"
-                sx={buttonStyle}
-              >
-                LinkedIn
-              </Button>
+              <Typography sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.8rem", md: "2.4rem" }, color: "#253957", lineHeight: 1.1 }}>
+                {n.value}
+              </Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: { xs: "0.85rem", md: "0.95rem" }, color: "#555", mt: 0.75 }}>
+                {n.label}
+              </Typography>
             </Box>
           ))}
+        </Box>
+      </Box>
+
+      {/* ================= HOW WE WORK ================= */}
+      <Box sx={{ py: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 3, md: 4 }, background: "#fff" }}>
+        <Typography component="h2" sx={sectionTitle}>
+          How we work
+        </Typography>
+        <Box
+          sx={{
+            maxWidth: 1100,
+            mx: "auto",
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+            gap: { xs: 3, md: 4 },
+          }}
+        >
+          {PRINCIPLES.map((p, i) => (
+            <Box key={p.title} sx={{ background: "#f5f7fb", borderRadius: "16px", p: { xs: 3, md: 4 } }}>
+              <Typography sx={{ fontFamily: SANS, fontWeight: 700, color: "#2f7a5b", fontSize: "0.9rem", mb: 1.5 }}>
+                0{i + 1}
+              </Typography>
+              <Typography component="h3" sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.15rem", md: "1.3rem" }, color: "#111", mb: 1.25 }}>
+                {p.title}
+              </Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: { xs: "0.92rem", md: "1rem" }, lineHeight: 1.75, color: "#333" }}>
+                {p.text}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      {/* ================= FOUNDER NOTE ================= */}
+      <Box sx={{ py: { xs: 6, sm: 8, md: 11 }, px: { xs: 2, sm: 3, md: 4 } }}>
+        <Box
+          sx={{
+            maxWidth: 820,
+            mx: "auto",
+            background: "#fff",
+            borderRadius: { xs: "16px", md: "20px" },
+            p: { xs: 3.5, sm: 5, md: 7 },
+            boxShadow: { xs: "0 10px 30px rgba(0,0,0,0.05)", md: "0 20px 60px rgba(0,0,0,0.06)" },
+          }}
+        >
+          <Typography sx={{ fontFamily: SANS, fontWeight: 600, fontSize: "0.85rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#2f7a5b", mb: 2 }}>
+            A note from our founder
+          </Typography>
+          <Typography component="h2" sx={{ fontFamily: SANS, fontWeight: 600, fontSize: { xs: "1.6rem", md: "2.2rem" }, lineHeight: 1.2, color: "#111", mb: { xs: 3, md: 4 } }}>
+            Every founder deserves numbers they can trust.
+          </Typography>
+          <Box sx={{ "& p": { fontFamily: SANS, fontSize: { xs: "0.95rem", md: "1.05rem" }, lineHeight: 1.85, color: "#222", mb: 2.5 } }}>
+            <Typography component="p">
+              I&apos;ve spent the last few years building financial models for
+              founders: more than 150 of them, across ecommerce, SaaS,
+              healthcare, fintech and more. The pattern I see again and again is
+              simple. Good businesses make expensive decisions because the
+              numbers are late, messy or missing.
+            </Typography>
+            <Typography component="p">
+              A brand scales its ad spend on a “good” ROAS that is actually below
+              break-even. A startup raises without knowing its real runway.
+              Nobody is careless; they just can&apos;t see clearly.
+            </Typography>
+            <Typography component="p">
+              That&apos;s why Merraki exists. We give founders a clear view of
+              what each order, each month and each decision really leaves them,
+              in plain language, in tools they already use. When the numbers are
+              clear, the next step usually is too.
+            </Typography>
+            <Typography component="p" sx={{ mb: "0 !important" }}>
+              If that sounds like what you need, I&apos;d love to talk.
+            </Typography>
+          </Box>
+          <Box sx={{ mt: { xs: 3.5, md: 4.5 }, pt: 3, borderTop: "1px solid #e3e8ef" }}>
+            <Typography sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.05rem", md: "1.15rem" }, color: "#111" }}>
+              Parag Bhutani
+            </Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: "0.95rem", color: "#666", mt: 0.25 }}>
+              Founder, Merraki Solutions
+            </Typography>
+          </Box>
+        </Box>
+
+        <Box sx={{ textAlign: "center", mt: { xs: 5, md: 7 } }}>
+          <Button href="/book-consultation" sx={{ ...buttonStyle, px: { xs: 3.5, md: 5 }, py: { xs: 1.2, md: 1.5 }, fontSize: { xs: "0.95rem", md: "1rem" } }}>
+            Book a free consultation call
+          </Button>
         </Box>
       </Box>
     </Box>
