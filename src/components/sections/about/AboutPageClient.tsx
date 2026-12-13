@@ -188,7 +188,7 @@ export function AboutPageClient() {
             <Box
               component="svg"
               viewBox="0 0 1600 600"
-              preserveAspectRatio="xMidYMax slice"
+              preserveAspectRatio="xMaxYMax slice"
               sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             >
               <defs>
