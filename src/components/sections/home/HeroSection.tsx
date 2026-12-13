@@ -231,8 +231,8 @@ function Dashboard() {
         sx={{
           display: { xs: "none", sm: "flex" },
           position: "absolute",
-          left: { sm: -28, md: -44 },
-          bottom: { sm: 56 },
+          left: { sm: -24, md: -36 },
+          bottom: { sm: -22 },
           alignItems: "center",
           gap: 1.25,
           background: "#fff",
@@ -279,7 +279,7 @@ export function HeroSection() {
           pb: { xs: 8, md: 11 },
           minHeight: { md: "calc(100svh - 72px)" },
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" },
+          gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
           gap: { xs: 6, md: 8 },
           alignItems: "center",
         }}
@@ -310,15 +310,15 @@ export function HeroSection() {
             sx={{
               fontFamily: SANS,
               fontWeight: 700,
-              fontSize: { xs: "2.6rem", sm: "3.2rem", md: "3.9rem" },
+              fontSize: { xs: "2.5rem", sm: "3.1rem", md: "3.3rem", lg: "3.7rem" },
               lineHeight: 1.04,
               letterSpacing: "-0.035em",
               color: NAVY,
               mb: 3,
             }}
           >
-            Numbers that tell you{" "}
-            <Box component="span" sx={{ color: GREEN, display: { md: "block" } }}>
+            <Box component="span" sx={{ whiteSpace: { sm: "nowrap" } }}>Numbers that tell you</Box>{" "}
+            <Box component="span" sx={{ color: GREEN, display: { sm: "block" } }}>
               what to do next.
             </Box>
           </Typography>
