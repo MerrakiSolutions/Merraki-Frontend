@@ -32,7 +32,7 @@ export const LOCAL_POSTS: BlogPostForPage[] = [
     readingTime: 6,
     publishedAt: "2026-12-13T18:00:00.000Z",
     createdAt: "2026-12-13T18:00:00.000Z",
-    seoTitle: "Break-Even ROAS: How to Calculate It (With Example) | Merraki",
+    seoTitle: "Break-Even ROAS: How to Calculate It (With Example)",
     seoDescription:
       "Learn how to calculate break-even ROAS for your ecommerce brand from your real margins, and how to set a target ROAS that leaves profit.",
     author: AUTHOR,
@@ -64,7 +64,7 @@ export const LOCAL_POSTS: BlogPostForPage[] = [
 <li>Returns, refunds and discounts (about 5%): $3</li>
 </ul>
 
-<p><img src="/blog/break-even-roas-order-split.png" alt="How a $60 order splits into product cost, shipping, fees, returns and what is left for ads and profit" width="1200" height="460" /></p>
+<p><img src="/blog/break-even-roas-order-split.png" alt="How a $60 order splits into product cost, shipping, fees, returns and what is left for ads and profit" style="width:100%;height:auto" /></p>
 
 <p>That leaves about <strong>$30.20</strong> per order before ads, or roughly <strong>50%</strong> of the order value.</p>
 
