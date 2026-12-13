@@ -78,7 +78,7 @@ function Row({
         display: "flex",
         alignItems: "baseline",
         gap: 1,
-        py: 1.25,
+        py: 0.9,
         opacity: shown ? 1 : 0,
         transform: shown ? "none" : "translateY(6px)",
         transition: "all .45s cubic-bezier(.2,.8,.2,1)",
@@ -113,7 +113,7 @@ function Total({ label, value, done }: { label: string; value: string; done: boo
       <Typography
         sx={{
           fontFamily: SERIF,
-          fontSize: { xs: 40, sm: 48 },
+          fontSize: { xs: 36, sm: 42 },
           fontWeight: 600,
           lineHeight: 1,
           color: done ? GREEN : NAVY,
@@ -178,17 +178,46 @@ function Dashboard() {
     <Box
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      sx={{
-        animation: `${fadeUp} 1s ease-out 0.3s both`,
-        background: PAPER,
-        border: `1px solid ${RULE}`,
-        borderRadius: "6px",
-        boxShadow: "0 24px 60px rgba(27,43,66,0.10)",
-        px: { xs: 3, sm: 5 },
-        py: { xs: 3.5, sm: 5 },
-      }}
+      sx={{ animation: `${fadeUp} 1s ease-out 0.3s both`, px: { xs: 1, md: 2 } }}
     >
-      <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2.5, mb: 2 }}>
+      {/* Laptop lid */}
+      <Box
+        sx={{
+          position: "relative",
+          background: "linear-gradient(180deg, #2a2d33 0%, #16181c 100%)",
+          borderRadius: { xs: "14px 14px 4px 4px", md: "20px 20px 6px 6px" },
+          p: { xs: "10px", md: "14px" },
+          pt: { xs: "18px", md: "22px" },
+          boxShadow: "0 40px 80px rgba(27,43,66,0.22), inset 0 0 0 1px rgba(255,255,255,0.06)",
+        }}
+      >
+        {/* camera */}
+        <Box sx={{ position: "absolute", top: { xs: 7, md: 9 }, left: "50%", width: 6, height: 6, ml: "-3px", borderRadius: "50%", background: "#3b4048" }} />
+
+        {/* Screen */}
+        <Box sx={{ background: PAPER, borderRadius: "4px", overflow: "hidden" }}>
+          {/* app bar */}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.75,
+              px: 2,
+              py: 1.1,
+              borderBottom: `1px solid ${RULE}`,
+              background: "#f6f3ec",
+            }}
+          >
+            {["#e8e3d8", "#e8e3d8", "#e8e3d8"].map((c, i) => (
+              <Box key={i} sx={{ width: 9, height: 9, borderRadius: "50%", background: c, border: "1px solid #d9d3c5" }} />
+            ))}
+            <Typography sx={{ flex: 1, textAlign: "center", fontFamily: SANS, fontSize: 11, fontWeight: 600, color: "#8a8376", mr: 4 }}>
+              Merraki · Your numbers
+            </Typography>
+          </Box>
+
+          <Box sx={{ px: { xs: 2.5, sm: 4 }, pt: { xs: 2.5, sm: 3 }, pb: { xs: 2.5, sm: 3 } }}>
+      <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2.5, mb: 1.5 }}>
         {(["ecommerce", "saas"] as View[]).map((k) => (
           <Box
             key={k}
@@ -223,23 +252,51 @@ function Dashboard() {
           fontFamily: SERIF,
           fontStyle: "italic",
           fontWeight: 500,
-          fontSize: { xs: 28, sm: 34 },
+          fontSize: { xs: 24, sm: 29 },
           lineHeight: 1.15,
           color: NAVY,
-          mb: 3,
+          mb: 2,
           animation: `${fadeUp} .5s ease-out both`,
         }}
       >
         {view === "ecommerce" ? "What's actually left from one order?" : "How long will the cash last?"}
       </Typography>
 
-      <Box key={`${view}-${run}`} sx={{ minHeight: { sm: 190 } }}>
+      <Box key={`${view}-${run}`} sx={{ minHeight: { sm: 170 } }}>
         {view === "ecommerce" ? <OrderScene /> : <RunwayScene />}
       </Box>
 
-      <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#aaa395", mt: 3 }}>
+      <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#aaa395", mt: 2 }}>
         Example figures
       </Typography>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Laptop base */}
+      <Box sx={{ position: "relative", mx: { xs: "-6%", md: "-9%" } }}>
+        <Box
+          sx={{
+            height: { xs: 12, md: 16 },
+            background: "linear-gradient(180deg, #e9ebef 0%, #c9cdd4 55%, #a9aeb7 100%)",
+            borderRadius: "2px 2px 14px 14px",
+            boxShadow: "0 18px 30px rgba(27,43,66,0.18)",
+          }}
+        />
+        {/* thumb notch */}
+        <Box
+          sx={{
+            position: "absolute",
+            top: 0,
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "16%",
+            height: { xs: 5, md: 6 },
+            background: "linear-gradient(180deg, #b9bec6, #d4d8de)",
+            borderRadius: "0 0 8px 8px",
+          }}
+        />
+      </Box>
     </Box>
   );
 }
@@ -459,8 +516,8 @@ export function HeroSection() {
           position: "relative",
           zIndex: 1,
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
-          gap: { xs: 6, md: 10 },
+          gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1fr) minmax(0, 1fr)" },
+          gap: { xs: 7, md: 8 },
           alignItems: "center",
         }}
       >
