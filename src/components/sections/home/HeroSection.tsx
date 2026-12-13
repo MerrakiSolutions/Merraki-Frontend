@@ -17,6 +17,7 @@ const RULE = "#e6e1d6";
 const fadeUp = keyframes`from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; }`;
 const drawBg = keyframes`from { stroke-dashoffset: 3000; } to { stroke-dashoffset: 0; }`;
 const glow = keyframes`0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: .85; transform: scale(1.06); }`;
+const bob = keyframes`0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); }`;
 const wordIn = keyframes`from { opacity: 0; transform: translateY(0.35em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); }`;
 const lineOut = keyframes`from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-0.25em); }`;
 
@@ -178,8 +179,22 @@ function Dashboard() {
     <Box
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      sx={{ animation: `${fadeUp} 1s ease-out 0.3s both`, px: { xs: 1, md: 2 } }}
+      sx={{
+        animation: `${fadeUp} 1s ease-out 0.3s both`,
+        perspective: "1800px",
+        mr: { md: "-3%", lg: "-5%" },
+        ml: { md: "2%" },
+      }}
     >
+     <Box sx={{ animation: `${bob} 7s ease-in-out infinite` }}>
+     <Box
+      sx={{
+        transformStyle: "preserve-3d",
+        transform: { xs: "none", md: "rotateY(-20deg) rotateX(9deg) rotateZ(1.5deg)" },
+        transition: "transform .9s cubic-bezier(.2,.8,.2,1)",
+        "&:hover": { transform: { md: "rotateY(-10deg) rotateX(5deg) rotateZ(0.5deg)" } },
+      }}
+     >
       {/* Laptop lid */}
       <Box
         sx={{
@@ -195,7 +210,17 @@ function Dashboard() {
         <Box sx={{ position: "absolute", top: { xs: 7, md: 9 }, left: "50%", width: 6, height: 6, ml: "-3px", borderRadius: "50%", background: "#3b4048" }} />
 
         {/* Screen */}
-        <Box sx={{ background: PAPER, borderRadius: "4px", overflow: "hidden" }}>
+        <Box sx={{ position: "relative", background: PAPER, borderRadius: "4px", overflow: "hidden" }}>
+          <Box
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              inset: 0,
+              pointerEvents: "none",
+              zIndex: 2,
+              background: "linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 60%)",
+            }}
+          />
           {/* app bar */}
           <Box
             sx={{
@@ -273,30 +298,62 @@ function Dashboard() {
         </Box>
       </Box>
 
-      {/* Laptop base */}
-      <Box sx={{ position: "relative", mx: { xs: "-6%", md: "-9%" } }}>
+      {/* Keyboard deck, seen at an angle */}
+      <Box
+        sx={{
+          position: "relative",
+          mx: { xs: "-5%", md: "-7%" },
+          height: { xs: 14, md: 120 },
+          background: "linear-gradient(180deg, #e4e7ec 0%, #d3d7de 60%, #b9bec7 100%)",
+          borderRadius: { xs: "2px 2px 12px 12px", md: "3px 3px 18px 18px" },
+          transformOrigin: "top center",
+          transform: { md: "perspective(700px) rotateX(64deg)" },
+          mt: { md: "-1px" },
+          boxShadow: "0 30px 40px rgba(27,43,66,0.22)",
+        }}
+      >
         <Box
           sx={{
-            height: { xs: 12, md: 16 },
-            background: "linear-gradient(180deg, #e9ebef 0%, #c9cdd4 55%, #a9aeb7 100%)",
-            borderRadius: "2px 2px 14px 14px",
-            boxShadow: "0 18px 30px rgba(27,43,66,0.18)",
+            display: { xs: "none", md: "block" },
+            position: "absolute",
+            top: "10%",
+            left: "9%",
+            right: "9%",
+            height: "46%",
+            borderRadius: "6px",
+            background:
+              "repeating-linear-gradient(90deg, #c2c7cf 0 18px, #d3d7de 18px 22px), #c2c7cf",
+            opacity: 0.55,
           }}
         />
-        {/* thumb notch */}
+        <Box
+          sx={{
+            display: { xs: "none", md: "block" },
+            position: "absolute",
+            top: "62%",
+            left: "37%",
+            right: "37%",
+            height: "30%",
+            borderRadius: "6px",
+            background: "#cdd1d8",
+            boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.05)",
+          }}
+        />
         <Box
           sx={{
             position: "absolute",
             top: 0,
             left: "50%",
             transform: "translateX(-50%)",
-            width: "16%",
-            height: { xs: 5, md: 6 },
-            background: "linear-gradient(180deg, #b9bec6, #d4d8de)",
-            borderRadius: "0 0 8px 8px",
+            width: "18%",
+            height: { xs: 5, md: 8 },
+            background: "linear-gradient(180deg, #aeb3bc, #cfd3da)",
+            borderRadius: "0 0 10px 10px",
           }}
         />
       </Box>
+     </Box>
+     </Box>
     </Box>
   );
 }
