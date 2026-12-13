@@ -76,7 +76,7 @@ function Row({
         display: "flex",
         alignItems: "baseline",
         gap: 1,
-        py: 0.5,
+        py: 1.25,
         opacity: shown ? 1 : 0,
         transform: shown ? "none" : "translateY(6px)",
         transition: "all .45s cubic-bezier(.2,.8,.2,1)",
@@ -128,68 +128,32 @@ function Total({ label, value, done }: { label: string; value: string; done: boo
 function OrderScene() {
   const [step, setStep] = useState(0);
   useEffect(() => {
-    const id = setInterval(() => setStep((s) => (s < COSTS.length + 1 ? s + 1 : s)), STEP_MS);
+    const id = setInterval(() => setStep((s) => (s < 3 ? s + 1 : s)), 700);
     return () => clearInterval(id);
   }, []);
-  const costsShown = Math.max(0, step - 1);
-  const left = ORDER - COSTS.slice(0, costsShown).reduce((t, [, v]) => t + v, 0);
-  const shown = useTween(left);
-  const done = costsShown >= COSTS.length;
-
+  const costs = COSTS.reduce((t, [, v]) => t + v, 0);
+  const left = useTween(step >= 3 ? ORDER - costs : ORDER, 900);
   return (
     <Box>
-      <Row label="Order value" value={money(ORDER).replace(".00", "")} shown={step >= 1} tone="plain" />
-      {COSTS.map(([label, v], i) => (
-        <Row key={label} label={label} value={"−" + money(v).replace(".00", "")} shown={i < costsShown} />
-      ))}
-      <Total label="What's left" value={money(shown)} done={done} />
+      <Row label="One order" value="$80" shown={step >= 1} tone="plain" />
+      <Row label="Product, shipping, fees, returns and ads" value={"−" + money(costs)} shown={step >= 2} />
+      <Total label="What's left" value={money(left)} done={step >= 3} />
     </Box>
   );
 }
 
 function RunwayScene() {
-  const [lit, setLit] = useState(0);
-  const [rows, setRows] = useState(0);
+  const [step, setStep] = useState(0);
   useEffect(() => {
-    const r = setInterval(() => setRows((n) => (n < 2 ? n + 1 : n)), 450);
-    const t = setTimeout(() => {
-      const id = setInterval(() => setLit((n) => (n < MONTHS ? n + 1 : n)), 130);
-      cleanup.push(() => clearInterval(id));
-    }, 1000);
-    const cleanup: (() => void)[] = [];
-    return () => {
-      clearInterval(r);
-      clearTimeout(t);
-      cleanup.forEach((f) => f());
-    };
+    const id = setInterval(() => setStep((s) => (s < 3 ? s + 1 : s)), 700);
+    return () => clearInterval(id);
   }, []);
-  const done = lit >= MONTHS;
-
+  const months = useTween(step >= 3 ? MONTHS : 0, 1100);
   return (
     <Box>
-      <Row label="Cash in the bank" value="$540,000" shown={rows >= 1} tone="plain" />
-      <Row label="Monthly burn" value="−$30,000" shown={rows >= 2} />
-      <Box sx={{ py: 1.75 }}>
-        <Typography sx={{ fontFamily: SANS, fontSize: 12, color: "#7d8691", mb: 1.25 }}>
-          Each mark is one month of cash
-        </Typography>
-        <Box sx={{ display: "flex", gap: "5px", alignItems: "flex-end", height: 44 }}>
-          {Array.from({ length: MONTHS }).map((_, i) => (
-            <Box
-              key={i}
-              sx={{
-                flex: 1,
-                height: i < lit ? `${100 - i * 3.2}%` : "18%",
-                borderRadius: "2px",
-                background: i < lit ? (i === MONTHS - 1 ? GREEN : NAVY) : "#e9e4da",
-                opacity: i < lit ? 1 - i * 0.03 : 1,
-                transition: "all .35s ease",
-              }}
-            />
-          ))}
-        </Box>
-      </Box>
-      <Total label="Cash runway" value={`${lit} months`} done={done} />
+      <Row label="Cash in the bank" value="$540,000" shown={step >= 1} tone="plain" />
+      <Row label="Monthly burn" value="−$30,000" shown={step >= 2} />
+      <Total label="Cash runway" value={`${Math.round(months)} months`} done={step >= 3} />
     </Box>
   );
 }
@@ -204,7 +168,7 @@ function Dashboard() {
     const id = setInterval(() => {
       setView((v) => (v === "ecommerce" ? "saas" : "ecommerce"));
       setRun((r) => r + 1);
-    }, 7500);
+    }, 6500);
     return () => clearInterval(id);
   }, [paused]);
 
@@ -212,94 +176,68 @@ function Dashboard() {
     <Box
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      sx={{ position: "relative", animation: `${fadeUp} 1s ease-out 0.3s both` }}
+      sx={{
+        animation: `${fadeUp} 1s ease-out 0.3s both`,
+        background: PAPER,
+        border: `1px solid ${RULE}`,
+        borderRadius: "6px",
+        boxShadow: "0 24px 60px rgba(27,43,66,0.07)",
+        px: { xs: 3, sm: 5 },
+        py: { xs: 3.5, sm: 5 },
+      }}
     >
-      {/* sheet underneath for depth */}
-      <Box
+      <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 2.5, mb: 2 }}>
+        {(["ecommerce", "saas"] as View[]).map((k) => (
+          <Box
+            key={k}
+            component="button"
+            onClick={() => {
+              setView(k);
+              setRun((r) => r + 1);
+              setPaused(true);
+            }}
+            sx={{
+              border: 0,
+              background: "none",
+              p: 0,
+              pb: 0.5,
+              cursor: "pointer",
+              fontFamily: SANS,
+              fontSize: 13,
+              fontWeight: 600,
+              color: view === k ? NAVY : "#a3a9b2",
+              borderBottom: `1.5px solid ${view === k ? GREEN : "transparent"}`,
+              transition: "all .25s",
+            }}
+          >
+            {k === "ecommerce" ? "Ecommerce" : "SaaS"}
+          </Box>
+        ))}
+      </Box>
+
+      <Typography
+        key={`t-${view}-${run}`}
         sx={{
-          position: "absolute",
-          inset: 0,
-          transform: "translate(14px, 14px)",
-          background: "#f1ede4",
-          border: `1px solid ${RULE}`,
-          borderRadius: "4px",
-        }}
-      />
-      <Box
-        sx={{
-          position: "relative",
-          background: PAPER,
-          border: `1px solid ${RULE}`,
-          borderRadius: "4px",
-          boxShadow: "0 30px 60px rgba(27,43,66,0.08)",
-          px: { xs: 3, sm: 5 },
-          pt: { xs: 3, sm: 3.5 },
-          pb: { xs: 2.5, sm: 3 },
+          fontFamily: SERIF,
+          fontStyle: "italic",
+          fontWeight: 500,
+          fontSize: { xs: 28, sm: 34 },
+          lineHeight: 1.15,
+          color: NAVY,
+          mb: 3,
+          animation: `${fadeUp} .5s ease-out both`,
         }}
       >
-        {/* letterhead */}
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2.5 }}>
-          <Typography
-            sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", color: "#8a8376" }}
-          >
-            MERRAKI · STATEMENT
-          </Typography>
-          <Box sx={{ display: "flex", gap: 2.5 }}>
-            {(["ecommerce", "saas"] as View[]).map((k) => (
-              <Box
-                key={k}
-                component="button"
-                onClick={() => {
-                  setView(k);
-                  setRun((r) => r + 1);
-                  setPaused(true);
-                }}
-                sx={{
-                  border: 0,
-                  background: "none",
-                  p: 0,
-                  pb: 0.5,
-                  cursor: "pointer",
-                  fontFamily: SANS,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: view === k ? NAVY : "#9aa1ab",
-                  borderBottom: `1.5px solid ${view === k ? GREEN : "transparent"}`,
-                  transition: "all .25s",
-                }}
-              >
-                {k === "ecommerce" ? "Ecommerce" : "SaaS"}
-              </Box>
-            ))}
-          </Box>
-        </Box>
+        {view === "ecommerce" ? "What's actually left from one order?" : "How long will the cash last?"}
+      </Typography>
 
-        <Typography
-          key={`t-${view}-${run}`}
-          sx={{
-            fontFamily: SERIF,
-            fontStyle: "italic",
-            fontWeight: 500,
-            fontSize: { xs: 26, sm: 30 },
-            lineHeight: 1.1,
-            color: NAVY,
-            mb: 1,
-            pb: 1.5,
-            borderBottom: `1px solid ${RULE}`,
-            animation: `${fadeUp} .5s ease-out both`,
-          }}
-        >
-          {view === "ecommerce" ? "What's actually left from one order?" : "How long will the cash last?"}
-        </Typography>
-
-        <Box key={`${view}-${run}`} sx={{ minHeight: { sm: 320 } }}>
-          {view === "ecommerce" ? <OrderScene /> : <RunwayScene />}
-        </Box>
-
-        <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#a39c8e", mt: 2.5 }}>
-          Example figures for illustration
-        </Typography>
+      <Box key={`${view}-${run}`} sx={{ minHeight: { sm: 190 } }}>
+        {view === "ecommerce" ? <OrderScene /> : <RunwayScene />}
       </Box>
+
+      <Typography sx={{ fontFamily: SANS, fontSize: 11, color: "#aaa395", mt: 3 }}>
+        Example figures
+      </Typography>
     </Box>
   );
 }
@@ -474,7 +412,7 @@ export function HeroSection() {
           minHeight: { md: "calc(100svh - 72px)" },
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
-          gap: { xs: 6, md: 8 },
+          gap: { xs: 6, md: 10 },
           alignItems: "center",
         }}
       >
@@ -508,13 +446,12 @@ export function HeroSection() {
           </Typography>
 
           <Typography
-            sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 18 }, lineHeight: 1.65, color: INK, maxWidth: 480, mb: 4 }}
+            sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 18 }, lineHeight: 1.65, color: INK, maxWidth: 440, mb: 5 }}
           >
-            Daily P&amp;Ls, financial models and fractional CFO support for ecommerce brands and SaaS
-            companies. Know your profit, your cash and your next move.
+            Daily P&amp;Ls, financial models and CFO support for ecommerce brands and SaaS companies.
           </Typography>
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 3.5, flexWrap: "wrap", mb: 5 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 3.5, flexWrap: "wrap" }}>
             <Button
               component={Link}
               href="/book-consultation"
@@ -557,27 +494,6 @@ export function HeroSection() {
             </Box>
           </Box>
 
-          <Box sx={{ display: "flex", borderTop: `1px solid ${RULE}`, pt: 3, maxWidth: 520 }}>
-            {[
-              ["150+", "financial models"],
-              ["50+", "founders & companies"],
-              ["10+", "countries"],
-            ].map(([n, l], i) => (
-              <Box
-                key={l}
-                sx={{
-                  flex: 1,
-                  pl: i === 0 ? 0 : { xs: 2, sm: 3 },
-                  borderLeft: i === 0 ? "none" : `1px solid ${RULE}`,
-                }}
-              >
-                <Typography sx={{ fontFamily: SERIF, fontSize: { xs: 32, sm: 40 }, fontWeight: 500, color: NAVY, lineHeight: 1, fontVariantNumeric: "lining-nums" }}>
-                  {n}
-                </Typography>
-                <Typography sx={{ fontFamily: SANS, fontSize: 13, color: "#6b7684", mt: 0.75 }}>{l}</Typography>
-              </Box>
-            ))}
-          </Box>
         </Box>
 
         {/* RIGHT */}
