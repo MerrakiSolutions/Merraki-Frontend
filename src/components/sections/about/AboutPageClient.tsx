@@ -191,12 +191,6 @@ export function AboutPageClient() {
               preserveAspectRatio="xMaxYMax slice"
               sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             >
-              <defs>
-                <pattern id="about-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-                  <path d="M80 0 L0 0 0 80" fill="none" stroke="rgba(37,57,87,0.06)" strokeWidth={1} />
-                </pattern>
-              </defs>
-              <rect width="1600" height="600" fill="url(#about-grid)" />
               <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(37,57,87,0.18)" strokeWidth={1} />
               {BARS.map(([x, h], i) => (
                 <Box
