@@ -5,16 +5,16 @@ import { keyframes } from "@mui/system";
 
 const SANS = `"DM Sans","Mona Sans",system-ui,sans-serif`;
 
-const draw = keyframes`from { stroke-dashoffset: 2200; } to { stroke-dashoffset: 0; }`;
+const draw = keyframes`from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; }`;
 const fadeUp = keyframes`from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; }`;
-const drift = keyframes`from { transform: translateX(0); } to { transform: translateX(-60px); }`;
-const twinkle = keyframes`0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; }`;
-const wave = keyframes`0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-8deg); }`;
+const rise = keyframes`from { transform: scaleY(0); } to { transform: scaleY(1); }`;
 const pop = keyframes`from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); }`;
+const breathe = keyframes`0%, 100% { opacity: 0.55; } 50% { opacity: 1; }`;
 
-const STARS = [
-  [180, 90], [320, 160], [470, 70], [640, 130], [760, 60], [900, 150],
-  [1040, 80], [1180, 120], [1330, 60], [1480, 140], [560, 210], [1120, 210],
+// Bars on the right of the hero: x position and height (viewBox 1600x600, baseline y=520)
+const BARS = [
+  [860, 120], [940, 150], [1020, 135], [1100, 190], [1180, 175],
+  [1260, 240], [1340, 225], [1420, 290], [1500, 330],
 ];
 
 const NUMBERS = [
@@ -191,60 +191,60 @@ export function AboutPageClient() {
               preserveAspectRatio="xMidYMax slice"
               sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
             >
-              {STARS.map(([x, y], i) => (
+              <defs>
+                <pattern id="about-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                  <path d="M80 0 L0 0 0 80" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={1} />
+                </pattern>
+              </defs>
+              <rect width="1600" height="600" fill="url(#about-grid)" />
+              <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(255,255,255,0.18)" strokeWidth={1} />
+              {BARS.map(([x, h], i) => (
                 <Box
-                  component="circle"
-                  key={`${x}-${y}`}
-                  cx={x}
-                  cy={y}
-                  r={i % 3 === 0 ? 2.2 : 1.5}
-                  fill="#ffffff"
-                  sx={{ animation: `${twinkle} ${3 + (i % 4)}s ease-in-out ${i * 0.4}s infinite` }}
+                  component="rect"
+                  key={x}
+                  x={x - 26}
+                  y={520 - h}
+                  width={52}
+                  height={h}
+                  rx={6}
+                  fill={i === BARS.length - 1 ? "rgba(143,207,176,0.55)" : "rgba(255,255,255,0.09)"}
+                  sx={{
+                    transformOrigin: `${x}px 520px`,
+                    animation: `${rise} 0.9s cubic-bezier(.2,.8,.2,1) ${0.2 + i * 0.12}s both`,
+                  }}
                 />
               ))}
-              <Box component="g" sx={{ animation: `${drift} 28s ease-in-out infinite alternate` }}>
-                <path
-                  d="M-100 600 L120 380 L260 450 L430 300 L560 390 L740 250 L900 360 L1060 240 L1220 330 L1400 220 L1700 400 L1700 600 Z"
-                  fill="rgba(255,255,255,0.05)"
-                />
-              </Box>
-              <path
-                d="M-50 600 L150 440 L300 500 L470 370 L640 470 L820 340 L980 450 L1150 320 L1290 170 L1420 300 L1650 430 L1650 600 Z"
-                fill="rgba(255,255,255,0.08)"
-              />
-              <path
-                d="M0 600 L0 540 L200 500 L380 545 L560 480 L760 530 L960 470 L1160 520 L1360 490 L1600 530 L1600 600 Z"
-                fill="#172538"
-              />
               <Box
                 component="path"
-                d="M40 520 C180 500 260 470 360 450 S540 430 640 400 S820 330 940 320 S1140 250 1290 172"
+                d="M60 470 C220 455 360 440 520 420 S760 390 860 370 S1020 345 1100 300 S1260 262 1340 250 S1460 200 1500 160"
                 fill="none"
                 stroke="#8FCFB0"
                 strokeWidth={3}
                 strokeLinecap="round"
-                strokeDasharray="2200"
-                sx={{ animation: `${draw} 3.6s cubic-bezier(.4,0,.2,1) 0.4s both` }}
+                strokeDasharray="2000"
+                sx={{ animation: `${draw} 3s cubic-bezier(.4,0,.2,1) 1.2s both` }}
               />
-              {[[360, 450], [640, 400], [940, 320]].map(([x, y], i) => (
+              {[[860, 370], [1100, 300], [1340, 250]].map(([x, y], i) => (
                 <Box
                   component="circle"
                   key={`d${x}`}
                   cx={x}
                   cy={y}
-                  r={6}
+                  r={5}
                   fill="#8FCFB0"
-                  sx={{ transformOrigin: `${x}px ${y}px`, animation: `${pop} 0.5s ease-out ${1.2 + i * 0.8}s both` }}
+                  sx={{ transformOrigin: `${x}px ${y}px`, animation: `${pop} 0.4s ease-out ${2 + i * 0.6}s both` }}
                 />
               ))}
-              <Box component="g" sx={{ animation: `${pop} 0.6s ease-out 3.9s both`, transformOrigin: "1290px 172px" }}>
-                <line x1="1290" y1="172" x2="1290" y2="112" stroke="#ffffff" strokeWidth={3} />
+              <Box component="g" sx={{ transformOrigin: "1500px 160px", animation: `${pop} 0.5s ease-out 4.1s both` }}>
                 <Box
-                  component="path"
-                  d="M1290 112 L1336 124 L1290 138 Z"
-                  fill="#8FCFB0"
-                  sx={{ transformOrigin: "1290px 125px", animation: `${wave} 2.6s ease-in-out 4.5s infinite` }}
+                  component="circle"
+                  cx={1500}
+                  cy={160}
+                  r={16}
+                  fill="rgba(143,207,176,0.25)"
+                  sx={{ animation: `${breathe} 2.8s ease-in-out 4.6s infinite` }}
                 />
+                <circle cx="1500" cy="160" r="7" fill="#8FCFB0" />
               </Box>
             </Box>
             <Box
