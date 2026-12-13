@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import {
-  DM_Sans,
-  IBM_Plex_Sans,
-  Caveat,
-  Cormorant_Garamond,
-  Inter,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import { Providers } from "./providers";
 import { PageWrapper } from "@/components/layout/PageWrapper/PageWrapper";
@@ -16,32 +10,37 @@ import { ClientShell } from "@/components/layout/ClientShell/ClientShell";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+// Fonts are stored in src/fonts so builds don't depend on downloading from Google
+const inter = localFont({
+  src: "../fonts/inter.woff2",
+  variable: "--font-sans",
+  weight: "100 900",
+});
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  src: "../fonts/dm-sans.woff2",
   variable: "--font-display",
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "100 1000",
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+const ibmPlexSans = localFont({
+  src: "../fonts/ibm-plex-sans.woff2",
   variable: "--font-body",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "100 700",
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const caveat = localFont({
+  src: "../fonts/caveat.woff2",
+  weight: "400 700",
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const cormorant = localFont({
+  src: "../fonts/cormorant-garamond.woff2",
   variable: "--font-cormorant",
+  weight: "300 700",
 });
 
 export const metadata: Metadata = {
