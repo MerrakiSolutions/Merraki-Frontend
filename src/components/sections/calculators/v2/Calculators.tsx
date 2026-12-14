@@ -3,7 +3,7 @@
 import { Box, Typography } from "@mui/material";
 import { useState } from "react";
 import { CalcPage, Field, Headline, MiniChart, Stats, num, pct, shortUsd, usd, useTween, SANS } from "./CalcKit";
-import { breakeven, margins, roas, runway, valuation } from "./calcMath";
+import { breakeven, ltv, margins, roas, runway, valuation } from "./calcMath";
 
 function useForm<T extends Record<string, string>>(init: T) {
   const [f, setF] = useState(init);
@@ -33,7 +33,7 @@ export function RunwayCalc() {
         <>
           <Field label="Cash in the bank" prefix="$" {...bind("cash")} />
           <Field label="Monthly revenue" prefix="$" {...bind("revenue")} />
-          <Field label="Monthly expenses" prefix="$" hint="Everything you spend in a month, including product costs and salaries." {...bind("expenses")} />
+          <Field label="Monthly expenses" prefix="$" hint="Everything you spend in a month: stock purchases, ads, shipping, team and tools." {...bind("expenses")} />
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
             <Field label="Revenue growth" suffix="% / month" {...bind("revGrowth")} />
             <Field label="Expense growth" suffix="% / month" {...bind("expGrowth")} />
@@ -69,6 +69,7 @@ export function RunwayCalc() {
         title: "How to read your runway",
         points: [
           "Runway is how many months your cash lasts at your current burn. Burn is expenses minus revenue.",
+          "For a store, big stock orders are the usual cash trap: plan them into your expenses, not just your margins.",
           "Growth changes everything: if revenue grows faster than costs, runway stretches, and you may never run out.",
           "Under 6 months is urgent. 12 to 18 months is a comfortable place to raise from.",
         ],
@@ -86,26 +87,26 @@ export function BreakevenCalc() {
   return (
     <CalcPage
       kicker="BREAK-EVEN CALCULATOR"
-      title="How many sales do you need to break even?"
-      intro="Enter your price, cost per unit and monthly fixed costs. See the sales you need each month to cover everything."
+      title="How many orders do you need to break even?"
+      intro="Enter your average order value, what each order costs you, and your monthly fixed costs. See the orders you need each month to cover everything."
       inputs={
         <>
-          <Field label="Selling price per unit" prefix="$" {...bind("price")} />
-          <Field label="Variable cost per unit" prefix="$" hint="Product cost, shipping, packaging and payment fees for one unit." {...bind("varCost")} />
-          <Field label="Monthly fixed costs" prefix="$" hint="Salaries, rent, software and other costs that don't change with sales." {...bind("fixed")} />
+          <Field label="Average order value" prefix="$" {...bind("price")} />
+          <Field label="Cost per order" prefix="$" hint="Product cost, shipping, packaging, payment fees and ad spend per order." {...bind("varCost")} />
+          <Field label="Monthly fixed costs" prefix="$" hint="Team, software, warehouse rent and other costs that don't change with orders." {...bind("fixed")} />
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-            <Field label="Units sold now" suffix="/ month" {...bind("units")} />
-            <Field label="Sales growth" suffix="% / month" {...bind("growth")} />
+            <Field label="Orders now" suffix="/ month" {...bind("units")} />
+            <Field label="Order growth" suffix="% / month" {...bind("growth")} />
           </Box>
         </>
       }
       results={
         r.beUnits === null ? (
-          <Headline label="Break-even" tone="bad" value="Not possible" sub="Each sale costs more than it earns. Raise the price or lower the cost per unit first." />
+          <Headline label="Break-even" tone="bad" value="Not possible" sub="Each order costs more than it brings in. Raise prices or cut the cost per order first." />
         ) : (
           <>
             <Headline
-              label="Units needed each month"
+              label="Orders needed each month"
               value={Math.round(shown).toLocaleString("en-US")}
               tone={r.profitNow >= 0 ? "good" : "light"}
               sub={
@@ -119,7 +120,7 @@ export function BreakevenCalc() {
             <Stats
               items={[
                 { label: "Break-even revenue", value: `${shortUsd(r.beRevenue!)}/mo` },
-                { label: "Earned per unit", value: usd(r.contrib, 2) },
+                { label: "Earned per order", value: usd(r.contrib, 2) },
                 { label: "Contribution margin", value: pct(r.cm) },
               ]}
             />
@@ -128,11 +129,11 @@ export function BreakevenCalc() {
         )
       }
       explain={{
-        title: "How break-even works",
+        title: "How break-even works for a store",
         points: [
-          "Each sale earns its price minus its variable cost. That's your contribution per unit.",
-          "Break-even is when those contributions cover your fixed costs for the month.",
-          "To get there faster: raise prices, cut the cost per unit, or keep fixed costs flat while you grow.",
+          "Each order earns its value minus everything it costs to fulfil and acquire. That's what's left per order.",
+          "Break-even is when what's left across all orders covers your fixed costs for the month.",
+          "To get there faster: raise AOV with bundles, cut shipping or ad cost per order, or keep fixed costs flat while you grow.",
         ],
       }}
     />
@@ -141,55 +142,57 @@ export function BreakevenCalc() {
 
 /* ─────────────────────────── Profit margin ─────────────────────────── */
 export function MarginCalc() {
-  const { f, bind } = useForm({ revenue: "100000", cogs: "42000", opex: "38000", interest: "2000", taxRate: "21" });
-  const r = margins({ revenue: num(f.revenue), cogs: num(f.cogs), opex: num(f.opex), interest: num(f.interest), taxRate: num(f.taxRate) });
+  const { f, bind } = useForm({ revenue: "100000", product: "35000", shipping: "12000", marketing: "28000", opex: "15000", taxRate: "21" });
+  const r = margins({ revenue: num(f.revenue), product: num(f.product), shipping: num(f.shipping), marketing: num(f.marketing), opex: num(f.opex), taxRate: num(f.taxRate) });
   const shown = useTween(r.nm);
 
   return (
     <CalcPage
-      kicker="PROFIT MARGIN CALCULATOR"
-      title="How much of every dollar do you keep?"
-      intro="Enter your revenue and costs for a month or a year. See your gross, operating and net margin."
+      kicker="STORE PROFIT CALCULATOR"
+      title="How much of every sale do you keep?"
+      intro="Enter a month of sales and costs. See your gross margin, your margin after shipping and ads, and what's left at the end."
       inputs={
         <>
-          <Field label="Revenue" prefix="$" {...bind("revenue")} />
-          <Field label="Cost of goods sold" prefix="$" hint="Product cost, packaging and anything spent to make what you sold." {...bind("cogs")} />
-          <Field label="Operating expenses" prefix="$" hint="Marketing, salaries, software, rent and fees." {...bind("opex")} />
+          <Field label="Revenue" prefix="$" hint="Sales after discounts and refunds." {...bind("revenue")} />
+          <Field label="Product cost" prefix="$" hint="What you paid for the products you sold, including freight in." {...bind("product")} />
+          <Field label="Shipping, fulfilment and fees" prefix="$" hint="Shipping, packaging, 3PL, payment and marketplace fees." {...bind("shipping")} />
+          <Field label="Marketing and ads" prefix="$" {...bind("marketing")} />
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
-            <Field label="Interest" prefix="$" {...bind("interest")} />
+            <Field label="Other operating costs" prefix="$" hint="Team, software, rent." {...bind("opex")} />
             <Field label="Tax rate" suffix="%" {...bind("taxRate")} />
           </Box>
         </>
       }
       results={
         <>
-          <Headline label="Net profit margin" value={pct(shown)} tone={r.net >= 0 ? "good" : "bad"} sub={`You keep ${usd(r.net)} of ${usd(num(f.revenue))} in revenue.`} />
+          <Headline label="Net profit margin" value={pct(shown)} tone={r.net >= 0 ? "good" : "bad"} sub={`You keep ${usd(r.net)} of ${usd(num(f.revenue))} in sales.`} />
           <Stats
             items={[
               { label: "Gross margin", value: pct(r.gm) },
-              { label: "Operating margin", value: pct(r.om) },
+              { label: "After shipping and ads", value: pct(r.cm) },
               { label: "Net profit", value: shortUsd(r.net) },
             ]}
           />
           <MiniChart
             kind="bar"
-            zero
             data={[
-              { x: "Revenue", y: num(f.revenue) },
-              { x: "Gross", y: r.gross },
-              { x: "Operating", y: r.operating },
-              { x: "Net", y: r.net },
+              { x: "Sales", y: num(f.revenue) },
+              { x: "Product", y: -num(f.product) },
+              { x: "Shipping", y: -num(f.shipping) },
+              { x: "Ads", y: -num(f.marketing) },
+              { x: "Other", y: -num(f.opex) },
+              { x: "Kept", y: r.net },
             ]}
-            caption="Revenue → gross → operating → net"
+            caption="Where each month's sales go"
           />
         </>
       }
       explain={{
-        title: "What each margin tells you",
+        title: "The three margins that matter for a store",
         points: [
-          "Gross margin shows if your product itself makes money. For ecommerce, under 50% leaves little room for ads.",
-          "Operating margin shows if the business makes money after marketing, team and running costs.",
-          "Net margin is what's left after interest and tax: what you actually keep.",
+          "Gross margin is sales minus product cost. It shows how much room you have for everything else.",
+          "Margin after shipping and ads (contribution margin) shows if each sale actually makes money. This is where most brands leak.",
+          "Net margin is what's left after the team, tools and tax: what you actually keep.",
         ],
       }}
     />
@@ -348,6 +351,74 @@ export function ValuationCalc() {
           "Discounted cash flow: future profits (after a 25% tax allowance), valued in today's money at your discount rate.",
           "EBITDA multiple: next year's profit times what similar businesses sell for. Only works once you're profitable.",
           "Revenue multiple: next year's revenue times a market multiple. Common for fast-growing and SaaS companies.",
+        ],
+      }}
+    />
+  );
+}
+
+/* ─────────────────────────── LTV vs CAC ─────────────────────────── */
+export function LtvCalc() {
+  const { f, bind } = useForm({ aov: "60", marginPct: "45", ordersPerYear: "2.5", years: "2", cac: "35" });
+  const r = ltv({ aov: num(f.aov), marginPct: num(f.marginPct), ordersPerYear: num(f.ordersPerYear), years: num(f.years), cac: num(f.cac) });
+  const shown = useTween(r.ratio ?? 0);
+  const tone = r.ratio === null ? "light" : r.ratio >= 3 ? "good" : r.ratio < 1 ? "bad" : "light";
+
+  return (
+    <CalcPage
+      kicker="CUSTOMER LTV CALCULATOR"
+      title="Is a customer worth what you pay to get them?"
+      intro="Enter your order value, margin, how often customers come back, and what you pay to acquire one. See lifetime value against acquisition cost."
+      inputs={
+        <>
+          <Field label="Average order value" prefix="$" {...bind("aov")} />
+          <Field label="Gross margin" suffix="%" hint="After product cost, shipping and fees." {...bind("marginPct")} />
+          <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
+            <Field label="Orders per customer" suffix="/ year" {...bind("ordersPerYear")} />
+            <Field label="Customer stays for" suffix="years" {...bind("years")} />
+          </Box>
+          <Field label="Cost to acquire a customer (CAC)" prefix="$" hint="Ad spend divided by new customers." {...bind("cac")} />
+        </>
+      }
+      results={
+        <>
+          <Headline
+            label="LTV to CAC"
+            tone={tone}
+            value={r.ratio === null ? "—" : `${shown.toFixed(1)}x`}
+            sub={
+              r.ratio === null
+                ? "Add your acquisition cost to compare."
+                : r.ratio >= 3
+                  ? "Healthy. Each customer brings back well over what you pay for them."
+                  : r.ratio >= 1
+                    ? "Thin. You earn back your acquisition cost, with little left over."
+                    : "Each new customer loses money over their lifetime."
+            }
+          />
+          <Stats
+            items={[
+              { label: "Lifetime profit per customer", value: usd(r.value, 0) },
+              { label: "Profit per order", value: usd(r.profitPerOrder, 2) },
+              { label: "Payback", value: r.paybackMonths === null ? "—" : r.paybackOrders! <= 1 ? "First order" : `${r.paybackMonths.toFixed(1)} months` },
+            ]}
+          />
+          <MiniChart
+            kind="bar"
+            data={Array.from({ length: Math.max(1, Math.min(12, Math.round(num(f.ordersPerYear) * num(f.years)))) }, (_, k) => ({
+              x: `Order ${k + 1}`,
+              y: r.profitPerOrder * (k + 1) - num(f.cac),
+            }))}
+            caption="Profit from a customer after each order"
+          />
+        </>
+      }
+      explain={{
+        title: "Why LTV vs CAC matters",
+        points: [
+          "LTV is the profit a customer brings over their whole time with you, not just the first order.",
+          "A ratio of 3x or more is usually healthy. Under 1x means growth costs more than it earns.",
+          "Repeat orders change everything: subscriptions, email and bundles often move LTV more than cheaper ads.",
         ],
       }}
     />

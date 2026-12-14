@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/fractional-cfo", 0.9],
     ["/pricing", 0.8],
     ["/calculators/break-even-roas", 0.8],
+    ["/calculators/ltv", 0.8],
     ["/calculators/breakeven", 0.7],
     ["/calculators/margins", 0.7],
     ["/calculators/runway", 0.7],

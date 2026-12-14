@@ -5,10 +5,11 @@ import Link from "next/link";
 import { GREEN, INK, NAVY, SANS } from "./CalcKit";
 
 const CALCS = [
-  { href: "/calculators/break-even-roas", tag: "Ecommerce", title: "Break-even ROAS", text: "The ROAS your ads need before they make money." },
-  { href: "/calculators/runway", tag: "Cash", title: "Runway", text: "How many months of cash you have, with growth." },
-  { href: "/calculators/breakeven", tag: "Profit", title: "Break-even", text: "Sales you need each month to cover every cost." },
-  { href: "/calculators/margins", tag: "Profit", title: "Profit margin", text: "Gross, operating and net margin in one view." },
+  { href: "/calculators/break-even-roas", tag: "Ads", title: "Break-even ROAS", text: "The ROAS your ads need before they make money, after product, shipping, fees and returns." },
+  { href: "/calculators/margins", tag: "Profit", title: "Store profit", text: "Gross margin, margin after shipping and ads, and what you keep." },
+  { href: "/calculators/ltv", tag: "Customers", title: "LTV vs CAC", text: "Whether a customer is worth what you pay to get them." },
+  { href: "/calculators/breakeven", tag: "Orders", title: "Break-even orders", text: "Orders you need each month to cover every cost." },
+  { href: "/calculators/runway", tag: "Cash", title: "Cash runway", text: "How many months of cash you have, with growth." },
   { href: "/calculators/valuation", tag: "Fundraising", title: "Valuation", text: "A quick value range using three methods." },
 ];
 
@@ -22,7 +23,7 @@ export default function CalculatorsHub() {
             Check your numbers in a minute.
           </Typography>
           <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 17 }, color: INK, mt: 2, lineHeight: 1.6 }}>
-            Simple tools for ecommerce and SaaS founders. No sign-up, results as you type.
+            Simple tools for ecommerce founders: ads, margins, customers and cash. No sign-up, results as you type.
           </Typography>
         </Box>
 
@@ -33,7 +34,7 @@ export default function CalculatorsHub() {
               component={Link}
               href={c.href}
               sx={{
-                gridColumn: { md: i === 0 ? "span 2" : "auto" },
+                gridColumn: { md: i === 0 ? "span 2" : i === CALCS.length - 1 ? "span 3" : "auto" },
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",

@@ -45,14 +45,23 @@ export function breakeven(i: { price: number; varCost: number; fixed: number; un
   return { contrib, cm, beUnits, beRevenue, profitNow, monthsTo, series };
 }
 
-export function margins(i: { revenue: number; cogs: number; opex: number; interest: number; taxRate: number }) {
-  const gross = i.revenue - i.cogs;
-  const operating = gross - i.opex;
-  const ebt = operating - i.interest;
-  const tax = ebt > 0 ? (ebt * i.taxRate) / 100 : 0;
-  const net = ebt - tax;
+export function margins(i: { revenue: number; product: number; shipping: number; marketing: number; opex: number; taxRate: number }) {
+  const gross = i.revenue - i.product;
+  const contribution = gross - i.shipping - i.marketing;
+  const operating = contribution - i.opex;
+  const tax = operating > 0 ? (operating * i.taxRate) / 100 : 0;
+  const net = operating - tax;
   const m = (x: number) => (i.revenue > 0 ? (x / i.revenue) * 100 : 0);
-  return { gross, operating, ebt, tax, net, gm: m(gross), om: m(operating), nm: m(net) };
+  return { gross, contribution, operating, tax, net, gm: m(gross), cm: m(contribution), nm: m(net) };
+}
+
+export function ltv(i: { aov: number; marginPct: number; ordersPerYear: number; years: number; cac: number }) {
+  const profitPerOrder = (i.aov * i.marginPct) / 100;
+  const value = profitPerOrder * i.ordersPerYear * i.years;
+  const ratio = i.cac > 0 ? value / i.cac : null;
+  const paybackOrders = profitPerOrder > 0 ? i.cac / profitPerOrder : null;
+  const paybackMonths = paybackOrders !== null && i.ordersPerYear > 0 ? (paybackOrders / i.ordersPerYear) * 12 : null;
+  return { profitPerOrder, value, ratio, paybackOrders, paybackMonths };
 }
 
 export function roas(i: { aov: number; cogs: number; shipping: number; feesPct: number; returnsPct: number; currentRoas: number }) {
