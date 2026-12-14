@@ -243,6 +243,7 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: false,
       },
+      { source: "/founder-test", destination: "/", permanent: false }, // hidden until the backend server is back
       {
         source: "/TemplatesCalculators",
         destination: "/",

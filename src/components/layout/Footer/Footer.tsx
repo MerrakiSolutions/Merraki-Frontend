@@ -56,7 +56,6 @@ const FOOTER_LINKS = {
   ],
   Resources: [
     { label: "Calculators", href: "/calculators" },
-    { label: "Founder Test", href: "/founder-test" },
     { label: "Blogs", href: "/blog" },
   ],
   Company: [
@@ -392,7 +391,8 @@ export function Footer() {
   return (
     <Box component="footer" ref={wrapRef} sx={{ color: D.ink }}>
       {/* ── White newsletter band ── */}
-      <NewsletterStrip inView={inView} />
+      {/* Newsletter box is hidden until the backend server is back */}
+      {false && <NewsletterStrip inView={inView} />}
 
       {/* ── Black footer body ── */}
       <Box sx={{ background: D.bg }}>

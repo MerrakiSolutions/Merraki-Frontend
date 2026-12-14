@@ -14,7 +14,8 @@ export function HomePageClient() {
     <>
       <HeroSection />
       <ClaritySection />
-      <QuickCheckSection />
+      {/* Founder Test section is hidden until the backend server is back */}
+      {false && <QuickCheckSection />}
       <FractionalCFOSection />
       <PricingSection />
       <GlobalTrustSection />
