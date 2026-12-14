@@ -1,352 +1,279 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Box, Typography, Button } from "@mui/material";
+import { keyframes } from "@mui/system";
 import Link from "next/link";
 
 const SANS = `"DM Sans","Mona Sans",system-ui,sans-serif`;
+const NAVY = "#1b2b42";
+const GREEN = "#2F9E6E";
+const MINT = "#3EBE86";
+const INK = "#3a4652";
+
+const draw = keyframes`from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; }`;
+const riseIn = keyframes`from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; }`;
+const tickIn = keyframes`from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; }`;
 
 const PLANS = [
   {
+    step: "01",
     title: "Clarity",
-    icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273917/Launch_cagwvb.svg",
+    who: "For brands that need to see their real numbers",
     features: [
       "Daily P&L (ecommerce) or MRR dashboard (SaaS)",
       "Profit per order and break-even ROAS, or CAC, LTV and churn",
       "Cash balance and burn",
-      "Monthly summary",
-      "1 call a month",
+      "Monthly summary and 1 call a month",
     ],
   },
   {
+    step: "02",
     title: "Growth",
-    icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273917/eng_vxydcb.svg",
+    who: "For brands scaling ads, stock or headcount",
     popular: true,
     features: [
       "Everything in Clarity",
       "Cash flow forecast and runway",
       "Budget vs actuals",
       "Inventory or hiring plan",
-      "Monthly review",
-      "2 calls a month",
+      "Monthly review and 2 calls a month",
     ],
   },
   {
+    step: "03",
     title: "CFO Partner",
-    icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/cfo_v4ddqt.svg",
+    who: "For founders raising money or making big bets",
     features: [
       "Everything in Growth",
       "3-year financial model with scenarios",
-      "Fundraising support",
-      "Investor reporting",
+      "Fundraising support and investor reporting",
       "Board-ready monthly pack",
       "Weekly involvement",
     ],
   },
 ];
 
+// Step heights on desktop: each plan sits a step higher than the last
+const LIFT = [96, 48, 0];
+
 export function PricingSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        py: 8,
-        px: 3,
-        background: "#f5f7fb",
-        position: "relative",
-        overflow: "hidden",
+    <Box sx={{ background: "#f5f7fb", py: { xs: 10, md: 14 }, px: { xs: 2.5, md: 4 } }}>
+      <Box ref={ref} sx={{ maxWidth: 1180, mx: "auto" }}>
+        {/* Heading */}
+        <Box sx={{ textAlign: "center", mb: { xs: 6, md: 4 } }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, mb: 2 }}>
+            MONTHLY PLANS · ECOMMERCE &amp; SAAS
+          </Typography>
+          <Typography
+            component="h2"
+            sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "2rem", md: "3rem" }, lineHeight: 1.1, color: NAVY, letterSpacing: "-0.02em" }}
+          >
+            Start with clarity. Grow from there.
+          </Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 16, md: 18 }, color: INK, mt: 2, maxWidth: 560, mx: "auto", lineHeight: 1.6 }}>
+            Each plan builds on the one before it. Move up when your business needs more.
+          </Typography>
+        </Box>
 
-        "&::before": {
-          content: '""',
-          position: "absolute",
-          top: "18%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "900px",
-          height: "900px",
-          background:
-            "radial-gradient(circle, rgba(37,57,87,0.08) 0%, rgba(37,57,87,0.03) 35%, transparent 72%)",
-          pointerEvents: "none",
-          zIndex: 0,
-        },
-
-        "& > *": {
-          position: "relative",
-          zIndex: 1,
-        },
-      }}
-    >
-      {/* HEADING */}
-      <Box sx={{ textAlign: "center", mb: 7 }}>
-        <Typography
-          sx={{
-            fontFamily: SANS,
-            fontWeight: 800,
-            fontSize: { xs: "2rem", md: "3.2rem" },
-            color: "#253957",
-            lineHeight: 1.15,
-            display: "block",
-          }}
-        >
-          Pick the support you need
-        </Typography>
-
-        <Typography
-          sx={{
-            fontFamily: SANS,
-            fontWeight: 400,
-            fontSize: { xs: "1.8rem", md: "2.9rem" },
-            color: "#253957",
-            lineHeight: 1.2,
-            display: "block",
-          }}
-        >
-          monthly plans for ecommerce and SaaS
-        </Typography>
-      </Box>
-
-      {/* CARDS ROW */}
-      <Box
-        sx={{
-          display: "flex",
-          gap: { xs: 4, md: "40px" },
-          justifyContent: "center",
-          flexWrap: "wrap",
-          alignItems: "stretch",
-        }}
-      >
-        {PLANS.map((plan, i) => (
+        {/* Steps */}
+        <Box sx={{ position: "relative", pt: { md: 6 } }}>
+          {/* Rising line behind the cards (desktop) */}
           <Box
-            key={i}
+            component="svg"
+            viewBox="0 0 1180 260"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            sx={{ display: { xs: "none", md: "block" }, position: "absolute", left: 0, right: 0, top: 0, width: "100%", height: 260, pointerEvents: "none" }}
+          >
+            {inView && (
+              <Box
+                component="path"
+                d="M0 212 C 200 212, 320 200, 405 167 S 660 164, 795 121 S 1060 116, 1180 110"
+                fill="none"
+                stroke={MINT}
+                strokeWidth={3}
+                strokeLinecap="round"
+                strokeDasharray="1400"
+                sx={{ animation: `${draw} 1.8s cubic-bezier(.4,0,.2,1) both` }}
+              />
+            )}
+          </Box>
+
+          <Box
             sx={{
               position: "relative",
-              width: { xs: "100%", sm: "300px" },
-              maxWidth: "320px",
-              display: "flex",
-              flexDirection: "column",
-
-              transition:
-                "transform 0.32s cubic-bezier(0.22,1,0.36,1), filter 0.32s ease",
-
-              filter: "brightness(1)",
-
-              "&:hover": {
-                transform: "translateY(-8px)",
-                filter: "brightness(1.01)",
-              },
-
-              "&:hover .pricing-card": {
-                boxShadow:
-                  "0 30px 80px rgba(37,57,87,0.18), 0 12px 30px rgba(0,0,0,0.10)",
-              },
-
-              "&:hover .icon-badge": {
-                transform: "translateY(-2px)",
-                boxShadow:
-                  "0 16px 32px rgba(37,57,87,0.20), 0 4px 10px rgba(0,0,0,0.06)",
-              },
-
-              "&:hover img": {
-                transform: "scale(1.06)",
-              },
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0,1fr))" },
+              gap: { xs: 3, md: 3 },
+              alignItems: "start",
             }}
           >
-            {/* ICON BADGE */}
-            <Box
-              className="icon-badge"
-              sx={{
-                width: 70,
-                height: 70,
-                background: "#253957",
-                borderRadius: "10px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                mx: "auto",
-                mb: "-35px",
-                position: "relative",
-                zIndex: 2,
-
-                transition:
-                  "transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease",
-
-                boxShadow: "0 6px 18px rgba(37,57,87,0.10)",
-              }}
-            >
-              <Box
-                component="img"
-                src={plan.icon}
-                alt="icon"
-                sx={{
-                  width: 36,
-                  height: 36,
-                  transition: "transform 0.28s ease",
-                  willChange: "transform",
-                }}
-              />
-            </Box>
-
-            {/* CARD */}
-            <Box
-              className="pricing-card"
-              sx={{
-                pt: "52px",
-                pb: "24px",
-                px: "24px",
-                border: "1.5px solid #253957",
-                borderRadius: 0,
-                background: "#fff",
-                position: "relative",
-                overflow: "hidden",
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                transition: "all 0.28s ease",
-
-                boxShadow:
-                  "0 6px 20px rgba(0,0,0,0.06), 0 12px 30px rgba(37,57,87,0.10)",
-
-                "&::after": {
-                  content: '""',
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(to bottom right, rgba(255,255,255,0.25), transparent 40%)",
-                  pointerEvents: "none",
-                },
-              }}
-            >
-              {/* POPULAR RIBBON */}
-              {plan.popular && (
+            {PLANS.map((p, i) => {
+              const dark = !!p.popular;
+              return (
                 <Box
+                  key={p.title}
                   sx={{
-                    position: "absolute",
-                    top: 16,
-                    right: -28,
-                    width: 130,
-                    height: 28,
-                    background:
-                      "linear-gradient(135deg, #b8921a, #d4af37, #e2c045)",
-                    color: "#1a1000",
-                    fontSize: "0.58rem",
-                    fontWeight: 800,
-                    letterSpacing: "0.14em",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    transform: "rotate(45deg)",
-                    transformOrigin: "center",
-                    zIndex: 10,
+                    mt: { md: `${LIFT[i] + 70}px` },
+                    opacity: 0,
+                    animation: inView ? `${riseIn} .8s cubic-bezier(.2,.8,.2,1) ${0.35 + i * 0.35}s both` : "none",
                   }}
                 >
-                  POPULAR
+                  <Box
+                    sx={{
+                      position: "relative",
+                      height: "100%",
+                      background: dark ? NAVY : "#fff",
+                      color: dark ? "#fff" : NAVY,
+                      border: dark ? "none" : "1px solid #e3e8ef",
+                      borderRadius: "18px",
+                      boxShadow: dark ? "0 30px 60px rgba(27,43,66,0.25)" : "0 16px 40px rgba(27,43,66,0.06)",
+                      px: { xs: 3, md: 3.5 },
+                      pt: 3.5,
+                      pb: 3.5,
+                      transition: "transform .3s ease, box-shadow .3s ease",
+                      "&:hover": { transform: "translateY(-6px)", boxShadow: "0 30px 60px rgba(27,43,66,0.18)" },
+                    }}
+                  >
+                    {p.popular && (
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          top: -13,
+                          right: 24,
+                          background: MINT,
+                          color: NAVY,
+                          fontFamily: SANS,
+                          fontSize: 11,
+                          fontWeight: 700,
+                          letterSpacing: "0.12em",
+                          borderRadius: "999px",
+                          px: 1.5,
+                          py: 0.5,
+                        }}
+                      >
+                        MOST CHOSEN
+                      </Box>
+                    )}
+
+                    <Box sx={{ display: "flex", alignItems: "baseline", gap: 1.5, mb: 1 }}>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 13, fontWeight: 700, color: dark ? MINT : GREEN, letterSpacing: "0.1em" }}>
+                        STEP {p.step}
+                      </Typography>
+                    </Box>
+                    <Typography sx={{ fontFamily: SANS, fontSize: { xs: 26, md: 30 }, fontWeight: 700, letterSpacing: "-0.02em", mb: 0.75 }}>
+                      {p.title}
+                    </Typography>
+                    <Typography sx={{ fontFamily: SANS, fontSize: 15, color: dark ? "rgba(255,255,255,0.75)" : INK, mb: 2.5, minHeight: { md: 44 } }}>
+                      {p.who}
+                    </Typography>
+
+                    <Box sx={{ height: "1px", background: dark ? "rgba(255,255,255,0.15)" : "#e8ecf1", mb: 2.5 }} />
+
+                    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mb: 3.5 }}>
+                      {p.features.map((f, k) => (
+                        <Box
+                          component="li"
+                          key={f}
+                          sx={{
+                            display: "flex",
+                            gap: 1.25,
+                            alignItems: "flex-start",
+                            mb: 1.4,
+                            fontFamily: SANS,
+                            fontSize: 15,
+                            lineHeight: 1.45,
+                            color: dark ? "#fff" : NAVY,
+                            opacity: 0,
+                            animation: inView ? `${tickIn} .45s ease-out ${0.8 + i * 0.35 + k * 0.12}s both` : "none",
+                          }}
+                        >
+                          <Box
+                            sx={{
+                              mt: "2px",
+                              width: 18,
+                              height: 18,
+                              flexShrink: 0,
+                              borderRadius: "50%",
+                              display: "grid",
+                              placeItems: "center",
+                              background: dark ? "rgba(62,190,134,0.18)" : "rgba(47,158,110,0.12)",
+                              color: dark ? MINT : GREEN,
+                              fontSize: 11,
+                              fontWeight: 700,
+                            }}
+                          >
+                            ✓
+                          </Box>
+                          {f}
+                        </Box>
+                      ))}
+                    </Box>
+
+                    <Button
+                      component={Link}
+                      href="/book-consultation"
+                      fullWidth
+                      sx={{
+                        fontFamily: SANS,
+                        textTransform: "none",
+                        fontWeight: 600,
+                        fontSize: 15,
+                        borderRadius: "10px",
+                        py: 1.3,
+                        color: dark ? NAVY : "#fff",
+                        background: dark ? "#fff" : NAVY,
+                        "&:hover": { background: dark ? "#e8eef5" : "#14213a" },
+                      }}
+                    >
+                      Book a call
+                    </Button>
+                  </Box>
                 </Box>
-              )}
-
-              {/* TITLE */}
-              <Typography
-                sx={{
-                  textAlign: "center",
-                  fontFamily: SANS,
-                  fontWeight: 700,
-                  fontSize: "1.2rem",
-                  mb: "16px",
-                  color: "#253957",
-                  lineHeight: 1.2,
-                  transition: "color 0.25s ease",
-                }}
-              >
-                {plan.title}
-              </Typography>
-
-              {/* FEATURES */}
-              <Box
-                component="ul"
-                sx={{
-                  pl: "20px",
-                  m: 0,
-                  flex: 1,
-                  listStyle: "disc",
-
-                  "& li": {
-                    fontFamily: SANS,
-                    fontSize: "0.9rem",
-                    color: "#111",
-                    lineHeight: 1.5,
-                    marginBottom: "2px",
-                    padding: 0,
-                    transition: "transform 0.2s ease, color 0.2s ease",
-                  },
-
-                  "& li:hover": {
-                    transform: "translateX(2px)",
-                    color: "#253957",
-                  },
-
-                  "& li:last-child": {
-                    marginBottom: 0,
-                  },
-                }}
-              >
-                {plan.features.map((f, idx) => (
-                  <li key={idx}>{f}</li>
-                ))}
-              </Box>
-            </Box>
+              );
+            })}
           </Box>
-        ))}
-      </Box>
+        </Box>
 
-      {/* CTA BUTTON */}
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "flex-end",
-          mt: 4,
-          width: "100%",
-          maxWidth: "1020px",
-          mx: "auto",
-          px: 1,
-        }}
-      >
-        <Button
-          component={Link}
-          href="/pricing"
-          variant="outlined"
-          sx={{
-            borderColor: "#253957",
-            borderWidth: "1.5px",
-            borderRadius: 0,
-            color: "#253957",
-            textTransform: "none",
-            px: 4,
-            py: 1.1,
-            fontSize: "0.82rem",
-            fontFamily: SANS,
-            fontWeight: 600,
-            letterSpacing: "0.1em",
-
-            transition:
-              "transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease, background 0.25s ease",
-
-            boxShadow:
-              "0 6px 16px rgba(37,57,87,0.06), 0 2px 4px rgba(0,0,0,0.03)",
-
-            "&:hover": {
-              background: "#253957",
-              color: "#fff",
-              borderColor: "#253957",
-              transform: "translateY(-3px)",
-
-              boxShadow:
-                "0 18px 40px rgba(37,57,87,0.18), 0 6px 12px rgba(0,0,0,0.06)",
-            },
-          }}
-        >
-          OUR PLANS →
-        </Button>
+        <Box sx={{ textAlign: "center", mt: 6 }}>
+          <Box
+            component={Link}
+            href="/pricing"
+            sx={{
+              fontFamily: SANS,
+              fontWeight: 600,
+              fontSize: 15,
+              color: NAVY,
+              textDecoration: "none",
+              borderBottom: `1px solid ${NAVY}`,
+              pb: "2px",
+              "&:hover": { color: GREEN, borderColor: GREEN },
+            }}
+          >
+            Compare the plans in detail →
+          </Box>
+        </Box>
       </Box>
     </Box>
   );
