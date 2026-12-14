@@ -69,11 +69,11 @@ export function HeroSection() {
                 mt: { xs: -2, sm: -3, md: -5 }, // ✅ safer spacing
               }}
             >
-              A{" "}
+              Your{" "}
               <Box component="span" sx={{ fontWeight: 800 }}>
-                Fractional CFO
+                Finance Partner
               </Box>{" "}
-              Partner To
+              For
             </Typography>
 
             <Typography
@@ -89,10 +89,14 @@ export function HeroSection() {
                 mb: 2,
               }}
             >
-              Take Your Business{" "}
               <Box component="span" sx={{ fontWeight: 800 }}>
-                UPWARD
-              </Box>
+                Ecommerce
+              </Box>{" "}
+              &amp;{" "}
+              <Box component="span" sx={{ fontWeight: 800 }}>
+                SaaS
+              </Box>{" "}
+              Brands
             </Typography>
             </Box>
 
@@ -105,7 +109,7 @@ export function HeroSection() {
                 lineHeight: 1.6,
               }}
             >
-              From Chaos to Clarity — We Map Your Financial Summit.
+              Daily P&amp;Ls, financial models and fractional CFO support. Know your profit, your cash and your next move.
             </Typography>
 
             <Box
@@ -118,7 +122,7 @@ export function HeroSection() {
             >
               <Button
                 component={Link}
-                href="/about"
+                href="/solutions"
                 variant="outlined"
                 sx={{
                   color: "#253957",
@@ -127,7 +131,7 @@ export function HeroSection() {
                   borderRadius: 0,
                 }}
               >
-                Learn More
+                See What We Do
               </Button>
 
               <Button
@@ -143,7 +147,7 @@ export function HeroSection() {
                   },
                 }}
               >
-                Book a Free Consultation Call
+                Book a Free Call
               </Button>
             </Box>
           </Box>
