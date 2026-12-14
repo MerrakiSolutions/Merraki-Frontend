@@ -107,6 +107,7 @@ export function HeroSection() {
                 color: "rgba(37,57,87,0.8)",
                 mb: 4,
                 lineHeight: 1.6,
+                maxWidth: 480,
               }}
             >
               Daily P&amp;Ls, financial models and fractional CFO support. Know your profit, your cash and your next move.
