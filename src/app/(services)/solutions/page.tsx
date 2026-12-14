@@ -1,12 +1,12 @@
-import SolutionsPage from "@/components/sections/services/Solutions";
+import SolutionsHub from "@/components/sections/services/SolutionsHub";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Solutions",
   description:
-    "Explore Merraki's comprehensive financial solutions, including financial modelling, valuation, pitch decks, data analysis, templates, and founder consulting services.",
+    "Fractional CFO, daily P&L, financial models, valuation and pitch decks for ecommerce brands and SaaS companies.",
 };
 
 export default function Solutions() {
-  return <SolutionsPage />;
+  return <SolutionsHub />;
 }
