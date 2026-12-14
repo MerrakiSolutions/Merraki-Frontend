@@ -9,7 +9,6 @@ import {
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { MerrakiTextLogoAnimated } from "@/components/ui/Merrakitextlogo";
 import { subscribeToNewsletter } from "@/lib/api/newsletter";
 
 /* ── Dark footer tokens ── */
@@ -415,13 +414,12 @@ export function Footer() {
             {/* Brand */}
             <Box>
               <Box sx={{ mb: 3 }}>
-                {inView && (
-                  <MerrakiTextLogoAnimated
-                    variant="white"
-                    size="xl"
-                    animate={true}
-                  />
-                )}
+                <Box
+                  component="img"
+                  src="/brand/merraki-lockup-white.svg"
+                  alt="Merraki"
+                  sx={{ height: 40, width: "auto", display: "block" }}
+                />
               </Box>
               <Typography
                 sx={{

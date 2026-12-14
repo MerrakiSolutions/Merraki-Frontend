@@ -7,7 +7,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MerrakiTextLogoAnimated } from "@/components/ui/Merrakitextlogo";
 
 // ─── Brand tokens ─────────────────────────────────────────────────────────────
 
@@ -131,8 +130,13 @@ export function Header() {
           }}
         >
           {/* Logo */}
-          <Link href="/" style={{ textDecoration: "none" }}>
-            <MerrakiTextLogoAnimated size="md" color={T.ink} />
+          <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center" }} aria-label="Merraki home">
+            <Box
+              component="img"
+              src="/brand/merraki-lockup.svg"
+              alt="Merraki"
+              sx={{ height: { xs: 26, md: 30 }, width: "auto", display: "block" }}
+            />
           </Link>
 
           {/* Desktop nav */}
