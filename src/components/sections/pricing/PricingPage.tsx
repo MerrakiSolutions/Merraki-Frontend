@@ -466,7 +466,7 @@ function PricingCard({
       {price && (
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "baseline", gap: 0.75, mb: "18px" }}>
           <Typography sx={{ fontFamily: SANS, fontSize: "13px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>from</Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: "34px", fontWeight: 700, letterSpacing: "-1px", color: dark ? "#fff" : "#111" }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: "28px", fontWeight: 700, letterSpacing: "-1px", color: dark ? "#fff" : "#111" }}>
             {yearly ? yearlyPrice : price}
           </Typography>
           <Typography sx={{ fontFamily: SANS, fontSize: "14px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>

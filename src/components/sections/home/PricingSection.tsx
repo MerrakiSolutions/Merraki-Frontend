@@ -68,7 +68,7 @@ const PROJECTS = [
 ];
 
 // Step heights on desktop: each plan sits a step higher than the last
-const LIFT = [96, 48, 0];
+const LIFT = [64, 32, 0];
 
 export function PricingSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -92,20 +92,20 @@ export function PricingSection() {
   }, []);
 
   return (
-    <Box sx={{ background: "#f5f7fb", py: { xs: 10, md: 14 }, px: { xs: 2.5, md: 4 } }}>
-      <Box ref={ref} sx={{ maxWidth: 1180, mx: "auto" }}>
+    <Box sx={{ background: "#f5f7fb", py: { xs: 8, md: 11 }, px: { xs: 2.5, md: 4 } }}>
+      <Box ref={ref} sx={{ maxWidth: 1040, mx: "auto" }}>
         {/* Heading */}
         <Box sx={{ textAlign: "center", mb: { xs: 6, md: 4 } }}>
-          <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, mb: 2 }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, mb: 1.5 }}>
             MONTHLY PLANS · ECOMMERCE &amp; SAAS
           </Typography>
           <Typography
             component="h2"
-            sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "2rem", md: "3rem" }, lineHeight: 1.1, color: NAVY, letterSpacing: "-0.02em" }}
+            sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.75rem", md: "2.4rem" }, lineHeight: 1.1, color: NAVY, letterSpacing: "-0.02em" }}
           >
             Start with clarity. Grow from there.
           </Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 16, md: 18 }, color: INK, mt: 2, maxWidth: 560, mx: "auto", lineHeight: 1.6 }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, color: INK, mt: 1.5, maxWidth: 560, mx: "auto", lineHeight: 1.6 }}>
             Each plan builds on the one before it. Move up when your business needs more.
           </Typography>
           <BillingToggle yearly={yearly} onChange={setYearly} />
@@ -150,7 +150,7 @@ export function PricingSection() {
                 <Box
                   key={p.title}
                   sx={{
-                    mt: { md: `${LIFT[i] + 70}px` },
+                    mt: { md: `${LIFT[i] + 50}px` },
                     opacity: 0,
                     animation: inView ? `${riseIn} .8s cubic-bezier(.2,.8,.2,1) ${0.35 + i * 0.35}s both` : "none",
                   }}
@@ -164,9 +164,9 @@ export function PricingSection() {
                       border: dark ? "none" : "1px solid #e3e8ef",
                       borderRadius: "18px",
                       boxShadow: dark ? "0 30px 60px rgba(27,43,66,0.25)" : "0 16px 40px rgba(27,43,66,0.06)",
-                      px: { xs: 3, md: 3.5 },
-                      pt: 3.5,
-                      pb: 3.5,
+                      px: { xs: 2.5, md: 3 },
+                      pt: 3,
+                      pb: 3,
                       transition: "transform .3s ease, box-shadow .3s ease",
                       "&:hover": { transform: "translateY(-6px)", boxShadow: "0 30px 60px rgba(27,43,66,0.18)" },
                     }}
@@ -193,29 +193,29 @@ export function PricingSection() {
                     )}
 
                     <Box sx={{ display: "flex", alignItems: "baseline", gap: 1.5, mb: 1 }}>
-                      <Typography sx={{ fontFamily: SANS, fontSize: 13, fontWeight: 700, color: dark ? MINT : GREEN, letterSpacing: "0.1em" }}>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, color: dark ? MINT : GREEN, letterSpacing: "0.1em" }}>
                         STEP {p.step}
                       </Typography>
                     </Box>
-                    <Typography sx={{ fontFamily: SANS, fontSize: { xs: 26, md: 30 }, fontWeight: 700, letterSpacing: "-0.02em", mb: 0.75 }}>
+                    <Typography sx={{ fontFamily: SANS, fontSize: { xs: 22, md: 24 }, fontWeight: 700, letterSpacing: "-0.02em", mb: 0.75 }}>
                       {p.title}
                     </Typography>
-                    <Typography sx={{ fontFamily: SANS, fontSize: 15, color: dark ? "rgba(255,255,255,0.75)" : INK, mb: 2.5, minHeight: { md: 44 } }}>
+                    <Typography sx={{ fontFamily: SANS, fontSize: 13.5, color: dark ? "rgba(255,255,255,0.75)" : INK, mb: 2, minHeight: { md: 40 } }}>
                       {p.who}
                     </Typography>
-                    <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75, mb: 2.5 }}>
+                    <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75, mb: 2 }}>
                       <Typography sx={{ fontFamily: SANS, fontSize: 13, color: dark ? "rgba(255,255,255,0.6)" : INK }}>from</Typography>
-                      <Typography sx={{ fontFamily: SANS, fontSize: { xs: 32, md: 36 }, fontWeight: 700, letterSpacing: "-0.02em", color: dark ? "#fff" : NAVY }}>
+                      <Typography sx={{ fontFamily: SANS, fontSize: { xs: 26, md: 28 }, fontWeight: 700, letterSpacing: "-0.02em", color: dark ? "#fff" : NAVY }}>
                         {yearly ? p.yearly : p.price}
                       </Typography>
-                      <Typography sx={{ fontFamily: SANS, fontSize: 14, color: dark ? "rgba(255,255,255,0.6)" : INK }}>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 12.5, color: dark ? "rgba(255,255,255,0.6)" : INK }}>
                         / month{yearly ? ", billed yearly" : ""}
                       </Typography>
                     </Box>
 
-                    <Box sx={{ height: "1px", background: dark ? "rgba(255,255,255,0.15)" : "#e8ecf1", mb: 2.5 }} />
+                    <Box sx={{ height: "1px", background: dark ? "rgba(255,255,255,0.15)" : "#e8ecf1", mb: 2 }} />
 
-                    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mb: 3.5 }}>
+                    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mb: 2.5 }}>
                       {p.features.map((f, k) => (
                         <Box
                           component="li"
@@ -224,9 +224,9 @@ export function PricingSection() {
                             display: "flex",
                             gap: 1.25,
                             alignItems: "flex-start",
-                            mb: 1.4,
+                            mb: 1.1,
                             fontFamily: SANS,
-                            fontSize: 15,
+                            fontSize: 13.5,
                             lineHeight: 1.45,
                             color: dark ? "#fff" : NAVY,
                             opacity: 0,
@@ -236,8 +236,8 @@ export function PricingSection() {
                           <Box
                             sx={{
                               mt: "2px",
-                              width: 18,
-                              height: 18,
+                              width: 16,
+                              height: 16,
                               flexShrink: 0,
                               borderRadius: "50%",
                               display: "grid",
@@ -263,9 +263,9 @@ export function PricingSection() {
                         fontFamily: SANS,
                         textTransform: "none",
                         fontWeight: 600,
-                        fontSize: 15,
+                        fontSize: 14,
                         borderRadius: "10px",
-                        py: 1.3,
+                        py: 1,
                         color: dark ? NAVY : "#fff",
                         background: dark ? "#fff" : NAVY,
                         "&:hover": { background: dark ? "#e8eef5" : "#14213a" },
@@ -283,7 +283,7 @@ export function PricingSection() {
         {/* One-time projects */}
         <Box
           sx={{
-            mt: { xs: 8, md: 10 },
+            mt: { xs: 6, md: 7 },
             opacity: 0,
             animation: inView ? `${riseIn} .8s cubic-bezier(.2,.8,.2,1) 1.6s both` : "none",
           }}
@@ -312,17 +312,17 @@ export function PricingSection() {
                   background: "#fff",
                   border: "1px solid #e3e8ef",
                   borderRadius: "14px",
-                  p: 2.5,
+                  p: 2.25,
                   transition: "all .25s ease",
                   "&:hover": { borderColor: GREEN, transform: "translateY(-4px)", boxShadow: "0 14px 30px rgba(27,43,66,0.08)" },
                   "&:hover .arr": { transform: "translateX(4px)", color: GREEN },
                 }}
               >
-                <Typography sx={{ fontFamily: SANS, fontSize: 17, fontWeight: 700, color: NAVY, mb: 0.75 }}>{pr.title}</Typography>
-                <Typography sx={{ fontFamily: SANS, fontSize: 14, color: INK, lineHeight: 1.55, mb: 1.5, minHeight: { md: 66 } }}>{pr.text}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, mb: 0.5 }}>{pr.title}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, lineHeight: 1.5, mb: 1.25, minHeight: { md: 58 } }}>{pr.text}</Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, mb: 1.5 }}>
                   from{" "}
-                  <Box component="span" sx={{ fontSize: 20, fontWeight: 700, color: NAVY }}>{pr.price}</Box>
+                  <Box component="span" sx={{ fontSize: 17, fontWeight: 700, color: NAVY }}>{pr.price}</Box>
                   {" "}one-time
                 </Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: NAVY }}>
@@ -372,10 +372,10 @@ export function BillingToggle({ yearly, onChange }: { yearly: boolean; onChange:
         border: "none",
         cursor: "pointer",
         fontFamily: SANS,
-        fontSize: 14,
+        fontSize: 13,
         fontWeight: 600,
-        px: 2.5,
-        py: 1,
+        px: 2,
+        py: 0.75,
         borderRadius: "999px",
         background: yearly === val ? NAVY : "transparent",
         color: yearly === val ? "#fff" : NAVY,
@@ -394,7 +394,7 @@ export function BillingToggle({ yearly, onChange }: { yearly: boolean; onChange:
     </Box>
   );
   return (
-    <Box sx={{ display: "inline-flex", mt: 3.5, p: 0.5, background: "#fff", border: "1px solid #e3e8ef", borderRadius: "999px" }}>
+    <Box sx={{ display: "inline-flex", mt: 3, p: 0.5, background: "#fff", border: "1px solid #e3e8ef", borderRadius: "999px" }}>
       {opt("Monthly", false)}
       {opt("Yearly", true)}
     </Box>
