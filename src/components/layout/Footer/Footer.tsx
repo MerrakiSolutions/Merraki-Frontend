@@ -431,7 +431,7 @@ export function Footer() {
                   lineHeight: 1.75,
                 }}
               >
-                We simplify finance so businesses amplify growth.
+                Behind Every Smart Business
               </Typography>
               <Box sx={{ display: "flex", gap: 1 }}>
                 {SOCIALS.map(({ Icon, href, label }) => (

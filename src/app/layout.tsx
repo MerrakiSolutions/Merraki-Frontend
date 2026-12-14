@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Merraki Solutions",
-    description: "We simplify finance so businesses amplify growth.",
+    description: "Finance partner for ecommerce and SaaS brands: daily P&Ls, financial models and fractional CFO support.",
     images: ["/og-image.jpg"],
   },
   robots: {
