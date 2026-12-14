@@ -46,7 +46,6 @@ export default function ClosingCTA() {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [pos, setPos] = useState(Math.log10(100_000));
-  const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
@@ -64,16 +63,10 @@ export default function ClosingCTA() {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!inView) return;
-    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(id);
-  }, [inView]);
 
   const revenue = Math.round(Math.pow(10, pos) / 1000) * 1000;
   const yearly = revenue * LEAK * 12;
   const shown = useAnimatedNumber(inView ? yearly : 0);
-  const sinceHere = (revenue * LEAK * 12 / (365 * 24 * 3600)) * seconds;
 
   const anim = (delay: number) => ({
     opacity: 0,
@@ -84,7 +77,7 @@ export default function ClosingCTA() {
     <Box component="section" sx={{ background: "#fff", px: { xs: 2.5, md: 4 }, py: { xs: 8, md: 11 } }}>
       <Box ref={ref} sx={{ maxWidth: 1040, mx: "auto" }}>
         {/* Heading */}
-        <Box sx={{ textAlign: "center", maxWidth: 720, mx: "auto" }}>
+        <Box sx={{ textAlign: "center", maxWidth: 860, mx: "auto" }}>
           <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: RED, mb: 1.5, ...anim(0) }}>
             THE COST OF NOT KNOWING
           </Typography>
@@ -151,7 +144,7 @@ export default function ClosingCTA() {
             <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 2 }}>
               <Box sx={{ width: 8, height: 8, borderRadius: "50%", background: "#ff8a8a", animation: `${blink} 1.2s ease-in-out infinite` }} />
               <Typography sx={{ fontFamily: SANS, fontSize: 14, color: "rgba(255,255,255,0.8)" }}>
-                <b style={{ color: "#fff" }}>${sinceHere.toFixed(2)}</b> since you started reading this
+                That&apos;s <b style={{ color: "#fff" }}>{money(yearly / 365)}</b> every single day
               </Typography>
             </Box>
 
