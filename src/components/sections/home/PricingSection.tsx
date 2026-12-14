@@ -19,6 +19,7 @@ const PLANS = [
   {
     step: "01",
     title: "Clarity",
+    price: "$1,200",
     who: "For brands that need to see their real numbers",
     features: [
       "Daily P&L (ecommerce) or MRR dashboard (SaaS)",
@@ -30,6 +31,7 @@ const PLANS = [
   {
     step: "02",
     title: "Growth",
+    price: "$1,700",
     who: "For brands scaling ads, stock or headcount",
     popular: true,
     features: [
@@ -43,6 +45,7 @@ const PLANS = [
   {
     step: "03",
     title: "CFO Partner",
+    price: "$2,500",
     who: "For founders raising money or making big bets",
     features: [
       "Everything in Growth",
@@ -55,10 +58,10 @@ const PLANS = [
 ];
 
 const PROJECTS = [
-  { title: "Daily P&L setup", text: "We build your daily P&L once. Your team runs it from there." },
-  { title: "Financial model", text: "A 3-year model for fundraising or planning, with scenarios." },
-  { title: "Valuation", text: "What your business is worth, with a clear report behind it." },
-  { title: "Pitch deck", text: "Your investor story, with the numbers to back it up." },
+  { title: "Daily P&L setup", price: "$1,300", text: "We build your daily P&L once. Your team runs it from there." },
+  { title: "Financial model", price: "$1,500", text: "A 3-year model for fundraising or planning, with scenarios." },
+  { title: "Valuation", price: "$1,000", text: "What your business is worth, with a clear report behind it." },
+  { title: "Pitch deck", price: "$800", text: "Your investor story, with the numbers to back it up." },
 ];
 
 // Step heights on desktop: each plan sits a step higher than the last
@@ -195,6 +198,13 @@ export function PricingSection() {
                     <Typography sx={{ fontFamily: SANS, fontSize: 15, color: dark ? "rgba(255,255,255,0.75)" : INK, mb: 2.5, minHeight: { md: 44 } }}>
                       {p.who}
                     </Typography>
+                    <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75, mb: 2.5 }}>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 13, color: dark ? "rgba(255,255,255,0.6)" : INK }}>from</Typography>
+                      <Typography sx={{ fontFamily: SANS, fontSize: { xs: 32, md: 36 }, fontWeight: 700, letterSpacing: "-0.02em", color: dark ? "#fff" : NAVY }}>
+                        {p.price}
+                      </Typography>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 14, color: dark ? "rgba(255,255,255,0.6)" : INK }}>/ month</Typography>
+                    </Box>
 
                     <Box sx={{ height: "1px", background: dark ? "rgba(255,255,255,0.15)" : "#e8ecf1", mb: 2.5 }} />
 
@@ -302,7 +312,12 @@ export function PricingSection() {
                 }}
               >
                 <Typography sx={{ fontFamily: SANS, fontSize: 17, fontWeight: 700, color: NAVY, mb: 0.75 }}>{pr.title}</Typography>
-                <Typography sx={{ fontFamily: SANS, fontSize: 14, color: INK, lineHeight: 1.55, mb: 1.5 }}>{pr.text}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 14, color: INK, lineHeight: 1.55, mb: 1.5, minHeight: { md: 66 } }}>{pr.text}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, mb: 1.5 }}>
+                  from{" "}
+                  <Box component="span" sx={{ fontSize: 20, fontWeight: 700, color: NAVY }}>{pr.price}</Box>
+                  {" "}one-time
+                </Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: NAVY }}>
                   Book a call{" "}
                   <Box component="span" className="arr" sx={{ display: "inline-block", transition: "all .25s" }}>

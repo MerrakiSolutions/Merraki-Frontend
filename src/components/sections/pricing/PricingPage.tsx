@@ -118,6 +118,7 @@ export default function PricingPage() {
       >
         <PricingCard
           title="Clarity"
+          price="$1,200"
           subtitle="for brands that need to see their real numbers"
           features={[
             {
@@ -140,6 +141,7 @@ export default function PricingPage() {
           dark
           popular
           title="Growth"
+          price="$1,700"
           subtitle="for brands scaling ads, stock or headcount"
           features={[
             { title: "Everything in Clarity, plus", items: [] },
@@ -158,6 +160,7 @@ export default function PricingPage() {
         <PricingCard
           lightBlue
           title="CFO Partner"
+          price="$2,500"
           subtitle="for founders raising money or making big bets"
           features={[
             { title: "Everything in Growth, plus", items: [] },
@@ -369,6 +372,7 @@ function PricingCard({
   dark,
   lightBlue,
   popular,
+  price,
 }: any) {
   return (
     <Box
@@ -382,7 +386,7 @@ function PricingCard({
         border: dark
           ? "1px solid rgba(0,0,0,0.45)"
           : "1px solid rgba(0,0,0,0.18)",
-        height: dark ? "650px" : "615px",
+        height: dark ? "710px" : "675px",
         transform: dark ? "translateY(-18px)" : "translateY(0)",
         px: "24px",
         pt: popular ? "76px" : "42px",
@@ -446,6 +450,17 @@ function PricingCard({
       >
         {subtitle}
       </Typography>
+
+      {/* Price */}
+      {price && (
+        <Box sx={{ display: "flex", justifyContent: "center", alignItems: "baseline", gap: 0.75, mb: "18px" }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: "13px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>from</Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: "34px", fontWeight: 700, letterSpacing: "-1px", color: dark ? "#fff" : "#111" }}>
+            {price}
+          </Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: "14px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>/ month</Typography>
+        </Box>
+      )}
 
       {/* Divider */}
       <Box
