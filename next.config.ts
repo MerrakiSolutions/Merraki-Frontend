@@ -243,6 +243,10 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: false,
       },
+      { source: "/DataAnalysis", destination: "/daily-pnl", permanent: true },
+      { source: "/Financial-Modelling", destination: "/fundraising", permanent: true },
+      { source: "/Valuation", destination: "/fundraising", permanent: true },
+      { source: "/PitchDeck", destination: "/fundraising", permanent: true },
       { source: "/VirtualCFO", destination: "/fractional-cfo", permanent: true },
       { source: "/founder-test", destination: "/", permanent: false }, // hidden until the backend server is back
       {

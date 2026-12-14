@@ -39,11 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const morePages: [string, number][] = [
     ["/solutions", 0.9],
-    ["/Financial-Modelling", 0.9],
+    ["/daily-pnl", 0.9],
+    ["/fundraising", 0.9],
     ["/fractional-cfo", 0.9],
-    ["/Valuation", 0.8],
-    ["/PitchDeck", 0.8],
-    ["/DataAnalysis", 0.8],
     ["/pricing", 0.8],
     ["/calculators/breakeven", 0.7],
     ["/calculators/margins", 0.7],

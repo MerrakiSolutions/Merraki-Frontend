@@ -48,11 +48,9 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const FOOTER_LINKS = {
   Services: [
-    { label: "Financial Modelling", href: "/Financial-Modelling" },
-    { label: "Valuation", href: "/Valuation" },
-    { label: "Pitch Decks", href: "/PitchDeck" },
-    { label: "Data Analysis & Visualization", href: "/DataAnalysis" },
     { label: "Fractional CFO", href: "/fractional-cfo" },
+    { label: "Daily P&L", href: "/daily-pnl" },
+    { label: "Fundraising", href: "/fundraising" },
   ],
   Resources: [
     { label: "Calculators", href: "/calculators" },
