@@ -16,12 +16,16 @@ const pulse = keyframes`
 `;
 const cardIn = keyframes`from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; }`;
 
+// Robinson projection, fitted to the 2000x857 map artwork
+const RX = [1, 0.9986, 0.9954, 0.99, 0.9822, 0.973, 0.96, 0.9427, 0.9216, 0.8962, 0.8679, 0.835, 0.7986, 0.7597, 0.7186, 0.6732, 0.6213, 0.5722, 0.5322];
+const RY = [0, 0.062, 0.124, 0.186, 0.248, 0.31, 0.372, 0.434, 0.4958, 0.5571, 0.6176, 0.6769, 0.7346, 0.7903, 0.8435, 0.8936, 0.9394, 0.9761, 1];
 function toPct(lat: number, lng: number) {
-  const x = ((lng + 180) / 360) * 100;
-  const r = (lat * Math.PI) / 180;
-  const n = Math.log(Math.tan(Math.PI / 4 + r / 2));
-  const max = Math.log(Math.tan(Math.PI / 4 + (85 * Math.PI) / 180 / 2));
-  return { x, y: ((max - n) / (2 * max)) * 100 };
+  const a = Math.abs(lat) / 5;
+  const i = Math.min(Math.floor(a), 17);
+  const f = a - i;
+  const xr = RX[i] + (RX[i + 1] - RX[i]) * f;
+  const yr = Math.sign(lat) * (RY[i] + (RY[i + 1] - RY[i]) * f);
+  return { x: ((981.69 + 5.7943 * xr * lng) / 2000) * 100, y: ((505.95 - 507.18 * yr) / 857) * 100 };
 }
 
 const COUNTRIES: [string, number, number][] = [
