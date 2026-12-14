@@ -54,6 +54,13 @@ const PLANS = [
   },
 ];
 
+const PROJECTS = [
+  { title: "Daily P&L setup", text: "We build your daily P&L once. Your team runs it from there." },
+  { title: "Financial model", text: "A 3-year model for fundraising or planning, with scenarios." },
+  { title: "Valuation", text: "What your business is worth, with a clear report behind it." },
+  { title: "Pitch deck", text: "Your investor story, with the numbers to back it up." },
+];
+
 // Step heights on desktop: each plan sits a step higher than the last
 const LIFT = [96, 48, 0];
 
@@ -253,6 +260,57 @@ export function PricingSection() {
                 </Box>
               );
             })}
+          </Box>
+        </Box>
+
+        {/* One-time projects */}
+        <Box
+          sx={{
+            mt: { xs: 8, md: 10 },
+            opacity: 0,
+            animation: inView ? `${riseIn} .8s cubic-bezier(.2,.8,.2,1) 1.6s both` : "none",
+          }}
+        >
+          <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 3 }}>
+            <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, whiteSpace: "nowrap" }}>
+              OR START WITH A ONE-TIME PROJECT
+            </Typography>
+            <Box sx={{ flex: 1, height: "1px", background: "#dfe5ee" }} />
+          </Box>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, minmax(0,1fr))" },
+              gap: 2,
+            }}
+          >
+            {PROJECTS.map((pr) => (
+              <Box
+                key={pr.title}
+                component={Link}
+                href="/book-consultation"
+                sx={{
+                  display: "block",
+                  textDecoration: "none",
+                  background: "#fff",
+                  border: "1px solid #e3e8ef",
+                  borderRadius: "14px",
+                  p: 2.5,
+                  transition: "all .25s ease",
+                  "&:hover": { borderColor: GREEN, transform: "translateY(-4px)", boxShadow: "0 14px 30px rgba(27,43,66,0.08)" },
+                  "&:hover .arr": { transform: "translateX(4px)", color: GREEN },
+                }}
+              >
+                <Typography sx={{ fontFamily: SANS, fontSize: 17, fontWeight: 700, color: NAVY, mb: 0.75 }}>{pr.title}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 14, color: INK, lineHeight: 1.55, mb: 1.5 }}>{pr.text}</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: NAVY }}>
+                  Book a call{" "}
+                  <Box component="span" className="arr" sx={{ display: "inline-block", transition: "all .25s" }}>
+                    →
+                  </Box>
+                </Typography>
+              </Box>
+            ))}
           </Box>
         </Box>
 
