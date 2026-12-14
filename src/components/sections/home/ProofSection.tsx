@@ -41,33 +41,33 @@ const COUNTRIES: [string, number, number][] = [
 
 type Item = { quote: string; name: string; country: string };
 
-// Sameer, Randy and Matthew: drafted quotes, to be approved by each client before going live.
-// Mahender and Roxana: excerpts in the clients' own words.
+// Matthew and Sameer: drafted quotes, to be approved by each client before going live.
+// Roxana, Andrew and Anita: excerpts in the clients' own words.
 const QUOTES: Item[] = [
-  {
-    quote: "Merraki built SKU-level P&L and ad dashboards for our Amazon and Blinkit business. For the first time we can see which products and keywords actually make money.",
-    name: "Sameer",
-    country: "India",
-  },
-  {
-    quote: "Our Flipkart sales and GST now update in one click and match our books. What we used to check by hand every month now just refreshes.",
-    name: "Randy",
-    country: "India",
-  },
   {
     quote: "Merraki built a cash break-even model on our real product margins. Now we know what we need to sell each month to cover every cost, loan payments included.",
     name: "Matthew",
     country: "United States",
   },
   {
-    quote: "They understand the requirements quickly, complete tasks accurately, and keep the communication clear. If you're someone who is stuck with their finances, I would strongly recommend Merraki.",
-    name: "Mahender P.",
-    country: "India",
-  },
-  {
     quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.",
     name: "Roxana G.",
     country: "Romania",
+  },
+  {
+    quote: "Merraki built SKU-level P&L and ad dashboards for our Amazon business. For the first time we can see which products and keywords actually make money.",
+    name: "Sameer",
+    country: "India",
+  },
+  {
+    quote: "Understands requirements clearly, asks the right questions, and consistently delivers exactly what's needed, on time and to the mark.",
+    name: "Andrew H.",
+    country: "United States",
+  },
+  {
+    quote: "Merraki Solutions is incredibly professional and reliable. The team consistently delivers high-quality work ahead of timelines.",
+    name: "Anita",
+    country: "Nigeria",
   },
 ];
 
