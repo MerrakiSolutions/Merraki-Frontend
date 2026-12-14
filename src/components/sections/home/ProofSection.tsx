@@ -37,13 +37,48 @@ const COUNTRIES: [string, number, number][] = [
   ["Denmark", 56.26, 9.5], ["Ukraine", 48.38, 31.17], ["United Kingdom", 55.38, -3.44],
 ];
 
-// Excerpts, in the clients' own words, from their reviews. First name and last initial only.
-const QUOTES = [
-  { quote: "They understand the requirements quickly, complete tasks accurately, and keep the communication clear. If you're someone who is stuck with their finances, I would strongly recommend Merraki.", name: "Mahender P.", country: "India" },
-  { quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.", name: "Roxana G.", country: "Romania" },
-  { quote: "Merraki Solutions is incredibly professional and reliable. The team consistently delivers high-quality work ahead of timelines.", name: "Anita", country: "Nigeria" },
-  { quote: "Understands requirements clearly, asks the right questions, and consistently delivers exactly what's needed, on time and to the mark.", name: "Andrew H.", country: "United States" },
-  { quote: "Their way of understanding finance, structuring models, and explaining real-world applications is practical. Truly impressed with their work and depth of knowledge.", name: "Rayan G.", country: "United States" },
+type Item =
+  | { kind: "case"; label: string; where: string; headline: string; text: string; tags: string[] }
+  | { kind: "quote"; quote: string; name: string; country: string };
+
+// Cases: real client work, brands not named. Quotes: excerpts in the clients' own words.
+const QUOTES: Item[] = [
+  {
+    kind: "case",
+    label: "Pet products brand",
+    where: "Amazon & Blinkit · India",
+    headline: "Profit by SKU, ad and keyword, on one screen.",
+    text: "Three brands across two marketplaces, with books in Tally. We built SKU-level P&L, ads and keyword dashboards, and matched the marketplace data to the books.",
+    tags: ["SKU P&L", "Ads & keywords", "Tally reconciliation"],
+  },
+  {
+    kind: "case",
+    label: "Flipkart seller",
+    where: "19 months of sales · India",
+    headline: "Sales and GST that match the books, updated in one click.",
+    text: "Monthly Flipkart reports were checked by hand. Now a new month's file drops in, the dashboard refreshes, and the figures tie out to their Tally entries.",
+    tags: ["Sales dashboard", "GST", "Cashback & returns"],
+  },
+  {
+    kind: "case",
+    label: "Hot tub & sauna retailer",
+    where: "Trade shows & retail · United States",
+    headline: "Knows the monthly sales needed to cover every cash cost.",
+    text: "The P&L and the bank balance told different stories. We built a cash break-even model on real product margins, including loan payments and financing fees.",
+    tags: ["Cash break-even", "Product margins"],
+  },
+  {
+    kind: "quote",
+    quote: "They understand the requirements quickly, complete tasks accurately, and keep the communication clear. If you're someone who is stuck with their finances, I would strongly recommend Merraki.",
+    name: "Mahender P.",
+    country: "India",
+  },
+  {
+    kind: "quote",
+    quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.",
+    name: "Roxana G.",
+    country: "Romania",
+  },
 ];
 
 const STATS = [
@@ -89,7 +124,7 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").replace(".", "");
 
-function QuoteCard({ q, active }: { q: (typeof QUOTES)[number]; active: boolean }) {
+function QuoteCard({ q, active }: { q: Item; active: boolean }) {
   return (
     <Box
       sx={{
@@ -107,21 +142,51 @@ function QuoteCard({ q, active }: { q: (typeof QUOTES)[number]; active: boolean 
         transition: "opacity .6s ease, transform .6s ease, box-shadow .6s ease",
       }}
     >
-      <Box>
-        <Typography sx={{ fontFamily: SANS, fontSize: 44, lineHeight: 0.6, color: MINT, fontWeight: 700, mb: 2 }}>“</Typography>
-        <Typography sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 21 }, lineHeight: 1.5, color: NAVY, fontWeight: 500, letterSpacing: "-0.01em" }}>
-          {q.quote}
-        </Typography>
-      </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 3.5 }}>
-        <Box sx={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 13, fontWeight: 700 }}>
-          {initials(q.name)}
-        </Box>
-        <Box>
-          <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>{q.name}</Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.country}</Typography>
-        </Box>
-      </Box>
+      {q.kind === "case" ? (
+        <>
+          <Box>
+            <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", color: GREEN, mb: 1.5 }}>CLIENT RESULT</Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: { xs: 21, md: 26 }, lineHeight: 1.25, color: NAVY, fontWeight: 700, letterSpacing: "-0.02em", mb: 1.5 }}>
+              {q.headline}
+            </Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, lineHeight: 1.6, color: INK }}>{q.text}</Typography>
+            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 2.5 }}>
+              {q.tags.map((t) => (
+                <Box key={t} sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, color: NAVY, background: "#f1f4f8", borderRadius: "999px", px: 1.5, py: 0.5 }}>
+                  {t}
+                </Box>
+              ))}
+            </Box>
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 3.5, pt: 2.5, borderTop: "1px solid #edf0f4" }}>
+            <Box sx={{ width: 40, height: 40, borderRadius: "12px", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 18 }}>
+              ▲
+            </Box>
+            <Box>
+              <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>{q.label}</Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.where}</Typography>
+            </Box>
+          </Box>
+        </>
+      ) : (
+        <>
+          <Box>
+            <Typography sx={{ fontFamily: SANS, fontSize: 44, lineHeight: 0.6, color: MINT, fontWeight: 700, mb: 2 }}>“</Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 21 }, lineHeight: 1.5, color: NAVY, fontWeight: 500, letterSpacing: "-0.01em" }}>
+              {q.quote}
+            </Typography>
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 3.5 }}>
+            <Box sx={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 13, fontWeight: 700 }}>
+              {initials(q.name)}
+            </Box>
+            <Box>
+              <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>{q.name}</Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.country}</Typography>
+            </Box>
+          </Box>
+        </>
+      )}
     </Box>
   );
 }
@@ -228,7 +293,7 @@ export default function ProofSection() {
         >
           {QUOTES.map((q, i) => (
             <Box
-              key={q.name}
+              key={i}
               onClick={() => setActive(i)}
               sx={{ flex: "0 0 auto", width: { xs: "86vw", md: 660 }, cursor: i === active ? "default" : "pointer" }}
             >
@@ -244,7 +309,7 @@ export default function ProofSection() {
         <Box sx={{ display: "flex", gap: 1 }}>
           {QUOTES.map((q, i) => (
             <Box
-              key={q.name}
+              key={i}
               component="button"
               type="button"
               aria-label={`Quote ${i + 1}`}
