@@ -191,59 +191,6 @@ export default function ProofSection() {
 
   return (
     <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "#fff", py: { xs: 8, md: 11 } }}>
-      {/* Map: lines draw out from India to each client country */}
-      <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }} aria-hidden="true">
-        <Box sx={{ position: "relative", width: { xs: "170%", md: "100%" }, maxWidth: 1300, opacity: 0.8 }}>
-          <Box component="img" src="/world-dots.svg" alt="" sx={{ width: "100%", height: "auto", display: "block" }} />
-          <Box component="svg" viewBox="0 0 2000 857" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
-            {inView &&
-              COUNTRIES.filter(([n]) => n !== "India").map(([name, lat, lng], i) => {
-                const o = toPct(20.59, 78.96);
-                const p = toPct(lat, lng);
-                const x1 = o.x * 20, y1 = o.y * 8.57, x2 = p.x * 20, y2 = p.y * 8.57;
-                const dist = Math.hypot(x2 - x1, y2 - y1);
-                const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - dist * 0.28;
-                return (
-                  <Box
-                    key={name}
-                    component="path"
-                    d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`}
-                    fill="none"
-                    stroke={GREEN}
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    sx={{ opacity: 0.55, animation: `${drawArc} 1.4s cubic-bezier(.4,0,.2,1) ${0.3 + i * 0.12}s both` }}
-                  />
-                );
-              })}
-          </Box>
-          {COUNTRIES.map(([name, lat, lng], i) => {
-            const p = toPct(lat, lng);
-            const home = name === "India";
-            return (
-              <Box
-                key={name}
-                sx={{
-                  position: "absolute",
-                  left: `${p.x}%`,
-                  top: `${p.y}%`,
-                  width: 10,
-                  height: 10,
-                  opacity: 0,
-                  animation: inView ? `${popIn} .4s ease-out ${home ? 0.1 : 1.3 + i * 0.12}s both` : "none",
-                }}
-              >
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", width: 10, height: 10, borderRadius: "50%", background: MINT, animation: `${pulse} 2.6s ease-out ${(i % 6) * 0.45}s infinite` }} />
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: home ? 12 : 8, height: home ? 12 : 8, borderRadius: "50%", background: home ? NAVY : GREEN, border: home ? "2px solid #fff" : "none" }} />
-              </Box>
-            );
-          })}
-        </Box>
-        <Box sx={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, #fff 85%)" }} />
-      </Box>
-
       <Box ref={ref} sx={{ position: "relative", maxWidth: 1040, mx: "auto", px: { xs: 2.5, md: 4 } }}>
         {/* Heading */}
         <Box sx={{ textAlign: "center" }}>
@@ -269,13 +216,65 @@ export default function ProofSection() {
             </Box>
           ))}
         </Box>
+        {/* Map: lines draw out from India to each client country */}
+        <Box sx={{ position: "relative", mt: { xs: 4, md: 5 }, mx: "auto", maxWidth: 860, pointerEvents: "none" }} aria-hidden="true">
+          <Box sx={{ position: "relative", width: "100%" }}>
+            <Box component="img" src="/world-dots.svg" alt="" sx={{ width: "100%", height: "auto", display: "block" }} />
+            <Box component="svg" viewBox="0 0 2000 857" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+              {inView &&
+                COUNTRIES.filter(([n]) => n !== "India").map(([name, lat, lng], i) => {
+                  const o = toPct(20.59, 78.96);
+                  const p = toPct(lat, lng);
+                  const x1 = o.x * 20, y1 = o.y * 8.57, x2 = p.x * 20, y2 = p.y * 8.57;
+                  const dist = Math.hypot(x2 - x1, y2 - y1);
+                  const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - dist * 0.28;
+                  return (
+                    <Box
+                      key={name}
+                      component="path"
+                      d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`}
+                      fill="none"
+                      stroke={GREEN}
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      sx={{ opacity: 0.6, animation: `${drawArc} 1.4s cubic-bezier(.4,0,.2,1) ${0.3 + i * 0.12}s both` }}
+                    />
+                  );
+                })}
+            </Box>
+            {COUNTRIES.map(([name, lat, lng], i) => {
+              const p = toPct(lat, lng);
+              const home = name === "India";
+              return (
+                <Box
+                  key={name}
+                  sx={{
+                    position: "absolute",
+                    left: `${p.x}%`,
+                    top: `${p.y}%`,
+                    width: 10,
+                    height: 10,
+                    opacity: 0,
+                    animation: inView ? `${popIn} .4s ease-out ${home ? 0.1 : 1.3 + i * 0.12}s both` : "none",
+                  }}
+                >
+                  <Box sx={{ position: "absolute", left: "50%", top: "50%", width: 10, height: 10, borderRadius: "50%", background: MINT, animation: `${pulse} 2.6s ease-out ${(i % 6) * 0.45}s infinite` }} />
+                  <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: home ? 12 : 8, height: home ? 12 : 8, borderRadius: "50%", background: home ? NAVY : GREEN, border: home ? "2px solid #fff" : "none" }} />
+                </Box>
+              );
+            })}
+          </Box>
+        </Box>
+
       </Box>
 
       {/* Quotes: one at a time, next one peeking in */}
       <Box
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        sx={{ position: "relative", mt: { xs: 5, md: 7 }, overflow: "hidden" }}
+        sx={{ position: "relative", mt: { xs: 4, md: 5 }, overflow: "hidden" }}
       >
         <Box
           sx={{
