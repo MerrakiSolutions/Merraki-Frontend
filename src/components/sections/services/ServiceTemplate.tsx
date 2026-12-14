@@ -66,7 +66,7 @@ const btn = {
   "&:hover": { background: "#14213a" },
 } as const;
 
-function Faq({ q, a }: { q: string; a: string }) {
+export function Faq({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
     <Box sx={{ borderTop: "1px solid #e3e8ef" }}>

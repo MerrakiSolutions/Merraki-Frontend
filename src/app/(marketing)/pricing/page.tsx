@@ -1,12 +1,12 @@
-import PricingSection from "@/components/sections/pricing/PricingPage";
+import PlansPage from "@/components/sections/pricing/PlansPage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Plans and Pricing",
   description:
-    "Discover our transparent and flexible pricing plans designed to fit your financial needs. Choose the perfect plan for you and start your journey towards financial freedom with Merraki.",
+    "Monthly fractional CFO plans for ecommerce and SaaS from $1,200 a month, plus one-time daily P&L, financial model, valuation and pitch deck projects.",
 };
 
 export default function PricingPage() {
-  return <PricingSection />;
+  return <PlansPage />;
 }

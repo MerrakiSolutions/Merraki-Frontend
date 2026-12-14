@@ -70,7 +70,7 @@ const PROJECTS = [
 // Step heights on desktop: each plan sits a step higher than the last
 const LIFT = [64, 32, 0];
 
-export function PricingSection() {
+export function PricingSection({ asPage = false }: { asPage?: boolean } = {}) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [yearly, setYearly] = useState(false);
@@ -92,7 +92,7 @@ export function PricingSection() {
   }, []);
 
   return (
-    <Box sx={{ background: "#f5f7fb", py: { xs: 8, md: 11 }, px: { xs: 2.5, md: 4 } }}>
+    <Box sx={{ background: "#f5f7fb", pt: asPage ? { xs: 13, md: 16 } : { xs: 8, md: 11 }, pb: { xs: 8, md: 11 }, px: { xs: 2.5, md: 4 } }}>
       <Box ref={ref} sx={{ maxWidth: 1040, mx: "auto" }}>
         {/* Heading */}
         <Box sx={{ textAlign: "center", mb: { xs: 6, md: 4 } }}>
@@ -100,7 +100,7 @@ export function PricingSection() {
             MONTHLY PLANS · ECOMMERCE &amp; SAAS
           </Typography>
           <Typography
-            component="h2"
+            component={asPage ? "h1" : "h2"}
             sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.75rem", md: "2.4rem" }, lineHeight: 1.1, color: NAVY, letterSpacing: "-0.02em" }}
           >
             Start with clarity. Grow from there.
@@ -336,7 +336,7 @@ export function PricingSection() {
           </Box>
         </Box>
 
-        <Box sx={{ textAlign: "center", mt: 6 }}>
+        <Box sx={{ textAlign: "center", mt: 6, display: asPage ? "none" : "block" }}>
           <Box
             component={Link}
             href="/pricing"
