@@ -14,6 +14,8 @@ const pulse = keyframes`
   0% { transform: translate(-50%, -50%) scale(1); opacity: .55; }
   100% { transform: translate(-50%, -50%) scale(4.5); opacity: 0; }
 `;
+const drawArc = keyframes`from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; }`;
+const popIn = keyframes`from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; }`;
 const cardIn = keyframes`from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; }`;
 
 // Robinson projection, fitted to the 2000x857 map artwork
@@ -37,44 +39,32 @@ const COUNTRIES: [string, number, number][] = [
   ["Denmark", 56.26, 9.5], ["Ukraine", 48.38, 31.17], ["United Kingdom", 55.38, -3.44],
 ];
 
-type Item =
-  | { kind: "case"; label: string; where: string; headline: string; text: string; tags: string[] }
-  | { kind: "quote"; quote: string; name: string; country: string };
+type Item = { quote: string; name: string; country: string };
 
-// Cases: real client work, brands not named. Quotes: excerpts in the clients' own words.
+// Sameer, Randy and Matthew: drafted quotes, to be approved by each client before going live.
+// Mahender and Roxana: excerpts in the clients' own words.
 const QUOTES: Item[] = [
   {
-    kind: "case",
-    label: "Pet products brand",
-    where: "Amazon & Blinkit · India",
-    headline: "Profit by SKU, ad and keyword, on one screen.",
-    text: "Three brands across two marketplaces, with books in Tally. We built SKU-level P&L, ads and keyword dashboards, and matched the marketplace data to the books.",
-    tags: ["SKU P&L", "Ads & keywords", "Tally reconciliation"],
+    quote: "Merraki built SKU-level P&L and ad dashboards for our Amazon and Blinkit business. For the first time we can see which products and keywords actually make money.",
+    name: "Sameer",
+    country: "India",
   },
   {
-    kind: "case",
-    label: "Flipkart seller",
-    where: "19 months of sales · India",
-    headline: "Sales and GST that match the books, updated in one click.",
-    text: "Monthly Flipkart reports were checked by hand. Now a new month's file drops in, the dashboard refreshes, and the figures tie out to their Tally entries.",
-    tags: ["Sales dashboard", "GST", "Cashback & returns"],
+    quote: "Our Flipkart sales and GST now update in one click and match our books. What we used to check by hand every month now just refreshes.",
+    name: "Randy",
+    country: "India",
   },
   {
-    kind: "case",
-    label: "Hot tub & sauna retailer",
-    where: "Trade shows & retail · United States",
-    headline: "Knows the monthly sales needed to cover every cash cost.",
-    text: "The P&L and the bank balance told different stories. We built a cash break-even model on real product margins, including loan payments and financing fees.",
-    tags: ["Cash break-even", "Product margins"],
+    quote: "Merraki built a cash break-even model on our real product margins. Now we know what we need to sell each month to cover every cost, loan payments included.",
+    name: "Matthew",
+    country: "United States",
   },
   {
-    kind: "quote",
     quote: "They understand the requirements quickly, complete tasks accurately, and keep the communication clear. If you're someone who is stuck with their finances, I would strongly recommend Merraki.",
     name: "Mahender P.",
     country: "India",
   },
   {
-    kind: "quote",
     quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.",
     name: "Roxana G.",
     country: "Romania",
@@ -142,34 +132,6 @@ function QuoteCard({ q, active }: { q: Item; active: boolean }) {
         transition: "opacity .6s ease, transform .6s ease, box-shadow .6s ease",
       }}
     >
-      {q.kind === "case" ? (
-        <>
-          <Box>
-            <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", color: GREEN, mb: 1.5 }}>CLIENT RESULT</Typography>
-            <Typography sx={{ fontFamily: SANS, fontSize: { xs: 21, md: 26 }, lineHeight: 1.25, color: NAVY, fontWeight: 700, letterSpacing: "-0.02em", mb: 1.5 }}>
-              {q.headline}
-            </Typography>
-            <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, lineHeight: 1.6, color: INK }}>{q.text}</Typography>
-            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 2.5 }}>
-              {q.tags.map((t) => (
-                <Box key={t} sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, color: NAVY, background: "#f1f4f8", borderRadius: "999px", px: 1.5, py: 0.5 }}>
-                  {t}
-                </Box>
-              ))}
-            </Box>
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 3.5, pt: 2.5, borderTop: "1px solid #edf0f4" }}>
-            <Box sx={{ width: 40, height: 40, borderRadius: "12px", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 18 }}>
-              ▲
-            </Box>
-            <Box>
-              <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>{q.label}</Typography>
-              <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.where}</Typography>
-            </Box>
-          </Box>
-        </>
-      ) : (
-        <>
           <Box>
             <Typography sx={{ fontFamily: SANS, fontSize: 44, lineHeight: 0.6, color: MINT, fontWeight: 700, mb: 2 }}>“</Typography>
             <Typography sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 21 }, lineHeight: 1.5, color: NAVY, fontWeight: 500, letterSpacing: "-0.01em" }}>
@@ -185,8 +147,6 @@ function QuoteCard({ q, active }: { q: Item; active: boolean }) {
               <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.country}</Typography>
             </Box>
           </Box>
-        </>
-      )}
     </Box>
   );
 }
@@ -231,22 +191,57 @@ export default function ProofSection() {
 
   return (
     <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "#fff", py: { xs: 8, md: 11 } }}>
-      {/* Map as a soft background */}
+      {/* Map: lines draw out from India to each client country */}
       <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }} aria-hidden="true">
-        <Box sx={{ position: "relative", width: { xs: "160%", md: "100%" }, maxWidth: 1300, opacity: 0.55, filter: "blur(0.6px)" }}>
+        <Box sx={{ position: "relative", width: { xs: "170%", md: "100%" }, maxWidth: 1300, opacity: 0.8 }}>
           <Box component="img" src="/world-dots.svg" alt="" sx={{ width: "100%", height: "auto", display: "block" }} />
+          <Box component="svg" viewBox="0 0 2000 857" sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+            {inView &&
+              COUNTRIES.filter(([n]) => n !== "India").map(([name, lat, lng], i) => {
+                const o = toPct(20.59, 78.96);
+                const p = toPct(lat, lng);
+                const x1 = o.x * 20, y1 = o.y * 8.57, x2 = p.x * 20, y2 = p.y * 8.57;
+                const dist = Math.hypot(x2 - x1, y2 - y1);
+                const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - dist * 0.28;
+                return (
+                  <Box
+                    key={name}
+                    component="path"
+                    d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`}
+                    fill="none"
+                    stroke={GREEN}
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDasharray="1"
+                    sx={{ opacity: 0.55, animation: `${drawArc} 1.4s cubic-bezier(.4,0,.2,1) ${0.3 + i * 0.12}s both` }}
+                  />
+                );
+              })}
+          </Box>
           {COUNTRIES.map(([name, lat, lng], i) => {
             const p = toPct(lat, lng);
+            const home = name === "India";
             return (
-              <Box key={name} sx={{ position: "absolute", left: `${p.x}%`, top: `${p.y}%`, width: 8, height: 8 }}>
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", width: 8, height: 8, borderRadius: "50%", background: MINT, animation: `${pulse} 2.6s ease-out ${(i % 6) * 0.45}s infinite` }} />
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: 8, height: 8, borderRadius: "50%", background: GREEN }} />
+              <Box
+                key={name}
+                sx={{
+                  position: "absolute",
+                  left: `${p.x}%`,
+                  top: `${p.y}%`,
+                  width: 10,
+                  height: 10,
+                  opacity: 0,
+                  animation: inView ? `${popIn} .4s ease-out ${home ? 0.1 : 1.3 + i * 0.12}s both` : "none",
+                }}
+              >
+                <Box sx={{ position: "absolute", left: "50%", top: "50%", width: 10, height: 10, borderRadius: "50%", background: MINT, animation: `${pulse} 2.6s ease-out ${(i % 6) * 0.45}s infinite` }} />
+                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", width: home ? 12 : 8, height: home ? 12 : 8, borderRadius: "50%", background: home ? NAVY : GREEN, border: home ? "2px solid #fff" : "none" }} />
               </Box>
             );
           })}
         </Box>
-        {/* fade the map toward the edges */}
-        <Box sx={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, rgba(255,255,255,0) 30%, #fff 78%)" }} />
+        <Box sx={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, rgba(255,255,255,0) 40%, #fff 85%)" }} />
       </Box>
 
       <Box ref={ref} sx={{ position: "relative", maxWidth: 1040, mx: "auto", px: { xs: 2.5, md: 4 } }}>
