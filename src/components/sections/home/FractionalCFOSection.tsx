@@ -91,9 +91,9 @@ export function FractionalCFOSection() {
               mb: 2,
             }}
           >
-            A Fractional CFO is your strategic financial partner — they bring
-            clarity to your numbers, structure to your decisions, and direction
-            to your growth
+            A senior finance partner who works with you part-time. You get the
+            numbers, the plan and the judgement of a CFO, without the cost of a
+            full-time hire.
           </Typography>
 
           <Typography
@@ -106,8 +106,9 @@ export function FractionalCFOSection() {
               mb: { xs: 4, md: 6 }, // 🔥 responsive gap
             }}
           >
-            Most founders don’t need a full-time CFO. They need the right one —
-            at the right time.
+            For ecommerce brands, that means knowing your profit per order and
+            cash every day. For SaaS companies, it means MRR, churn and runway
+            you can trust.
           </Typography>
 
           {/* SERVICES */}
@@ -122,23 +123,23 @@ export function FractionalCFOSection() {
           >
             {[
               {
-                label: "Financial Forecasting",
+                label: "Forecasts & Financial Models",
                 icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/forecasting_gqvhed.svg",
               },
               {
-                label: "Revenue Enhancement",
+                label: "Unit Economics",
                 icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273918/revenue_v047kf.svg",
               },
               {
-                label: "Cash Flow Management",
+                label: "Cash Flow & Runway",
                 icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/cashflow_gqf9tk.svg",
               },
               {
-                label: "Risk Assessment",
+                label: "Daily P&L & Reporting",
                 icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273918/risk_khdp4q.svg",
               },
               {
-                label: "Financial Planning & Analysis",
+                label: "Budgeting & Fundraising",
                 icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/analysis_hrr9ml.svg",
               },
             ].map((item, i) => (
