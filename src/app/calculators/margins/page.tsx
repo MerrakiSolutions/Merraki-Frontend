@@ -1,13 +1,11 @@
-import type { Metadata } from 'next';
-import ProfitMarginCalculatorPage from "@/components/sections/calculators/ProfitMarginCalculator";
+import type { Metadata } from "next";
+import { MarginCalc } from "@/components/sections/calculators/v2/Calculators";
 
 export const metadata: Metadata = {
-  title: 'Profit Margin Calculator',
-  description: 'Calculate your gross, operating, and net profit margins with our easy-to-use calculator.',
+  title: "Profit Margin Calculator",
+  description: "Calculate gross, operating and net profit margin from your revenue and costs.",
 };
 
-export default function ProfitMarginCalculator() {
-  return (
-    <ProfitMarginCalculatorPage />
-  );
+export default function Page() {
+  return <MarginCalc />;
 }

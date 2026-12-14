@@ -1,13 +1,11 @@
-import type { Metadata } from 'next';
-import BreakevenCalculatorPage from "@/components/sections/calculators/BreakevenCalculator";
+import type { Metadata } from "next";
+import { BreakevenCalc } from "@/components/sections/calculators/v2/Calculators";
 
 export const metadata: Metadata = {
-  title: 'Breakeven Calculator',
-  description: 'Calculate your breakeven point with our easy-to-use calculator. Input your fixed and variable costs, and we will help you determine how many units you need to sell to cover your expenses.',
+  title: "Break-even Calculator",
+  description: "How many sales do you need to break even each month? Enter price, cost per unit and fixed costs.",
 };
 
-export default function BreakevenCalculator() {
-  return (
-    <BreakevenCalculatorPage />
-  );
+export default function Page() {
+  return <BreakevenCalc />;
 }

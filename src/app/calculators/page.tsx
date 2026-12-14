@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import CalculatorsSelectionPage from "@/components/sections/calculators/CalculatorsPageClient";
+import CalculatorsHub from "@/components/sections/calculators/v2/CalculatorsHub";
 
 export const metadata: Metadata = {
-  title: "Financial Calculators",
-  description:
-    "Free financial calculators breakeven, startup valuation, profit margin, and runway. Instant results with visual charts.",
+  title: "Free Financial Calculators for Founders",
+  description: "Free break-even ROAS, runway, break-even, profit margin and valuation calculators for ecommerce and SaaS founders. Results as you type.",
 };
 
-export default function CalculatorsPage() {
-  return <CalculatorsSelectionPage />;
+export default function Page() {
+  return <CalculatorsHub />;
 }

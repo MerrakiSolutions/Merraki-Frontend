@@ -1,13 +1,11 @@
-import type { Metadata } from 'next';
-import ValuationCalculatorPage from "@/components/sections/calculators/ValuationCalculator";
+import type { Metadata } from "next";
+import { ValuationCalc } from "@/components/sections/calculators/v2/Calculators";
 
 export const metadata: Metadata = {
-  title: 'Valuation Calculator',
-  description: 'Determine the value of your business with our comprehensive valuation calculator. Input your financial data and receive an accurate estimate of your company\'s worth.',
+  title: "Startup Valuation Calculator",
+  description: "A quick business valuation range using discounted cash flow, EBITDA multiple and revenue multiple.",
 };
 
-export default function ValuationCalculator() {
-  return (
-    <ValuationCalculatorPage />
-  );
+export default function Page() {
+  return <ValuationCalc />;
 }
