@@ -12,26 +12,74 @@ const GREEN = "#2F9E6E";
 
 const fadeUp = keyframes`from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; }`;
 
-const TRACKS = {
+type Group = { title: string; items: [string, string][] };
+
+const TRACKS: Record<"ecommerce" | "saas", { label: string; groups: Group[] }> = {
   ecommerce: {
     label: "Ecommerce brands",
-    items: [
-      { title: "Daily P&L", text: "Revenue, fees, ads and product costs across your store and marketplaces, every morning." },
-      { title: "Unit economics", text: "Profit per order and break-even ROAS, so you know which ads actually pay back." },
-      { title: "Cash and inventory", text: "A cash flow forecast and stock plan, so growth doesn't run you dry." },
-      { title: "Monthly CFO review", text: "A call every month to turn the numbers into decisions." },
+    groups: [
+      {
+        title: "See your real numbers",
+        items: [
+          ["Daily P&L", "Store and marketplaces in one view, every morning"],
+          ["Profit per order", "And your break-even ROAS"],
+          ["SKU and channel profit", "Which products and channels actually make money"],
+          ["Monthly reporting", "A clear summary and a CFO review call"],
+        ],
+      },
+      {
+        title: "Grow without leaks",
+        items: [
+          ["Marketing attribution", "Which channels really drive sales"],
+          ["Retention and churn", "Repeat rate, subscriptions and LTV"],
+          ["Opex and cost leakages", "Fees, vendors and tools you're overpaying for"],
+          ["Budget vs actuals", "Catch overspend before month end"],
+        ],
+      },
+      {
+        title: "Plan cash and growth",
+        items: [
+          ["Cash flow forecast", "Daily cash and runway, weeks ahead"],
+          ["Inventory planning", "Stock and purchase orders that don't trap cash"],
+          ["Team and payroll costs", "Plan hires you can afford"],
+          ["Financial model", "For fundraising or big decisions"],
+        ],
+      },
     ],
   },
   saas: {
     label: "SaaS companies",
-    items: [
-      { title: "MRR and churn", text: "MRR, churn and cohorts tracked in one place, updated every month." },
-      { title: "Unit economics", text: "CAC, LTV and payback by channel, so you know where to spend." },
-      { title: "Runway and burn", text: "How many months of cash you have, and what changes it." },
-      { title: "Fundraising model", text: "A 3-year model and investor reporting that hold up in due diligence." },
+    groups: [
+      {
+        title: "See your real numbers",
+        items: [
+          ["MRR and ARR dashboard", "New, expansion and churned revenue"],
+          ["Monthly P&L", "Clean books and a monthly review"],
+          ["Cohort retention", "How each cohort holds up over time"],
+          ["Board and investor reporting", "A monthly pack investors trust"],
+        ],
+      },
+      {
+        title: "Grow efficiently",
+        items: [
+          ["CAC, LTV and payback", "By channel, so you know where to spend"],
+          ["Marketing attribution", "Which campaigns bring paying customers"],
+          ["Opex and SaaS spend", "Tools and vendors you're overpaying for"],
+          ["Budget vs actuals", "Catch overspend before month end"],
+        ],
+      },
+      {
+        title: "Plan and raise",
+        items: [
+          ["Runway and burn", "How many months of cash you have"],
+          ["Hiring plan", "Who to hire, and when you can afford it"],
+          ["3-year financial model", "With scenarios that hold up in due diligence"],
+          ["Valuation and pitch deck", "For your next round"],
+        ],
+      },
     ],
   },
-} as const;
+};
 
 const SERVICES = [
   { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,200 / month", href: "/VirtualCFO" },
@@ -55,7 +103,7 @@ export default function SolutionsHub() {
             Finance built around how you sell.
           </Typography>
           <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 17 }, color: INK, mt: 2, lineHeight: 1.6 }}>
-            Pick your business to see what we do for it.
+            Your whole finance function, from daily numbers to fundraising. Pick your business to see what we cover.
           </Typography>
 
           {/* Switch */}
@@ -93,24 +141,32 @@ export default function SolutionsHub() {
           sx={{
             mt: { xs: 4, md: 5 },
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, minmax(0,1fr))" },
-            gap: 2,
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0,1fr))" },
+            gap: 2.5,
           }}
         >
-          {t.items.map((it, i) => (
+          {t.groups.map((g, gi) => (
             <Box
-              key={it.title}
+              key={g.title}
               sx={{
                 background: "#fff",
                 border: "1px solid #e3e8ef",
-                borderRadius: "16px",
-                p: 3,
-                animation: `${fadeUp} .5s cubic-bezier(.2,.8,.2,1) ${i * 0.08}s both`,
+                borderRadius: "18px",
+                p: { xs: 3, md: 3.5 },
+                animation: `${fadeUp} .5s cubic-bezier(.2,.8,.2,1) ${gi * 0.1}s both`,
               }}
             >
-              <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: GREEN, mb: 1.5 }}>0{i + 1}</Typography>
-              <Typography sx={{ fontFamily: SANS, fontSize: 17, fontWeight: 700, color: NAVY, mb: 0.75 }}>{it.title}</Typography>
-              <Typography sx={{ fontFamily: SANS, fontSize: 14, color: INK, lineHeight: 1.55 }}>{it.text}</Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, color: GREEN, mb: 0.75 }}>0{gi + 1}</Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: 19, fontWeight: 700, color: NAVY, letterSpacing: "-0.01em", mb: 2.5 }}>{g.title}</Typography>
+              {g.items.map(([title, text], k) => (
+                <Box key={title} sx={{ display: "flex", gap: 1.5, py: 1.4, borderTop: k ? "1px solid #edf0f4" : "none" }}>
+                  <Box sx={{ mt: "3px", width: 16, height: 16, flexShrink: 0, borderRadius: "50%", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontSize: 10, fontWeight: 700 }}>✓</Box>
+                  <Box>
+                    <Typography sx={{ fontFamily: SANS, fontSize: 14.5, fontWeight: 600, color: NAVY, lineHeight: 1.35 }}>{title}</Typography>
+                    <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, lineHeight: 1.45, mt: 0.25 }}>{text}</Typography>
+                  </Box>
+                </Box>
+              ))}
             </Box>
           ))}
         </Box>
