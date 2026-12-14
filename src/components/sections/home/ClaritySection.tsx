@@ -10,9 +10,10 @@ const PEEK_SCALE = 0.03; // scale reduction per level
 const PEEK_COUNT = 3; // how many cards show in the peek stack
 
 const QUESTIONS = [
-  "Underconfident showing your numbers to investors?",
-  "Forced to take decisions based on gut… not data?",
-  "Stuck with numbers that are correct…but strategically useless?",
+  "Growing revenue, but not sure what's actually left after ads and costs?",
+  "Unsure how many months of cash you really have?",
+  "Making ad spend and hiring calls on gut feel, not data?",
+  "Nervous when an investor asks for your numbers?",
 ];
 
 interface CardStyle {
@@ -223,7 +224,7 @@ export function ClaritySection() {
         <Typography
           sx={{ fontFamily: SANS, fontSize: "1rem", color: "#666", mb: 2 }}
         >
-          Before you climb higher, ask yourself this —
+          Ask yourself honestly —
         </Typography>
 
         {/* PILL + LINE */}
