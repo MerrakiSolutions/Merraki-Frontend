@@ -2,13 +2,12 @@
 
 import FractionalCFOSection from "./FractionalCFOSection";
 import QuickCheckSection from "./QuickCheckSection";
-import { TestimonialsSection } from "./TestimonialsSection";
 import { FinalCTA } from "./FinalCTA";
 import { HeroSection } from "./HeroSection";
 import { HomeIntro } from "./HomeIntro";
 import ClaritySection from "./ClaritySection";
 import { PricingSection } from "./PricingSection";
-import GlobalTrustSection  from "./GlobalTrustSection";
+import ProofSection from "./ProofSection";
 
 export function HomePageClient() {
   return (
@@ -20,8 +19,7 @@ export function HomePageClient() {
       {false && <QuickCheckSection />}
       <FractionalCFOSection />
       <PricingSection />
-      <GlobalTrustSection />
-      <TestimonialsSection />
+      <ProofSection />
       <FinalCTA />
     </>
   );
