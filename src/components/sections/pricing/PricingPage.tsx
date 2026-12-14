@@ -117,81 +117,60 @@ export default function PricingPage() {
         }}
       >
         <PricingCard
-          title="Launch Control"
-          subtitle="for founders who want clarity on their numbers"
+          title="Clarity"
+          subtitle="for brands that need to see their real numbers"
           features={[
             {
-              title: "Clarity & Setup",
+              title: "Your Numbers",
               items: [
-                "Clean financial system setup",
-                "Structured expense tracking",
-                "Organized revenue tracking",
+                "Daily P&L across your store and marketplaces (ecommerce)",
+                "Monthly P&L and MRR dashboard (SaaS)",
               ],
             },
             {
-              title: "Monthly Visibility",
-              items: [
-                "Simple P&L + cash summary",
-                "Basic dashboard",
-                "Key metrics overview",
-              ],
+              title: "Unit Economics",
+              items: ["Profit per order and break-even ROAS", "CAC, LTV and churn"],
             },
-            {
-              title: "Cash Awareness",
-              items: ["Expense tracking", "Runway visibility"],
-            },
-            { title: "Support", items: ["One monthly call"] },
+            { title: "Cash", items: ["Cash balance and burn"] },
+            { title: "Support", items: ["Monthly summary", "One call a month"] },
           ]}
         />
 
         <PricingCard
           dark
           popular
-          title="Growth Engine"
-          subtitle="for growing businesses that need control, not just reports"
+          title="Growth"
+          subtitle="for brands scaling ads, stock or headcount"
           features={[
+            { title: "Everything in Clarity, plus", items: [] },
             {
-              title: "Deeper Insights",
-              items: ["MIS insights", "Cost tracking", "Revenue analysis"],
-            },
-            {
-              title: "Financial Control",
-              items: [
-                "Cash flow planning",
-                "Receivables tracking",
-                "Payment planning",
-              ],
+              title: "Cash Planning",
+              items: ["Cash flow forecast", "Runway"],
             },
             {
               title: "Planning & Tracking",
-              items: ["Budget creation", "Tracking", "Variance analysis"],
+              items: ["Budget vs actuals", "Inventory or hiring plan"],
             },
-            { title: "Support", items: ["Two strategy calls/month"] },
+            { title: "Support", items: ["Monthly review", "Two calls a month"] },
           ]}
         />
 
         <PricingCard
           lightBlue
           title="CFO Partner"
-          subtitle="for founders who need a financial brain inside their business."
+          subtitle="for founders raising money or making big bets"
           features={[
+            { title: "Everything in Growth, plus", items: [] },
             {
               title: "Financial Strategy",
-              items: [
-                "3–5 year projections",
-                "Scenario modelling",
-                "Expansion strategy",
-              ],
+              items: ["3-year financial model", "Scenario planning"],
             },
             {
-              title: "Fundraising Support",
-              items: ["Investor models", "Valuation support"],
+              title: "Fundraising",
+              items: ["Fundraising support", "Investor reporting"],
             },
-            {
-              title: "Advanced Metrics",
-              items: ["Unit economics", "KPIs tracking"],
-            },
-            { title: "Support", items: ["Weekly strategy calls"] },
+            { title: "Reporting", items: ["Board-ready monthly pack"] },
+            { title: "Support", items: ["Weekly involvement"] },
           ]}
         />
       </Box>
@@ -209,7 +188,7 @@ export default function PricingPage() {
         <Typography
           sx={{ fontFamily: SANS, fontSize: "2rem", color: "#111", mb: 1 }}
         >
-          These doesn't suit you?
+          None of these fit?
         </Typography>
 
         <Typography
@@ -262,7 +241,7 @@ export default function PricingPage() {
             borderBottom: "1px solid rgba(37,57,87,0.25)",
           }}
         >
-          {["Feature", "Launch Control", "Growth Engine", "CFO Partner"].map(
+          {["Feature", "Clarity", "Growth", "CFO Partner"].map(
             (h) => (
               <Typography
                 key={h}
@@ -638,20 +617,16 @@ function renderCell(value: string) {
 }
 
 const comparisonRows = [
+  { feature: "Daily P&L or MRR dashboard", launch: "yes", growth: "yes", cfo: "yes" },
+  { feature: "Unit economics", launch: "yes", growth: "yes", cfo: "yes" },
   {
-    feature: "Financial Reports",
-    launch: "Basic",
-    growth: "Detailed + Insights",
-    cfo: "Advanced",
+    feature: "Cash",
+    launch: "Balance & burn",
+    growth: "Forecast & runway",
+    cfo: "Forecast & runway",
   },
-  {
-    feature: "Cash Flow",
-    launch: "Awareness",
-    growth: "Forecasting",
-    cfo: "Weekly Control",
-  },
-  { feature: "Budgeting", launch: "no", growth: "yes", cfo: "yes" },
-  { feature: "Strategy", launch: "no", growth: "Light", cfo: "Deep" },
+  { feature: "Budget vs actuals", launch: "no", growth: "yes", cfo: "yes" },
+  { feature: "Financial model & scenarios", launch: "no", growth: "no", cfo: "yes" },
+  { feature: "Fundraising & investor reporting", launch: "no", growth: "no", cfo: "yes" },
   { feature: "Calls", launch: "1/month", growth: "2/month", cfo: "Weekly" },
-  { feature: "Decision Support", launch: "no", growth: "Limited", cfo: "Full" },
 ];

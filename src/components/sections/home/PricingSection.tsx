@@ -7,41 +7,38 @@ const SANS = `"DM Sans","Mona Sans",system-ui,sans-serif`;
 
 const PLANS = [
   {
-    title: "Launch Control",
+    title: "Clarity",
     icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273917/Launch_cagwvb.svg",
     features: [
-      "Clean financial system setup",
-      "Monthly P&L + cash summary",
-      "Basic dashboard",
-      "Expense & cash tracking",
-      "Runway visibility",
-      "1 monthly call",
+      "Daily P&L (ecommerce) or MRR dashboard (SaaS)",
+      "Profit per order and break-even ROAS, or CAC, LTV and churn",
+      "Cash balance and burn",
+      "Monthly summary",
+      "1 call a month",
     ],
   },
   {
-    title: "Growth Engine",
+    title: "Growth",
     icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273917/eng_vxydcb.svg",
     popular: true,
     features: [
-      "Everything in Launch Control",
-      "Detailed MIS with insights",
-      "Cash flow forecasting",
-      "Budgeting & tracking",
-      "Revenue & cost analysis",
-      "Custom dashboard",
-      "2 strategy calls per month",
+      "Everything in Clarity",
+      "Cash flow forecast and runway",
+      "Budget vs actuals",
+      "Inventory or hiring plan",
+      "Monthly review",
+      "2 calls a month",
     ],
   },
   {
     title: "CFO Partner",
     icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/cfo_v4ddqt.svg",
     features: [
-      "Everything in Growth Engine",
-      "3–5 year projections",
-      "Scenario modelling",
+      "Everything in Growth",
+      "3-year financial model with scenarios",
       "Fundraising support",
-      "Strategic financial guidance",
-      "Advanced KPIs & dashboards",
+      "Investor reporting",
+      "Board-ready monthly pack",
       "Weekly involvement",
     ],
   },
@@ -93,7 +90,7 @@ export function PricingSection() {
             display: "block",
           }}
         >
-          Let&apos;s climb together
+          Pick the support you need
         </Typography>
 
         <Typography
@@ -106,7 +103,7 @@ export function PricingSection() {
             display: "block",
           }}
         >
-          with our monthly plans
+          monthly plans for ecommerce and SaaS
         </Typography>
       </Box>
 
