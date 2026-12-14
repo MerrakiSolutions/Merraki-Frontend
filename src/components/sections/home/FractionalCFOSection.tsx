@@ -59,9 +59,8 @@ export function FractionalCFOSection() {
             position: "relative",
             zIndex: 2,
             height: "100%",
-            px: { xs: 2, md: 6 }, // 🔥 tighter on mobile
-            py: { xs: 6, md: 0 }, // 🔥 prevents overflow
-
+            px: { xs: 2, md: 6 },
+            py: { xs: 6, md: 0 },
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -70,143 +69,114 @@ export function FractionalCFOSection() {
           }}
         >
           <Typography
+            component="h2"
             sx={{
               fontFamily: SANS,
               fontWeight: 700,
-              fontSize: { xs: "1.6rem", md: "2.8rem" }, // 🔥 slight scale fix
+              fontSize: { xs: "1.6rem", md: "2.6rem" },
               color: "#253957",
-              mb: 2,
+              mb: 1.5,
             }}
           >
-            What is a FRACTIONAL CFO?
+            Your finance team, without the full-time hire
           </Typography>
 
           <Typography
             sx={{
               fontFamily: SANS,
-              fontSize: { xs: "0.9rem", md: "1rem" },
+              fontSize: { xs: "0.95rem", md: "1.05rem" },
               color: "#253957",
-              maxWidth: 700,
+              maxWidth: 640,
               lineHeight: 1.7,
-              mb: 2,
+              mb: { xs: 4, md: 5 },
             }}
           >
-            A senior finance partner who works with you part-time. You get the
-            numbers, the plan and the judgement of a CFO, without the cost of a
-            full-time hire.
+            A part-time CFO who knows your business model and keeps your numbers clear, every month.
           </Typography>
 
-          <Typography
-            sx={{
-              fontFamily: SANS,
-              fontSize: { xs: "0.9rem", md: "1rem" },
-              color: "#253957",
-              maxWidth: 700,
-              lineHeight: 1.7,
-              mb: { xs: 4, md: 6 }, // 🔥 responsive gap
-            }}
-          >
-            For ecommerce brands, that means knowing your profit per order and
-            cash every day. For SaaS companies, it means MRR, churn and runway
-            you can trust.
-          </Typography>
-
-          {/* SERVICES */}
           <Box
             sx={{
-              display: "flex",
-              gap: { xs: 2, md: 6 }, // 🔥 smaller gap mobile
-              flexWrap: "wrap",
-              justifyContent: "center",
-              mb: { xs: 6, md: 8 }, // 🔥 avoid button overlap
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+              gap: { xs: 2, md: 3 },
+              width: "100%",
+              maxWidth: 880,
+              mb: { xs: 4, md: 5 },
             }}
           >
             {[
               {
-                label: "Forecasts & Financial Models",
-                icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/forecasting_gqvhed.svg",
+                title: "For ecommerce brands",
+                items: [
+                  "Daily P&L across your store and marketplaces",
+                  "Profit per order and break-even ROAS",
+                  "Cash flow and inventory planning",
+                  "Monthly review call",
+                ],
               },
               {
-                label: "Unit Economics",
-                icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273918/revenue_v047kf.svg",
+                title: "For SaaS companies",
+                items: [
+                  "MRR, churn and cohort tracking",
+                  "Cash runway and burn plan",
+                  "Financial model for fundraising",
+                  "Investor-ready reporting",
+                ],
               },
-              {
-                label: "Cash Flow & Runway",
-                icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/cashflow_gqf9tk.svg",
-              },
-              {
-                label: "Daily P&L & Reporting",
-                icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273918/risk_khdp4q.svg",
-              },
-              {
-                label: "Budgeting & Fundraising",
-                icon: "https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273916/analysis_hrr9ml.svg",
-              },
-            ].map((item, i) => (
+            ].map((card) => (
               <Box
-                key={i}
+                key={card.title}
                 sx={{
-                  textAlign: "center",
-                  width: { xs: "40%", sm: 120 }, // 🔥 FIX wrapping
-                  transition: "all 0.25s ease",
-
-                  "&:hover": {
-                    transform: "translateY(-6px)",
-                  },
+                  textAlign: "left",
+                  background: "rgba(255,255,255,0.82)",
+                  backdropFilter: "blur(8px)",
+                  border: "1px solid rgba(255,255,255,0.9)",
+                  borderRadius: "14px",
+                  boxShadow: "0 12px 32px rgba(15,26,46,0.10)",
+                  px: { xs: 2.5, md: 3.5 },
+                  py: { xs: 2.5, md: 3 },
+                  transition: "transform .25s ease",
+                  "&:hover": { transform: "translateY(-4px)" },
                 }}
               >
-                <Box
-                  component="img"
-                  src={item.icon}
-                  alt={item.label}
-                  sx={{
-                    width: { xs: 28, md: 36 },
-                    height: { xs: 28, md: 36 },
-                    mb: 1,
-                  }}
-                />
-
-                <Typography
-                  sx={{
-                    fontFamily: SANS,
-                    fontSize: { xs: "0.7rem", md: "0.8rem" },
-                    color: "#253957",
-                  }}
-                >
-                  {item.label}
+                <Typography sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.05rem", md: "1.2rem" }, color: "#253957", mb: 1.75 }}>
+                  {card.title}
                 </Typography>
+                <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+                  {card.items.map((t) => (
+                    <Box
+                      component="li"
+                      key={t}
+                      sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", mb: 1.1, fontFamily: SANS, fontSize: { xs: "0.9rem", md: "0.95rem" }, color: "#253957", lineHeight: 1.5 }}
+                    >
+                      <Box sx={{ mt: "8px", width: 7, height: 7, borderRadius: "50%", background: "#2F9E6E", flexShrink: 0 }} />
+                      {t}
+                    </Box>
+                  ))}
+                </Box>
               </Box>
             ))}
           </Box>
-        </Box>
 
-        {/* BUTTON */}
-        <Button
-          component={Link} // 🔥 FIX (was "a")
-          href="/pricing"
-          sx={{
-            position: "absolute",
-            zIndex: 3, // 🔥 ensures clickable
-            bottom: { xs: 16, md: 40 },
-            left: { xs: 16, md: 50 },
-
-            textTransform: "none",
-            borderRadius: 0,
-            border: "1px solid black",
-            color: "#253957",
-            px: 3,
-            py: 1.2,
-            fontSize: "0.8rem",
-            letterSpacing: "0.08em",
-
-            "&:hover": {
+          <Button
+            component={Link}
+            href="/book-consultation"
+            sx={{
+              textTransform: "none",
+              borderRadius: 0,
               background: "#253957",
               color: "#fff",
-            },
-          }}
-        >
-          CHECK OUR PLANS
-        </Button>
+              px: 3.5,
+              py: 1.3,
+              fontFamily: SANS,
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              "&:hover": { background: "#1e2f47" },
+            }}
+          >
+            Book a Free Call
+          </Button>
+        </Box>
       </Box>
     </Box>
   );
