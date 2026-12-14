@@ -105,14 +105,14 @@ export function PricingSection() {
           >
             Start with clarity. Grow from there.
           </Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, color: INK, mt: 1.5, maxWidth: 560, mx: "auto", lineHeight: 1.6 }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, color: INK, mt: 1.5, maxWidth: 640, mx: "auto", lineHeight: 1.6 }}>
             Each plan builds on the one before it. Move up when your business needs more.
           </Typography>
           <BillingToggle yearly={yearly} onChange={setYearly} />
         </Box>
 
         {/* Steps */}
-        <Box sx={{ position: "relative", pt: { md: 6 } }}>
+        <Box sx={{ position: "relative", pt: { md: 2 } }}>
           {/* Rising line behind the cards (desktop) */}
           <Box
             component="svg"
