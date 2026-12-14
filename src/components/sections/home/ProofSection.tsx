@@ -37,14 +37,13 @@ const COUNTRIES: [string, number, number][] = [
   ["Denmark", 56.26, 9.5], ["Ukraine", 48.38, 31.17], ["United Kingdom", 55.38, -3.44],
 ];
 
-// Short excerpts, in the clients' own words, from their reviews. Shown by initials only.
+// Excerpts, in the clients' own words, from their reviews. First name and last initial only.
 const QUOTES = [
-  { quote: "If you're someone who is stuck with their finances, I would strongly recommend Merraki.", who: "M.P.", country: "India" },
-  { quote: "They make complex things feel simple and actionable.", who: "R.G.", country: "Romania" },
-  { quote: "The team consistently delivers high-quality work ahead of timelines.", who: "A.", country: "Nigeria" },
-  { quote: "Understands requirements clearly, asks the right questions, and consistently delivers exactly what's needed, on time.", who: "A.H.", country: "United States" },
-  { quote: "Their way of understanding finance, structuring models, and explaining real-world applications is practical.", who: "R.G.", country: "United States" },
-  { quote: "The team is structured, responsive, and deeply understands financial nuances.", who: "R.G.", country: "Romania" },
+  { quote: "They understand the requirements quickly, complete tasks accurately, and keep the communication clear. If you're someone who is stuck with their finances, I would strongly recommend Merraki.", name: "Mahender P.", country: "India" },
+  { quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.", name: "Roxana G.", country: "Romania" },
+  { quote: "Merraki Solutions is incredibly professional and reliable. The team consistently delivers high-quality work ahead of timelines.", name: "Anita", country: "Nigeria" },
+  { quote: "Understands requirements clearly, asks the right questions, and consistently delivers exactly what's needed, on time and to the mark.", name: "Andrew H.", country: "United States" },
+  { quote: "Their way of understanding finance, structuring models, and explaining real-world applications is practical. Truly impressed with their work and depth of knowledge.", name: "Rayan G.", country: "United States" },
 ];
 
 const STATS = [
@@ -88,44 +87,82 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
   return <>{v}+</>;
 }
 
-function QuoteCard({ q }: { q: (typeof QUOTES)[number] }) {
+const initials = (n: string) => n.split(" ").map((w) => w[0]).join("").replace(".", "");
+
+function QuoteCard({ q, active }: { q: (typeof QUOTES)[number]; active: boolean }) {
   return (
     <Box
       sx={{
-        flex: "0 0 auto",
-        width: { xs: 270, md: 320 },
-        background: "rgba(255,255,255,0.85)",
-        backdropFilter: "blur(6px)",
+        height: "100%",
+        background: "#fff",
         border: "1px solid #e3e8ef",
-        borderRadius: "16px",
-        boxShadow: "0 12px 30px rgba(27,43,66,0.07)",
-        p: 2.5,
+        borderRadius: "20px",
+        boxShadow: active ? "0 24px 60px rgba(27,43,66,0.12)" : "0 8px 20px rgba(27,43,66,0.04)",
+        p: { xs: 3, md: 4.5 },
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
+        opacity: active ? 1 : 0.45,
+        transform: active ? "none" : "scale(0.94)",
+        transition: "opacity .6s ease, transform .6s ease, box-shadow .6s ease",
       }}
     >
       <Box>
-        <Typography sx={{ fontFamily: SANS, fontSize: 26, lineHeight: 0.6, color: MINT, fontWeight: 700, mb: 1 }}>“</Typography>
-        <Typography sx={{ fontFamily: SANS, fontSize: 15, lineHeight: 1.55, color: NAVY, fontWeight: 500, mb: 2 }}>{q.quote}</Typography>
+        <Typography sx={{ fontFamily: SANS, fontSize: 44, lineHeight: 0.6, color: MINT, fontWeight: 700, mb: 2 }}>“</Typography>
+        <Typography sx={{ fontFamily: SANS, fontSize: { xs: 17, md: 21 }, lineHeight: 1.5, color: NAVY, fontWeight: 500, letterSpacing: "-0.01em" }}>
+          {q.quote}
+        </Typography>
       </Box>
-      <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
-        <Box sx={{ width: 32, height: 32, borderRadius: "50%", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 11.5, fontWeight: 700 }}>
-          {q.who.replace(/\./g, "")}
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 3.5 }}>
+        <Box sx={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(47,158,110,0.12)", color: GREEN, display: "grid", placeItems: "center", fontFamily: SANS, fontSize: 13, fontWeight: 700 }}>
+          {initials(q.name)}
         </Box>
         <Box>
-          <Typography sx={{ fontFamily: SANS, fontSize: 13, fontWeight: 700, color: NAVY, lineHeight: 1.2 }}>Client</Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: 12, color: INK }}>{q.country}</Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, lineHeight: 1.25 }}>{q.name}</Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK }}>{q.country}</Typography>
         </Box>
       </Box>
     </Box>
   );
 }
 
-const marquee = keyframes`from { transform: translateX(0); } to { transform: translateX(-50%); }`;
+function Arrow({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+  return (
+    <Box
+      component="button"
+      type="button"
+      aria-label={dir === "prev" ? "Previous quote" : "Next quote"}
+      onClick={onClick}
+      sx={{
+        width: 44,
+        height: 44,
+        borderRadius: "50%",
+        border: "1px solid #dfe5ee",
+        background: "#fff",
+        color: NAVY,
+        fontSize: 18,
+        cursor: "pointer",
+        display: "grid",
+        placeItems: "center",
+        transition: "all .2s ease",
+        "&:hover": { background: NAVY, color: "#fff", borderColor: NAVY },
+      }}
+    >
+      {dir === "prev" ? "←" : "→"}
+    </Box>
+  );
+}
 
 export default function ProofSection() {
   const { ref, inView } = useInView<HTMLDivElement>(0.2);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const id = setTimeout(() => setActive((a) => (a + 1) % QUOTES.length), 6000);
+    return () => clearTimeout(id);
+  }, [inView, paused, active]);
 
   return (
     <Box component="section" sx={{ position: "relative", overflow: "hidden", background: "#fff", py: { xs: 8, md: 11 } }}>
@@ -174,31 +211,49 @@ export default function ProofSection() {
         </Box>
       </Box>
 
-      {/* Moving quotes */}
+      {/* Quotes: one at a time, next one peeking in */}
       <Box
-        sx={{
-          position: "relative",
-          mt: { xs: 5, md: 7 },
-          maskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)",
-          WebkitMaskImage: "linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)",
-          "&:hover .track": { animationPlayState: "paused" },
-        }}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        sx={{ position: "relative", mt: { xs: 5, md: 7 }, overflow: "hidden" }}
       >
         <Box
-          className="track"
           sx={{
             display: "flex",
-            gap: 2.5,
-            width: "max-content",
-            py: 1.5,
-            animation: `${marquee} 45s linear infinite`,
-            "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+            gap: { xs: "16px", md: "28px" },
+            px: { xs: "7vw", md: "calc(50vw - 330px)" },
+            transform: { xs: `translateX(calc(-${active} * (86vw + 16px)))`, md: `translateX(calc(-${active} * 688px))` },
+            transition: "transform .7s cubic-bezier(.4,0,.2,1)",
           }}
         >
-          {[...QUOTES, ...QUOTES].map((q, i) => (
-            <QuoteCard key={i} q={q} />
+          {QUOTES.map((q, i) => (
+            <Box
+              key={q.name}
+              onClick={() => setActive(i)}
+              sx={{ flex: "0 0 auto", width: { xs: "86vw", md: 660 }, cursor: i === active ? "default" : "pointer" }}
+            >
+              <QuoteCard q={q} active={i === active} />
+            </Box>
           ))}
         </Box>
+      </Box>
+
+      {/* Controls */}
+      <Box sx={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", gap: 2.5, mt: 4 }}>
+        <Arrow dir="prev" onClick={() => setActive((a) => (a - 1 + QUOTES.length) % QUOTES.length)} />
+        <Box sx={{ display: "flex", gap: 1 }}>
+          {QUOTES.map((q, i) => (
+            <Box
+              key={q.name}
+              component="button"
+              type="button"
+              aria-label={`Quote ${i + 1}`}
+              onClick={() => setActive(i)}
+              sx={{ width: i === active ? 22 : 8, height: 8, borderRadius: "999px", border: "none", p: 0, cursor: "pointer", background: i === active ? NAVY : "#d3dae4", transition: "all .3s ease" }}
+            />
+          ))}
+        </Box>
+        <Arrow dir="next" onClick={() => setActive((a) => (a + 1) % QUOTES.length)} />
       </Box>
     </Box>
   );
