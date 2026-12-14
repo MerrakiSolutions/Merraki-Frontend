@@ -2,7 +2,7 @@
 
 import FractionalCFOSection from "./FractionalCFOSection";
 import QuickCheckSection from "./QuickCheckSection";
-import { FinalCTA } from "./FinalCTA";
+import ClosingCTA from "./ClosingCTA";
 import { HeroSection } from "./HeroSection";
 import { HomeIntro } from "./HomeIntro";
 import ClaritySection from "./ClaritySection";
@@ -20,7 +20,7 @@ export function HomePageClient() {
       <FractionalCFOSection />
       <PricingSection />
       <ProofSection />
-      <FinalCTA />
+      <ClosingCTA />
     </>
   );
 }
