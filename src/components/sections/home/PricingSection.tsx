@@ -20,6 +20,7 @@ const PLANS = [
     step: "01",
     title: "Clarity",
     price: "$1,200",
+    yearly: "$1,020",
     who: "For brands that need to see their real numbers",
     features: [
       "Daily P&L (ecommerce) or MRR dashboard (SaaS)",
@@ -32,6 +33,7 @@ const PLANS = [
     step: "02",
     title: "Growth",
     price: "$1,700",
+    yearly: "$1,445",
     who: "For brands scaling ads, stock or headcount",
     popular: true,
     features: [
@@ -46,6 +48,7 @@ const PLANS = [
     step: "03",
     title: "CFO Partner",
     price: "$2,500",
+    yearly: "$2,125",
     who: "For founders raising money or making big bets",
     features: [
       "Everything in Growth",
@@ -70,6 +73,7 @@ const LIFT = [96, 48, 0];
 export function PricingSection() {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  const [yearly, setYearly] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -104,6 +108,7 @@ export function PricingSection() {
           <Typography sx={{ fontFamily: SANS, fontSize: { xs: 16, md: 18 }, color: INK, mt: 2, maxWidth: 560, mx: "auto", lineHeight: 1.6 }}>
             Each plan builds on the one before it. Move up when your business needs more.
           </Typography>
+          <BillingToggle yearly={yearly} onChange={setYearly} />
         </Box>
 
         {/* Steps */}
@@ -201,9 +206,11 @@ export function PricingSection() {
                     <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75, mb: 2.5 }}>
                       <Typography sx={{ fontFamily: SANS, fontSize: 13, color: dark ? "rgba(255,255,255,0.6)" : INK }}>from</Typography>
                       <Typography sx={{ fontFamily: SANS, fontSize: { xs: 32, md: 36 }, fontWeight: 700, letterSpacing: "-0.02em", color: dark ? "#fff" : NAVY }}>
-                        {p.price}
+                        {yearly ? p.yearly : p.price}
                       </Typography>
-                      <Typography sx={{ fontFamily: SANS, fontSize: 14, color: dark ? "rgba(255,255,255,0.6)" : INK }}>/ month</Typography>
+                      <Typography sx={{ fontFamily: SANS, fontSize: 14, color: dark ? "rgba(255,255,255,0.6)" : INK }}>
+                        / month{yearly ? ", billed yearly" : ""}
+                      </Typography>
                     </Box>
 
                     <Box sx={{ height: "1px", background: dark ? "rgba(255,255,255,0.15)" : "#e8ecf1", mb: 2.5 }} />
@@ -353,3 +360,43 @@ export function PricingSection() {
 }
 
 export default PricingSection;
+
+export function BillingToggle({ yearly, onChange }: { yearly: boolean; onChange: (v: boolean) => void }) {
+  const opt = (label: string, val: boolean) => (
+    <Box
+      component="button"
+      type="button"
+      onClick={() => onChange(val)}
+      aria-pressed={yearly === val}
+      sx={{
+        border: "none",
+        cursor: "pointer",
+        fontFamily: SANS,
+        fontSize: 14,
+        fontWeight: 600,
+        px: 2.5,
+        py: 1,
+        borderRadius: "999px",
+        background: yearly === val ? NAVY : "transparent",
+        color: yearly === val ? "#fff" : NAVY,
+        transition: "all .25s ease",
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 1,
+      }}
+    >
+      {label}
+      {val && (
+        <Box component="span" sx={{ fontSize: 11, fontWeight: 700, background: MINT, color: NAVY, borderRadius: "999px", px: 1, py: 0.25 }}>
+          SAVE 15%
+        </Box>
+      )}
+    </Box>
+  );
+  return (
+    <Box sx={{ display: "inline-flex", mt: 3.5, p: 0.5, background: "#fff", border: "1px solid #e3e8ef", borderRadius: "999px" }}>
+      {opt("Monthly", false)}
+      {opt("Yearly", true)}
+    </Box>
+  );
+}

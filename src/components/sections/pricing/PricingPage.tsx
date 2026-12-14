@@ -2,7 +2,8 @@
 
 import { Box, Typography, Button } from "@mui/material";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { BillingToggle } from "@/components/sections/home/PricingSection";
 
 import {
   CheckCircle,
@@ -35,6 +36,7 @@ function GoogleFonts() {
 }
 
 export default function PricingPage() {
+  const [yearly, setYearly] = useState(false);
   return (
     <Box sx={{ background: "#F5F7FB", fontFamily: SANS }}>
       <GoogleFonts />
@@ -102,6 +104,7 @@ export default function PricingPage() {
           From clarity to control to complete financial strategy — choose your
           level.
         </Typography>
+        <BillingToggle yearly={yearly} onChange={setYearly} />
       </Box>
 
       {/* ═══════════════════════ PRICING CARDS ═══════════════════════ */}
@@ -119,6 +122,8 @@ export default function PricingPage() {
         <PricingCard
           title="Clarity"
           price="$1,200"
+          yearlyPrice="$1,020"
+          yearly={yearly}
           subtitle="for brands that need to see their real numbers"
           features={[
             {
@@ -142,6 +147,8 @@ export default function PricingPage() {
           popular
           title="Growth"
           price="$1,700"
+          yearlyPrice="$1,445"
+          yearly={yearly}
           subtitle="for brands scaling ads, stock or headcount"
           features={[
             { title: "Everything in Clarity, plus", items: [] },
@@ -161,6 +168,8 @@ export default function PricingPage() {
           lightBlue
           title="CFO Partner"
           price="$2,500"
+          yearlyPrice="$2,125"
+          yearly={yearly}
           subtitle="for founders raising money or making big bets"
           features={[
             { title: "Everything in Growth, plus", items: [] },
@@ -373,6 +382,8 @@ function PricingCard({
   lightBlue,
   popular,
   price,
+  yearlyPrice,
+  yearly,
 }: any) {
   return (
     <Box
@@ -456,9 +467,11 @@ function PricingCard({
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "baseline", gap: 0.75, mb: "18px" }}>
           <Typography sx={{ fontFamily: SANS, fontSize: "13px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>from</Typography>
           <Typography sx={{ fontFamily: SANS, fontSize: "34px", fontWeight: 700, letterSpacing: "-1px", color: dark ? "#fff" : "#111" }}>
-            {price}
+            {yearly ? yearlyPrice : price}
           </Typography>
-          <Typography sx={{ fontFamily: SANS, fontSize: "14px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>/ month</Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: "14px", color: dark ? "rgba(255,255,255,0.8)" : "#444" }}>
+            / month{yearly ? ", billed yearly" : ""}
+          </Typography>
         </Box>
       )}
 
