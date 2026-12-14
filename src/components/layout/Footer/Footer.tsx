@@ -52,7 +52,7 @@ const FOOTER_LINKS = {
     { label: "Valuation", href: "/Valuation" },
     { label: "Pitch Decks", href: "/PitchDeck" },
     { label: "Data Analysis & Visualization", href: "/DataAnalysis" },
-    { label: "Virtual CFO", href: "/VirtualCFO" },
+    { label: "Fractional CFO", href: "/fractional-cfo" },
   ],
   Resources: [
     { label: "Calculators", href: "/calculators" },

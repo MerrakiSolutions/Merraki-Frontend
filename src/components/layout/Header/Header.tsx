@@ -35,7 +35,7 @@ export const NAV_LINKS: NavLink[] = [
     label: "Solutions",
     href: "/solutions",
     children: [
-      { label: "Virtual CFO", href: "/VirtualCFO" },
+      { label: "Fractional CFO", href: "/fractional-cfo" },
       { label: "Financial Modelling", href: "/Financial-Modelling" },
       { label: "Valuation", href: "/Valuation" },
       { label: "Pitch Decks", href: "/PitchDeck" },

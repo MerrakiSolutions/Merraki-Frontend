@@ -82,7 +82,7 @@ const TRACKS: Record<"ecommerce" | "saas", { label: string; groups: Group[] }> =
 };
 
 const SERVICES = [
-  { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,200 / month", href: "/VirtualCFO" },
+  { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,200 / month", href: "/fractional-cfo" },
   { title: "Daily P&L setup", text: "Built once, run by your team.", price: "from $1,300", href: "/DataAnalysis" },
   { title: "Financial model", text: "3 years, with scenarios.", price: "from $1,500", href: "/Financial-Modelling" },
   { title: "Valuation", text: "What your business is worth.", price: "from $1,000", href: "/Valuation" },

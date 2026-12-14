@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const morePages: [string, number][] = [
     ["/solutions", 0.9],
     ["/Financial-Modelling", 0.9],
-    ["/VirtualCFO", 0.9],
+    ["/fractional-cfo", 0.9],
     ["/Valuation", 0.8],
     ["/PitchDeck", 0.8],
     ["/DataAnalysis", 0.8],
