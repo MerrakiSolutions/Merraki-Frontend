@@ -200,89 +200,176 @@ export function Stats({ items }: { items: { label: string; value: string }[] }) 
   );
 }
 
-/** Minimal line / bar chart in SVG, drawn on the dark results panel. */
+/** Money label that stays readable at any size. */
+const money = (v: number) => (Math.abs(v) >= 1000 ? shortUsd(v) : usd(v, Math.abs(v) < 100 && v % 1 !== 0 ? 2 : 0));
+
+/** Rounded axis ticks covering min..max. */
+function ticks(min: number, max: number, n = 4) {
+  const span = max - min || Math.abs(max) || 1;
+  const raw = span / n;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((m) => m >= raw) ?? 10 * mag;
+  const lo = Math.floor(min / step) * step;
+  const hi = Math.ceil(max / step) * step;
+  const out: number[] = [];
+  for (let v = lo; v <= hi + step / 2; v += step) out.push(Math.round(v * 1e6) / 1e6);
+  return out;
+}
+
+/** Line / bar chart on the dark results panel, with axis values, labels and a hover readout. */
 export function MiniChart({
   data,
   kind = "line",
-  zero = true,
   caption,
+  format = money,
 }: {
   data: { x: string; y: number }[];
   kind?: "line" | "bar";
   zero?: boolean;
   caption?: string;
+  format?: (v: number) => string;
 }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(520);
+  const [hover, setHover] = useState<number | null>(null);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(260, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   if (!data.length) return null;
-  const W = 520, H = 150, P = 6;
+  const categorical = kind === "bar" && data.length <= 8;
+  const H = categorical ? 226 : 190;
+  const L = 52, R = 10, T = categorical ? 22 : 14, B = categorical && data.some((d) => d.y < 0) ? 44 : 26;
+  const iw = W - L - R, ih = H - T - B;
+
   const ys = data.map((d) => d.y);
-  const max = Math.max(...ys, zero ? 0 : -Infinity);
-  const min = Math.min(...ys, zero ? 0 : Infinity);
-  const span = max - min || 1;
-  const y = (v: number) => P + (H - 2 * P) * (1 - (v - min) / span);
-  const step = (W - 2 * P) / Math.max(1, data.length - (kind === "line" ? 1 : 0));
+  const tk = ticks(Math.min(0, ...ys), Math.max(0, ...ys));
+  const min = tk[0], max = tk[tk.length - 1];
+  const y = (v: number) => T + ih * (1 - (v - min) / (max - min || 1));
   const zeroY = y(0);
+  const n = data.length;
+  const step = kind === "line" ? iw / Math.max(1, n - 1) : iw / n;
+  const cx = (i: number) => (kind === "line" ? L + i * step : L + i * step + step / 2);
+
+  const every = categorical ? 1 : Math.ceil(n / (W < 420 ? 4 : 6));
+  const showX = (i: number) => categorical || i % every === 0 || i === n - 1;
+
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const i = kind === "line" ? Math.round((px - L) / step) : Math.floor((px - L) / step);
+    setHover(i >= 0 && i < n ? i : null);
+  };
+
+  const h = hover !== null ? data[hover] : null;
+  const tipX = hover !== null ? Math.min(Math.max(cx(hover), L + 50), W - 60) : 0;
+  const tipY = hover !== null ? Math.max(4, Math.min(y(data[hover].y), zeroY) - 46) : 0;
+  const tight = categorical && step < 58;
+  const label = { fontFamily: SANS, fontSize: tight ? 9.5 : 11, fill: "rgba(255,255,255,0.55)" } as const;
 
   return (
-    <Box sx={{ mt: 3, animation: `${fadeIn} .6s ease .6s both` }}>
+    <Box ref={wrap} sx={{ mt: 3, animation: `${fadeIn} .6s ease .6s both`, position: "relative" }}>
+      {caption && (
+        <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.7)", mb: 1 }}>{caption}</Typography>
+      )}
       <Box
         component="svg"
+        width={W}
+        height={H}
         viewBox={`0 0 ${W} ${H}`}
+        onPointerMove={onMove}
+        onPointerDown={onMove}
+        onPointerLeave={() => setHover(null)}
         sx={{
-          width: "100%",
-          height: { xs: 120, md: 150 },
           display: "block",
+          width: "100%",
+          height: H,
           overflow: "visible",
-          "& path, & rect, & line": { transition: "d .5s cubic-bezier(.2,.8,.2,1), y .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), fill .4s" },
+          touchAction: "pan-y",
+          "& path, & rect, & circle, & .gl": { transition: "d .5s cubic-bezier(.2,.8,.2,1), y .5s cubic-bezier(.2,.8,.2,1), height .5s cubic-bezier(.2,.8,.2,1), cy .5s cubic-bezier(.2,.8,.2,1), fill .3s, opacity .2s" },
           "& .ln": { strokeDasharray: 1, strokeDashoffset: 0, animation: `${drawLine} 1.4s cubic-bezier(.4,0,.2,1) .7s both` },
           "& .ar": { animation: `${fadeIn} .8s ease 1.4s both` },
           "& .br": { transformBox: "fill-box", transformOrigin: "bottom", animation: `${grow} .7s cubic-bezier(.2,.8,.2,1) both` },
           "& .br.neg": { transformOrigin: "top" },
+          "& .vl": { animation: `${fadeIn} .5s ease both` },
         }}
-        preserveAspectRatio="none"
       >
-        {min < 0 && max > 0 && <line x1={0} x2={W} y1={zeroY} y2={zeroY} stroke="rgba(255,255,255,0.25)" strokeDasharray="4 4" />}
+        {tk.map((v) => (
+          <g key={v}>
+            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === 0 ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.08)"} strokeDasharray={v === 0 ? "4 4" : undefined} />
+            <text x={L - 8} y={y(v) + 4} textAnchor="end" style={label}>{format(v)}</text>
+          </g>
+        ))}
+
         {kind === "line" ? (
           <>
-            <path
-              d={`M${P} ${zeroY} ` + data.map((d, i) => `L${P + i * step} ${y(d.y)}`).join(" ") + ` L${P + (data.length - 1) * step} ${zeroY} Z`}
-              fill="rgba(62,190,134,0.15)"
-              className="ar"
-            />
-            <path
-              className="ln"
-              pathLength={1}
-              d={data.map((d, i) => `${i ? "L" : "M"}${P + i * step} ${y(d.y)}`).join(" ")}
-              fill="none"
-              stroke={MINT}
-              strokeWidth={2.5}
-              vectorEffect="non-scaling-stroke"
-            />
+            <path className="ar" d={`M${L} ${zeroY} ` + data.map((d, i) => `L${cx(i)} ${y(d.y)}`).join(" ") + ` L${cx(n - 1)} ${zeroY} Z`} fill="rgba(62,190,134,0.14)" />
+            <path className="ln" pathLength={1} d={data.map((d, i) => `${i ? "L" : "M"}${cx(i)} ${y(d.y)}`).join(" ")} fill="none" stroke={MINT} strokeWidth={2.5} strokeLinejoin="round" />
+            <circle className="vl" style={{ animationDelay: "1.9s" }} cx={cx(n - 1)} cy={y(data[n - 1].y)} r={4} fill={data[n - 1].y < 0 ? RED : MINT} />
+            <text className="vl" style={{ ...label, animationDelay: "1.9s", fill: "#fff", fontWeight: 700 }} x={cx(n - 1) - 8} y={y(data[n - 1].y) - 10} textAnchor="end">
+              {format(data[n - 1].y)}
+            </text>
           </>
         ) : (
           data.map((d, i) => {
-            const bw = step * 0.62;
+            const bw = Math.min(step * (categorical ? 0.56 : 0.62), 64);
             const top = Math.min(y(d.y), zeroY);
+            const hgt = Math.max(1, Math.abs(y(d.y) - zeroY));
+            const neg = d.y < 0;
+            const dim = hover !== null && hover !== i;
             return (
-              <rect
-                key={i}
-                className={d.y >= 0 ? "br" : "br neg"}
-                style={{ animationDelay: `${0.7 + i * 0.05}s` }}
-                x={P + i * step + (step - bw) / 2}
-                y={top}
-                width={bw}
-                height={Math.max(1, Math.abs(y(d.y) - zeroY))}
-                rx={3}
-                fill={d.y >= 0 ? MINT : RED}
-              />
+              <g key={i}>
+                <rect
+                  className={neg ? "br neg" : "br"}
+                  style={{ animationDelay: `${0.7 + i * (categorical ? 0.08 : 0.04)}s`, opacity: dim ? 0.45 : 1 }}
+                  x={cx(i) - bw / 2}
+                  y={top}
+                  width={bw}
+                  height={hgt}
+                  rx={3}
+                  fill={neg ? RED : MINT}
+                />
+                {categorical && (
+                  <text
+                    className="vl"
+                    style={{ ...label, fill: "#fff", fontWeight: 700, animationDelay: `${1 + i * 0.08}s` }}
+                    x={cx(i)}
+                    y={neg ? top + hgt + 14 : top - 7}
+                    textAnchor="middle"
+                  >
+                    {format(d.y)}
+                  </text>
+                )}
+              </g>
             );
           })
         )}
+
+        {data.map((d, i) =>
+          showX(i) ? (
+            <text key={i} x={cx(i)} y={H - 6} textAnchor={kind === "line" && i === 0 ? "start" : kind === "line" && i === n - 1 ? "end" : "middle"} style={label}>
+              {categorical ? d.x : d.x.replace("Month ", "M").replace("Year ", "Y")}
+            </text>
+          ) : null,
+        )}
+
+        {h && hover !== null && !categorical && (
+          <g pointerEvents="none">
+            <line x1={cx(hover)} x2={cx(hover)} y1={T} y2={T + ih} stroke="rgba(255,255,255,0.3)" />
+            {kind === "line" && <circle cx={cx(hover)} cy={y(h.y)} r={5} fill="#fff" stroke={MINT} strokeWidth={2.5} />}
+            <rect x={tipX - 50} y={tipY} width={100} height={38} rx={8} fill="#fff" />
+            <text x={tipX} y={tipY + 15} textAnchor="middle" style={{ fontFamily: SANS, fontSize: 10.5, fill: INK }}>{h.x}</text>
+            <text x={tipX} y={tipY + 30} textAnchor="middle" style={{ fontFamily: SANS, fontSize: 13, fontWeight: 700, fill: h.y < 0 ? "#d64545" : NAVY }}>{format(h.y)}</text>
+          </g>
+        )}
       </Box>
-      <Box sx={{ display: "flex", justifyContent: "space-between", mt: 0.75 }}>
-        <Typography sx={{ fontFamily: SANS, fontSize: 11.5, color: "rgba(255,255,255,0.55)" }}>{data[0].x}</Typography>
-        {caption && <Typography sx={{ fontFamily: SANS, fontSize: 11.5, color: "rgba(255,255,255,0.55)" }}>{caption}</Typography>}
-        <Typography sx={{ fontFamily: SANS, fontSize: 11.5, color: "rgba(255,255,255,0.55)" }}>{data[data.length - 1].x}</Typography>
-      </Box>
+      {!categorical && (
+        <Typography sx={{ fontFamily: SANS, fontSize: 11.5, color: "rgba(255,255,255,0.45)", mt: 0.75 }}>Hover or tap the chart to see each value.</Typography>
+      )}
     </Box>
   );
 }
