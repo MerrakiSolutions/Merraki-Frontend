@@ -1,6 +1,7 @@
 "use client";
 
 import FractionalCFOSection from "./FractionalCFOSection";
+import ProblemSection from "./ProblemSection";
 import QuickCheckSection from "./QuickCheckSection";
 import ClosingCTA from "./ClosingCTA";
 import { HeroSection } from "./HeroSection";
@@ -13,6 +14,7 @@ export function HomePageClient() {
     <>
       <HomeIntro />
       <HeroSection />
+      <ProblemSection />
       {/* Founder Test section is hidden until the backend server is back */}
       {false && <QuickCheckSection />}
       <FractionalCFOSection />
