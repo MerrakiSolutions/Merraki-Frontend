@@ -1,6 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+
+/** Lets the hero know the intro is out of the way, so its animation starts in view. */
+function announceIntroDone() {
+  (window as unknown as { __merrakiIntroDone?: boolean }).__merrakiIntroDone = true;
+  window.dispatchEvent(new Event("merraki-intro-done"));
+}
 import { Box } from "@mui/material";
 import { keyframes } from "@mui/system";
 
@@ -33,6 +39,7 @@ export function HomeIntro() {
     } catch {}
     document.body.style.overflow = "";
     setShow(false);
+    announceIntroDone();
   }, []);
 
   useEffect(() => {
@@ -43,6 +50,7 @@ export function HomeIntro() {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (seen || reduce) {
       setShow(false);
+      announceIntroDone();
       return;
     }
     document.body.style.overflow = "hidden";
