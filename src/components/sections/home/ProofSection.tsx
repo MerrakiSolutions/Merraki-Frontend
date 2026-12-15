@@ -41,13 +41,23 @@ const COUNTRIES: [string, number, number][] = [
 
 type Item = { quote: string; name: string; country: string };
 
-// Add Matthew (US) and Sameer (India) once they approve their drafted lines.
+// Matthew and Sameer approved their lines (15 Dec 2026).
 // Roxana, Andrew and Anita: excerpts in the clients' own words.
 const QUOTES: Item[] = [
+  {
+    quote: "Merraki built a cash break-even model on our real product margins. Now we know what we need to sell each month to cover every cost, loan payments included.",
+    name: "Matthew",
+    country: "United States",
+  },
   {
     quote: "The team is structured, responsive, and deeply understands financial nuances. They make complex things feel simple and actionable.",
     name: "Roxana G.",
     country: "Romania",
+  },
+  {
+    quote: "Merraki built SKU-level P&L and ad dashboards for our Amazon business. For the first time we can see which products and keywords actually make money.",
+    name: "Sameer",
+    country: "India",
   },
   {
     quote: "Understands requirements clearly, asks the right questions, and consistently delivers exactly what's needed, on time and to the mark.",
