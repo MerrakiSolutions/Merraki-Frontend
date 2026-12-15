@@ -7,7 +7,7 @@ import { keyframes } from "@mui/system";
 const riseIn = keyframes`from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; }`;
 const stag = (i: number) => ({ animation: `${riseIn} .7s cubic-bezier(.2,.8,.2,1) ${0.08 + i * 0.1}s both` });
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useCallback, useState, useTransition } from "react";
+import { useCallback, useMemo, useState, useTransition } from "react";
 import { BlogCard } from "./BlogCard";
 import {
   Search as SearchIcon,
@@ -45,12 +45,11 @@ interface Pagination {
 }
 
 interface Props {
-  posts: any[];
-  pagination?: Pagination;
+  allPosts: any[];
   categories?: Category[];
-  activeCategory?: string;
-  searchQuery?: string;
 }
+
+const PER_PAGE = 12;
 
 // ── Category filter tabs ───────────────────────────────────────────────────────
 
@@ -359,18 +358,30 @@ function EmptyState({ search }: { search?: string }) {
 
 // ── Main component ─────────────────────────────────────────────────────────────
 
-export function BlogPageClient({
-  posts,
-  pagination,
-  categories = [],
-  activeCategory,
-  searchQuery = "",
-}: Props) {
+export function BlogPageClient({ allPosts, categories = [] }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
+  const activeCategory = searchParams.get("category") || undefined;
+  const searchQuery = searchParams.get("search") || "";
   const [localSearch, setLocalSearch] = useState(searchQuery);
+
+  const { posts, pagination } = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const tag = searchParams.get("tag");
+    const filtered = allPosts.filter((p) => {
+      if (activeCategory && p.category?.slug !== activeCategory) return false;
+      if (tag && !(p.tags ?? []).includes(tag)) return false;
+      if (q && !`${p.title} ${p.excerpt ?? ""} ${(p.tags ?? []).join(" ")}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+    const page = Math.min(Math.max(1, parseInt(searchParams.get("page") || "1") || 1), totalPages);
+    const pagination: Pagination = { page, limit: PER_PAGE, total, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
+    return { posts: filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE), pagination };
+  }, [allPosts, activeCategory, searchQuery, searchParams]);
 
   // Update URL params — triggers server re-fetch via RSC
   const updateParams = useCallback(
