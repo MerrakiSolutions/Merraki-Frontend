@@ -57,7 +57,7 @@ const primaryBtn = {
 const COMPARE = [
   { label: "Main job", acc: "Books, tax and compliance", cfo: "Profit, cash and growth decisions", ft: "Finance strategy and team" },
   { label: "Looks ahead", acc: "Rarely", cfo: "Every month", ft: "Yes" },
-  { label: "Typical cost", acc: "Varies", cfo: "From $1,200 / month", ft: "$300k+ a year" },
+  { label: "Typical cost", acc: "Varies", cfo: "From $1,199 / month", ft: "$300k+ a year" },
   { label: "Right for", acc: "Every business", cfo: "Growing brands and startups", ft: "Larger companies" },
 ];
 
@@ -69,9 +69,9 @@ const STEPS = [
 ];
 
 const PLANS = [
-  { name: "Clarity", price: "$1,200", text: "See your real numbers: daily P&L, unit economics, cash and 1 call a month." },
-  { name: "Growth", price: "$1,700", text: "Adds cash forecast, budget vs actuals, inventory or hiring plan, 2 calls a month.", popular: true },
-  { name: "CFO Partner", price: "$2,500", text: "Adds a 3-year model, fundraising support, board pack and weekly involvement." },
+  { name: "Clarity", price: "$1,199", text: "See your real numbers: daily P&L, unit economics, cash and 1 call a month." },
+  { name: "Growth", price: "$1,699", text: "Adds cash forecast, budget vs actuals, inventory or hiring plan, 2 calls a month.", popular: true },
+  { name: "CFO Partner", price: "$2,499", text: "Adds a 3-year model, fundraising support, board pack and weekly involvement." },
 ];
 
 const FAQS = [
@@ -146,7 +146,7 @@ export default function FractionalCFOPage() {
               See plans
             </Button>
           </Box>
-          <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, mt: 2, animation: `${rise} .7s ease .4s both` }}>From $1,200 a month · Monthly or yearly</Typography>
+          <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, mt: 2, animation: `${rise} .7s ease .4s both` }}>From $1,199 a month · Monthly or yearly</Typography>
         </Box>
       </Box>
 

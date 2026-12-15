@@ -24,7 +24,7 @@ const ROWS: { label: string; v: [Cell, Cell, Cell] }[] = [
 ];
 
 const FAQS = [
-  { q: "Is there a minimum commitment?", a: "No. Plans run month to month. Pay yearly and you save 15%." },
+  { q: "Is there a minimum commitment?", a: "No. Plans run month to month. Pay yearly and you save 20%." },
   { q: "Can I change plans later?", a: "Yes. Move up when you're planning stock, hires or a raise, or step down when things are steady." },
   { q: "Can I start with a one-time project?", a: "Yes. You can start with a daily P&L setup, a financial model, a valuation or a pitch deck, and move to a monthly plan later." },
   { q: "What currency are the prices in?", a: "US dollars. The final price depends on your business size and how many platforms you sell on. We confirm it on the free call." },

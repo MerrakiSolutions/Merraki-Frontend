@@ -82,11 +82,11 @@ const TRACKS: Record<"ecommerce" | "saas", { label: string; groups: Group[] }> =
 };
 
 const SERVICES = [
-  { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,200 / month", href: "/fractional-cfo" },
-  { title: "Daily P&L setup", text: "Built once, run by your team.", price: "from $1,300", href: "/daily-pnl" },
-  { title: "Financial model", text: "3 years, with scenarios.", price: "from $1,500", href: "/fundraising" },
-  { title: "Valuation", text: "What your business is worth.", price: "from $1,000", href: "/fundraising" },
-  { title: "Pitch deck", text: "Your story, backed by numbers.", price: "from $800", href: "/fundraising" },
+  { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,199 / month", href: "/fractional-cfo" },
+  { title: "Daily P&L setup", text: "Built once, run by your team.", price: "from $1,299", href: "/daily-pnl" },
+  { title: "Financial model", text: "3 years, with scenarios.", price: "from $1,499", href: "/fundraising" },
+  { title: "Valuation", text: "What your business is worth.", price: "from $999", href: "/fundraising" },
+  { title: "Pitch deck", text: "Your story, backed by numbers.", price: "from $799", href: "/fundraising" },
 ];
 
 export default function SolutionsHub() {

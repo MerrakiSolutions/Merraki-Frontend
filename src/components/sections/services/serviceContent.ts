@@ -5,7 +5,7 @@ export const DAILY_PNL: ServiceContent = {
   title: "Know your profit every morning, not at month end.",
   intro:
     "Your store, marketplaces, ads and product costs in one P&L that updates daily. See what's actually left after every fee, discount and return.",
-  priceLine: "Setup from $1,300 · Included in every monthly plan",
+  priceLine: "Setup from $1,299 · Included in every monthly plan",
   features: {
     kicker: "WHAT YOU SEE",
     title: "Every number that decides your profit",
@@ -33,13 +33,13 @@ export const DAILY_PNL: ServiceContent = {
     items: [
       {
         name: "One-time setup",
-        price: "$1,300",
+        price: "$1,299",
         text: "We build it, train your team, and hand it over.",
         points: ["Daily P&L across your platforms", "Profit per order and break-even ROAS", "SKU and channel view", "Walkthrough for your team"],
       },
       {
         name: "Clarity plan",
-        price: "$1,200",
+        price: "$1,199",
         suffix: "/ month",
         text: "We build it and run it, with a monthly review.",
         points: ["Everything in the setup", "Updated and checked every month", "Cash balance and burn", "Monthly summary and call"],
@@ -74,7 +74,7 @@ export const FUNDRAISING: ServiceContent = {
   title: "Walk into your raise with numbers investors trust.",
   intro:
     "A financial model that holds up in due diligence, a valuation you can defend, and a deck that tells the story. Built together, so every number matches.",
-  priceLine: "Model from $1,500 · Valuation from $1,000 · Pitch deck from $800",
+  priceLine: "Model from $1,499 · Valuation from $999 · Pitch deck from $799",
   features: {
     kicker: "WHAT INVESTORS LOOK FOR",
     title: "We build exactly that",
@@ -102,20 +102,20 @@ export const FUNDRAISING: ServiceContent = {
     items: [
       {
         name: "Financial model",
-        price: "$1,500",
+        price: "$1,499",
         text: "A 3-year model built for fundraising.",
         points: ["P&L, cash flow and balance sheet", "Base, upside and downside", "Unit economics and hiring plan", "Use of funds and runway"],
         dark: true,
       },
       {
         name: "Valuation",
-        price: "$1,000",
+        price: "$999",
         text: "What your business is worth, and why.",
         points: ["DCF and comparable companies", "A clear valuation range", "Report you can share with investors"],
       },
       {
         name: "Pitch deck",
-        price: "$800",
+        price: "$799",
         text: "Your investor story, backed by numbers.",
         points: ["Story and slide structure", "Financial slides tied to the model", "Clean design, ready to send"],
       },

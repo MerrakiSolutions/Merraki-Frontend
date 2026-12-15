@@ -19,8 +19,8 @@ const PLANS = [
   {
     step: "01",
     title: "Clarity",
-    price: "$1,200",
-    yearly: "$1,020",
+    price: "$1,199",
+    yearly: "$959",
     who: "For brands that need to see their real numbers",
     features: [
       "Daily P&L (ecommerce) or MRR dashboard (SaaS)",
@@ -32,8 +32,8 @@ const PLANS = [
   {
     step: "02",
     title: "Growth",
-    price: "$1,700",
-    yearly: "$1,445",
+    price: "$1,699",
+    yearly: "$1,359",
     who: "For brands scaling ads, stock or headcount",
     popular: true,
     features: [
@@ -47,8 +47,8 @@ const PLANS = [
   {
     step: "03",
     title: "CFO Partner",
-    price: "$2,500",
-    yearly: "$2,125",
+    price: "$2,499",
+    yearly: "$1,999",
     who: "For founders raising money or making big bets",
     features: [
       "Everything in Growth",
@@ -61,10 +61,10 @@ const PLANS = [
 ];
 
 const PROJECTS = [
-  { title: "Daily P&L setup", price: "$1,300", text: "We build your daily P&L once. Your team runs it from there." },
-  { title: "Financial model", price: "$1,500", text: "A 3-year model for fundraising or planning, with scenarios." },
-  { title: "Valuation", price: "$1,000", text: "What your business is worth, with a clear report behind it." },
-  { title: "Pitch deck", price: "$800", text: "Your investor story, with the numbers to back it up." },
+  { title: "Daily P&L setup", price: "$1,299", text: "We build your daily P&L once. Your team runs it from there." },
+  { title: "Financial model", price: "$1,499", text: "A 3-year model for fundraising or planning, with scenarios." },
+  { title: "Valuation", price: "$999", text: "What your business is worth, with a clear report behind it." },
+  { title: "Pitch deck", price: "$799", text: "Your investor story, with the numbers to back it up." },
 ];
 
 // Step heights on desktop: each plan sits a step higher than the last
@@ -388,7 +388,7 @@ export function BillingToggle({ yearly, onChange }: { yearly: boolean; onChange:
       {label}
       {val && (
         <Box component="span" sx={{ fontSize: 11, fontWeight: 700, background: MINT, color: NAVY, borderRadius: "999px", px: 1, py: 0.25 }}>
-          SAVE 15%
+          SAVE 20%
         </Box>
       )}
     </Box>
