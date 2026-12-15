@@ -1,178 +1,182 @@
 "use client";
 
-import { Box, Typography, Button } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
+import { keyframes } from "@mui/system";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-const SANS = `"DM Sans","Mona Sans",system-ui,sans-serif`;
+const SANS = `"DM Sans", system-ui, sans-serif`;
+const NAVY = "#1b2b42";
+const INK = "#4a5568";
+const GREEN = "#2F9E6E";
+const MINT = "#3EBE86";
+
+const rise = keyframes`from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; }`;
+const tick = keyframes`from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; }`;
+const check = keyframes`from { transform: scale(0); } to { transform: scale(1); }`;
+
+const CARDS = [
+  {
+    tag: "For ecommerce brands",
+    title: "Know what every order really earns.",
+    items: ["Daily P&L across your store and marketplaces", "Profit per order and break-even ROAS", "Cash flow and inventory planning", "Monthly review call"],
+    href: "/daily-pnl",
+    link: "See Daily P&L",
+    dark: false,
+  },
+  {
+    tag: "For SaaS companies",
+    title: "Know your runway before investors ask.",
+    items: ["MRR, churn and cohort tracking", "Cash runway and burn plan", "Financial model for fundraising", "Investor-ready reporting"],
+    href: "/fundraising",
+    link: "See Fundraising",
+    dark: true,
+  },
+];
 
 export function FractionalCFOSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setInView(true);
+        io.disconnect();
+      }
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const a = (d: number) => ({ opacity: 0, animation: inView ? `${rise} .7s cubic-bezier(.2,.8,.2,1) ${d}s both` : "none" });
+
   return (
-    <Box
-      sx={{
-        pt: 0,
-        pb: { xs: 4, md: 6 },
-        px: { xs: 1, md: 2 },
-        background: "#f5f7fb",
-        mt: { xs: -4, md: -10 }, // slightly safer on mobile
-      }}
-    >
-      {/* CARD */}
-      <Box
-        sx={{
-          position: "relative",
-          minHeight: { xs: "auto", md: "90vh" }, // 🔥 FIX
-          height: { md: "90vh" }, // keep desktop same
-          maxWidth: "1400px",
-          mx: "auto",
-          borderRadius: "20px",
-          overflow: "hidden",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.08)",
-        }}
-      >
-        {/* IMAGE */}
-        <Box
-          component="img"
-          src="https://res.cloudinary.com/dalsvy7qk/image/upload/v1778273832/mountain_lk8xc5.jpg"
-          alt="mountain"
-          sx={{
-            position: "absolute",
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "brightness(0.85) contrast(1.05)",
-          }}
-        />
-
-        {/* OVERLAY */}
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(90deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.1) 60%, transparent 100%)",
-          }}
-        />
-
-        {/* CONTENT */}
-        <Box
-          sx={{
-            position: "relative",
-            zIndex: 2,
-            height: "100%",
-            px: { xs: 2, md: 6 },
-            py: { xs: 6, md: 0 },
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            textAlign: "center",
-          }}
-        >
+    <Box component="section" sx={{ background: "#fff", px: { xs: 2.5, md: 4 }, py: { xs: 9, md: 12 } }}>
+      <Box ref={ref} sx={{ maxWidth: 1040, mx: "auto" }}>
+        <Box sx={{ textAlign: "center", maxWidth: 700, mx: "auto" }}>
+          <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, mb: 1.5, ...a(0) }}>
+            FRACTIONAL CFO
+          </Typography>
           <Typography
             component="h2"
-            sx={{
-              fontFamily: SANS,
-              fontWeight: 700,
-              fontSize: { xs: "1.6rem", md: "2.6rem" },
-              color: "#253957",
-              mb: 1.5,
-            }}
+            sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.85rem", md: "2.5rem" }, lineHeight: 1.12, color: NAVY, letterSpacing: "-0.025em", ...a(0.08) }}
           >
-            Your finance team, without the full-time hire
+            Your finance team, without the full-time hire.
           </Typography>
-
-          <Typography
-            sx={{
-              fontFamily: SANS,
-              fontSize: { xs: "0.95rem", md: "1.05rem" },
-              color: "#253957",
-              maxWidth: 640,
-              lineHeight: 1.7,
-              mb: { xs: 4, md: 5 },
-            }}
-          >
+          <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15.5, md: 17 }, color: INK, lineHeight: 1.6, mt: 2, ...a(0.16) }}>
             A part-time CFO who knows your business model and keeps your numbers clear, every month.
           </Typography>
+        </Box>
 
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-              gap: { xs: 2, md: 3 },
-              width: "100%",
-              maxWidth: 880,
-              mb: { xs: 4, md: 5 },
-            }}
-          >
-            {[
-              {
-                title: "For ecommerce brands",
-                items: [
-                  "Daily P&L across your store and marketplaces",
-                  "Profit per order and break-even ROAS",
-                  "Cash flow and inventory planning",
-                  "Monthly review call",
-                ],
-              },
-              {
-                title: "For SaaS companies",
-                items: [
-                  "MRR, churn and cohort tracking",
-                  "Cash runway and burn plan",
-                  "Financial model for fundraising",
-                  "Investor-ready reporting",
-                ],
-              },
-            ].map((card) => (
+        <Box sx={{ mt: { xs: 5, md: 6 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, gap: { xs: 2.5, md: 3 } }}>
+          {CARDS.map((c, ci) => (
+            <Box
+              key={c.tag}
+              sx={{
+                position: "relative",
+                overflow: "hidden",
+                borderRadius: "22px",
+                p: { xs: 3.5, md: 4.5 },
+                background: c.dark ? NAVY : "#f5f7fb",
+                color: c.dark ? "#fff" : NAVY,
+                border: c.dark ? "none" : "1px solid #e3e8ef",
+                transition: "transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s",
+                "&:hover": { transform: "translateY(-5px)", boxShadow: "0 24px 50px rgba(27,43,66,0.12)" },
+                "&:hover .go": { transform: "translateX(4px)" },
+                ...a(0.25 + ci * 0.15),
+              }}
+            >
+              {/* subtle corner glow */}
               <Box
-                key={card.title}
+                aria-hidden="true"
                 sx={{
-                  textAlign: "left",
-                  background: "rgba(255,255,255,0.82)",
-                  backdropFilter: "blur(8px)",
-                  border: "1px solid rgba(255,255,255,0.9)",
-                  borderRadius: "14px",
-                  boxShadow: "0 12px 32px rgba(15,26,46,0.10)",
-                  px: { xs: 2.5, md: 3.5 },
-                  py: { xs: 2.5, md: 3 },
-                  transition: "transform .25s ease",
-                  "&:hover": { transform: "translateY(-4px)" },
+                  position: "absolute",
+                  top: -80,
+                  right: -80,
+                  width: 220,
+                  height: 220,
+                  borderRadius: "50%",
+                  background: c.dark ? "radial-gradient(circle, rgba(62,190,134,0.22), transparent 70%)" : "radial-gradient(circle, rgba(47,158,110,0.12), transparent 70%)",
+                  pointerEvents: "none",
+                }}
+              />
+              <Box
+                sx={{
+                  display: "inline-block",
+                  fontFamily: SANS,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                  px: 1.5,
+                  py: 0.5,
+                  borderRadius: "999px",
+                  color: c.dark ? MINT : GREEN,
+                  background: c.dark ? "rgba(62,190,134,0.14)" : "rgba(47,158,110,0.1)",
                 }}
               >
-                <Typography sx={{ fontFamily: SANS, fontWeight: 700, fontSize: { xs: "1.05rem", md: "1.2rem" }, color: "#253957", mb: 1.75 }}>
-                  {card.title}
-                </Typography>
-                <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
-                  {card.items.map((t) => (
-                    <Box
-                      component="li"
-                      key={t}
-                      sx={{ display: "flex", gap: 1.25, alignItems: "flex-start", mb: 1.1, fontFamily: SANS, fontSize: { xs: "0.9rem", md: "0.95rem" }, color: "#253957", lineHeight: 1.5 }}
-                    >
-                      <Box sx={{ mt: "8px", width: 7, height: 7, borderRadius: "50%", background: "#2F9E6E", flexShrink: 0 }} />
-                      {t}
-                    </Box>
-                  ))}
-                </Box>
+                {c.tag}
               </Box>
-            ))}
-          </Box>
+              <Typography sx={{ fontFamily: SANS, fontSize: { xs: 22, md: 26 }, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2, mt: 2, mb: 3 }}>
+                {c.title}
+              </Typography>
 
+              {c.items.map((it, k) => {
+                const delay = 0.6 + ci * 0.15 + k * 0.12;
+                return (
+                  <Box
+                    key={it}
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1.5,
+                      py: 1.25,
+                      borderTop: k ? `1px solid ${c.dark ? "rgba(255,255,255,0.1)" : "#e3e8ef"}` : "none",
+                      opacity: 0,
+                      animation: inView ? `${tick} .5s ease ${delay}s both` : "none",
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        width: 22,
+                        height: 22,
+                        flexShrink: 0,
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                        fontSize: 12,
+                        fontWeight: 700,
+                        color: c.dark ? NAVY : "#fff",
+                        background: c.dark ? MINT : GREEN,
+                        transform: "scale(0)",
+                        animation: inView ? `${check} .35s cubic-bezier(.3,1.6,.5,1) ${delay + 0.15}s both` : "none",
+                      }}
+                    >
+                      ✓
+                    </Box>
+                    <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 16 }, color: c.dark ? "rgba(255,255,255,0.9)" : NAVY }}>{it}</Typography>
+                  </Box>
+                );
+              })}
+
+              <Typography
+                component={Link}
+                href={c.href}
+                sx={{ display: "inline-block", mt: 3, fontFamily: SANS, fontSize: 15, fontWeight: 600, textDecoration: "none", color: c.dark ? "#fff" : NAVY }}
+              >
+                {c.link}{" "}
+                <Box component="span" className="go" sx={{ display: "inline-block", transition: "transform .25s" }}>→</Box>
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+
+        <Box sx={{ textAlign: "center", mt: { xs: 5, md: 6 }, ...a(0.9) }}>
           <Button
             component={Link}
             href="/book-consultation"
-            sx={{
-              textTransform: "none",
-              borderRadius: 0,
-              background: "#253957",
-              color: "#fff",
-              px: 3.5,
-              py: 1.3,
-              fontFamily: SANS,
-              fontWeight: 600,
-              fontSize: "0.95rem",
-              "&:hover": { background: "#1e2f47" },
-            }}
+            sx={{ fontFamily: SANS, textTransform: "none", fontWeight: 600, fontSize: 15, borderRadius: "10px", px: 3.5, py: 1.3, background: NAVY, color: "#fff", "&:hover": { background: "#14213a" } }}
           >
             Book a Free Call
           </Button>
