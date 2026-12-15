@@ -8,6 +8,55 @@ import {
 import { motion, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
 import { LOCAL_POSTS } from "@/content/blog/posts";
+import { useEffect, useRef, useState } from "react";
+import { keyframes } from "@mui/system";
+
+const drawLine = keyframes`from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; }`;
+
+/** Adds the "in" class to article blocks as they scroll into view. */
+function useReveal(dep: unknown) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const els = Array.from(root.querySelectorAll<HTMLElement>("h2, h3, img, blockquote, ul, ol, table"));
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach((e) => e.classList.add("in"));
+      return;
+    }
+    els.forEach((e) => e.classList.add("rv"));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      }),
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [dep]);
+  return ref;
+}
+
+function useSeen<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        setSeen(true);
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return { ref, seen };
+}
 
 const T = {
   bg: "#FFFFFF",
@@ -47,7 +96,7 @@ function ReadingProgress() {
           scaleX,
           transformOrigin: "0%",
           height: "100%",
-          background: `linear-gradient(90deg, ${T.blue}, #7C3AED)`,
+          background: `linear-gradient(90deg, ${T.blue}, #3EBE86)`,
         }}
       />
     </Box>
@@ -80,6 +129,8 @@ interface Props {
 }
 
 export function BlogPostClient({ post }: Props) {
+  const contentRef = useReveal(post?.slug);
+  const card = useSeen<HTMLDivElement>();
   if (!post) {
     return (
       <Box
@@ -404,7 +455,21 @@ export function BlogPostClient({ post }: Props) {
                   lineHeight: 1.2,
                 },
                 "& h1": { fontSize: "2rem", mt: "2.5em", mb: "0.75em" },
-                "& h2": { fontSize: "1.6rem", mt: "2.25em", mb: "0.65em" },
+                "& h2": { fontSize: "1.6rem", mt: "2.25em", mb: "0.65em", position: "relative" },
+                "& h2::before": {
+                  content: '""',
+                  position: "absolute",
+                  left: 0,
+                  top: "-14px",
+                  height: "3px",
+                  width: 0,
+                  borderRadius: "2px",
+                  background: "#3EBE86",
+                  transition: "width .7s cubic-bezier(.2,.8,.2,1) .15s",
+                },
+                "& h2.in::before": { width: "36px" },
+                "& .rv": { opacity: 0, transform: "translateY(16px)", transition: "opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)" },
+                "& .rv.in": { opacity: 1, transform: "none" },
                 "& h3": { fontSize: "1.25rem", mt: "2em", mb: "0.5em" },
                 "& h4": { fontSize: "1rem", mt: "1.75em", mb: "0.4em" },
                 "& ul, & ol": { pl: "1.5em", mb: "1.5em" },
@@ -493,6 +558,7 @@ export function BlogPostClient({ post }: Props) {
                   color: T.inkMid,
                 },
               }}
+              ref={contentRef}
               dangerouslySetInnerHTML={{ __html: post.content || "" }}
             />
           </motion.div>
@@ -506,7 +572,22 @@ export function BlogPostClient({ post }: Props) {
                   ? { href: "/calculators/margins", label: "Try the profit calculator" }
                   : { href: "/calculators", label: "Try a free calculator" };
             return (
-              <Box sx={{ mt: 8, borderRadius: "20px", background: "#1b2b42", color: "#fff", p: { xs: 3.5, md: 5 } }}>
+              <Box ref={card.ref} sx={{ mt: 8, position: "relative", overflow: "hidden", borderRadius: "20px", background: "#1b2b42", color: "#fff", p: { xs: 3.5, md: 5 }, pb: { xs: 9, md: 10 } }}>
+                <Box component="svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" sx={{ position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height: 90, pointerEvents: "none" }}>
+                  {card.seen && (
+                    <Box
+                      component="path"
+                      d="M0 105 C 90 104, 150 96, 210 86 S 350 72, 430 50 S 540 22, 600 14"
+                      fill="none"
+                      stroke="#3EBE86"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      sx={{ animation: `${drawLine} 1.8s cubic-bezier(.4,0,.2,1) .2s both` }}
+                    />
+                  )}
+                </Box>
                 <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: "#3EBE86", mb: 1.5 }}>NEXT STEP</Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: { xs: 22, md: 26 }, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
                   See these numbers for your own brand.

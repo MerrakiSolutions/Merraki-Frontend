@@ -66,8 +66,9 @@ export function BlogCard({ post, index = 0, variant = "default" }: Props) {
             borderRadius: featured ? "16px" : compact ? "10px" : "12px",
             overflow: "hidden",
             border: `1px solid ${T.border}`,
-            transition: "border-color 0.25s ease, box-shadow 0.25s ease",
+            transition: "border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(.2,.8,.2,1)",
             "&:hover": {
+              transform: "translateY(-5px)",
               borderColor: "rgba(47,158,110,0.22)",
               boxShadow: "0 6px 32px rgba(47,158,110,0.09)",
               "& .card-img": { transform: "scale(1.04)" },

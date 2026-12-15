@@ -2,6 +2,10 @@
 
 import { Box, Container, Typography, InputBase } from "@mui/material";
 import { motion, AnimatePresence } from "framer-motion";
+import { keyframes } from "@mui/system";
+
+const riseIn = keyframes`from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; }`;
+const stag = (i: number) => ({ animation: `${riseIn} .7s cubic-bezier(.2,.8,.2,1) ${0.08 + i * 0.1}s both` });
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useState, useTransition } from "react";
 import { BlogCard } from "./BlogCard";
@@ -429,19 +433,19 @@ export function BlogPageClient({
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <Box sx={{ textAlign: "center", maxWidth: 680, mx: "auto" }}>
-              <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: T.blue, mb: 1.5 }}>BLOG</Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: T.blue, mb: 1.5, ...stag(0) }}>BLOG</Typography>
               <Typography
                 component="h1"
-                sx={{ fontFamily: SANS, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 700, color: T.text, letterSpacing: "-0.025em", lineHeight: 1.1 }}
+                sx={{ fontFamily: SANS, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 700, color: T.text, letterSpacing: "-0.025em", lineHeight: 1.1, ...stag(1) }}
               >
                 Finance, explained for founders.
               </Typography>
-              <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 17 }, color: T.muted, mt: 2, lineHeight: 1.6 }}>
+              <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 17 }, color: T.muted, mt: 2, lineHeight: 1.6, ...stag(2) }}>
                 Practical guides on ROAS, margins, cash and fundraising, with real examples you can use this week.
               </Typography>
             </Box>
 
-            <Box sx={{ maxWidth: 560, mx: "auto", "& > *": { mx: "auto" }, display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <Box sx={{ maxWidth: 560, mx: "auto", "& > *": { mx: "auto" }, display: "flex", flexDirection: "column", alignItems: "center", ...stag(3) }}>
             {/* Search */}
             <SearchInput value={localSearch} onChange={handleSearch} />
 
