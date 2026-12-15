@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: "https://www.merrakisolutions.com",
     siteName: "Merraki Solutions",
     title: "Merraki Solutions | Fractional CFO and Financial Models for Ecommerce and SaaS",
