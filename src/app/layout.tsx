@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { headers } from "next/headers";
 import { Providers } from "./providers";
+import { SiteExtras } from "@/components/layout/PageWrapper/SiteExtras";
 import { PageWrapper } from "@/components/layout/PageWrapper/PageWrapper";
 import { generateOrganizationSchema } from "@/lib/utils/metadata";
 import { StructuredData } from "@/components/ui/StructuredData/StructuredData";
@@ -98,14 +98,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const headersList = await headers();
-  const pathname = headersList.get("x-pathname") ?? "";
-  const isPdf = pathname.startsWith("/pdf-preview");
 
   return (
     <html
@@ -118,18 +115,14 @@ export default async function RootLayout({
       </head>
       <body>
         <Providers>
-          <PageWrapper noHeader={isPdf} noFooter={isPdf}>
-            {children}
-          </PageWrapper>
+          <PageWrapper>{children}</PageWrapper>
           <Analytics />
           <SpeedInsights />
 
-          {!isPdf && (
-            <>
-              <ClientShell />
-              <WhatsAppWidget />
-            </>
-          )}
+          <SiteExtras>
+            <ClientShell />
+            <WhatsAppWidget />
+          </SiteExtras>
         </Providers>
       </body>
     </html>

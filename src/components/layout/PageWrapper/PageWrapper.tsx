@@ -2,6 +2,7 @@
 
 import { Box } from "@mui/material";
 import { motion, Variants } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { Header } from "../Header/Header";
 import { Footer } from "../Footer/Footer";
 
@@ -30,12 +31,15 @@ export function PageWrapper({
   noFooter = false,
   noHeader = false,
 }: PageWrapperProps) {
+  const isPdf = (usePathname() ?? "").startsWith("/pdf-preview");
+  noHeader = noHeader || isPdf;
+  noFooter = noFooter || isPdf;
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       {!noHeader && <Header />}
       <motion.main
         variants={pageVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
         exit="exit"
         style={{ flex: 1, paddingTop: noHeader ? 0 : 72 }}
