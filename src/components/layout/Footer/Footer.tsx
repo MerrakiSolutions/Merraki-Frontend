@@ -3,8 +3,8 @@
 import { Box, Container, Typography, IconButton } from "@mui/material";
 import {
   LinkedIn as LinkedInIcon,
-  Twitter as TwitterIcon,
   Instagram as InstagramIcon,
+  MailOutline as MailIcon,
 } from "@mui/icons-material";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
@@ -13,16 +13,16 @@ import { subscribeToNewsletter } from "@/lib/api/newsletter";
 
 /* ── Dark footer tokens ── */
 const D = {
-  bg: "#0A0A0F",
-  bgSection: "#121218",
+  bg: "#14213a",
+  bgSection: "#1b2b42",
   ink: "#FFFFFF",
-  inkMid: "#E4E4EB",
-  inkMuted: "#A1A1B5",
-  inkFaint: "#6E6E85",
-  border: "rgba(255,255,255,0.06)",
-  blue: "#4C8DFF",
-  bluePale: "rgba(76,141,255,0.12)",
-  blueGrad: "linear-gradient(135deg, #4C8DFF 0%, #8FB8FF 100%)",
+  inkMid: "#E4E9F0",
+  inkMuted: "rgba(255,255,255,0.68)",
+  inkFaint: "rgba(255,255,255,0.45)",
+  border: "rgba(255,255,255,0.1)",
+  blue: "#3EBE86",
+  bluePale: "rgba(62,190,134,0.14)",
+  blueGrad: "linear-gradient(135deg, #3EBE86 0%, #2F9E6E 100%)",
 };
 
 const W = {
@@ -54,12 +54,11 @@ const FOOTER_LINKS = {
   ],
   Resources: [
     { label: "Calculators", href: "/calculators" },
-    { label: "Blogs", href: "/blog" },
+    { label: "Blog", href: "/blog" },
   ],
   Company: [
     { label: "About Us", href: "/about" },
-    { label: "Careers", href: "/careers" },
-    { label: "Contact Us", href: "/book-consultation" },
+    { label: "Book a Call", href: "/book-consultation" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
     { label: "Refund Policy", href: "/refunds" },
@@ -73,14 +72,14 @@ const SOCIALS = [
     label: "LinkedIn",
   },
   {
-    Icon: TwitterIcon,
-    href: "https://twitter.com/Merraki1431",
-    label: "Twitter",
-  },
-  {
     Icon: InstagramIcon,
     href: "https://instagram.com/merrakisolutions",
     label: "Instagram",
+  },
+  {
+    Icon: MailIcon,
+    href: "mailto:info@merrakisolutions.com",
+    label: "Email",
   },
 ];
 
@@ -424,13 +423,45 @@ export function Footer() {
                   fontSize: "0.875rem",
                   color: D.inkMuted,
                   maxWidth: 280,
-                  mb: 4,
+                  mb: 2.5,
                   fontFamily: SANS,
-                  lineHeight: 1.75,
+                  lineHeight: 1.6,
                 }}
               >
                 Behind Every Smart Business
+                <Box component="span" sx={{ display: "block", color: D.inkFaint, mt: 0.5 }}>
+                  Finance partner for ecommerce and SaaS brands.
+                </Box>
               </Typography>
+              <Box
+                component="a"
+                href="mailto:info@merrakisolutions.com"
+                sx={{ display: "inline-block", fontFamily: SANS, fontSize: "0.95rem", fontWeight: 600, color: D.ink, textDecoration: "none", mb: 3, "&:hover": { color: D.blue } }}
+              >
+                info@merrakisolutions.com
+              </Box>
+              <Box sx={{ mb: 3.5 }}>
+                <Link href="/book-consultation" style={{ textDecoration: "none" }}>
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "inline-flex",
+                      fontFamily: SANS,
+                      fontSize: "0.9rem",
+                      fontWeight: 600,
+                      px: 2.5,
+                      py: 1.1,
+                      borderRadius: "10px",
+                      background: "#fff",
+                      color: "#1b2b42",
+                      transition: "transform .15s",
+                      "&:hover": { transform: "translateY(-1px)" },
+                    }}
+                  >
+                    Book a Free Call
+                  </Box>
+                </Link>
+              </Box>
               <Box sx={{ display: "flex", gap: 1 }}>
                 {SOCIALS.map(({ Icon, href, label }) => (
                   <IconButton
@@ -443,14 +474,14 @@ export function Footer() {
                     sx={{
                       width: 38,
                       height: 38,
-                      background: "#14141B",
+                      background: "rgba(255,255,255,0.06)",
                       border: `1px solid ${D.border}`,
                       color: D.inkMuted,
                       transition: "all 0.2s ease",
                       "&:hover": {
                         color: D.blue,
                         background: D.bluePale,
-                        borderColor: "rgba(76,141,255,0.28)",
+                        borderColor: "rgba(62,190,134,0.35)",
                       },
                     }}
                   >
@@ -474,9 +505,10 @@ export function Footer() {
               >
                 <Typography
                   sx={{
-                    fontFamily: MONO,
-                    fontSize: "0.55rem",
-                    letterSpacing: "0.18em",
+                    fontFamily: SANS,
+                    fontSize: "0.72rem",
+                    fontWeight: 700,
+                    letterSpacing: "0.16em",
                     color: D.blue,
                     textTransform: "uppercase",
                     mb: 3,
@@ -522,6 +554,7 @@ export function Footer() {
               alignItems: "center",
               flexWrap: "wrap",
               gap: 2,
+              pr: { xs: 9, md: 10 },
             }}
           >
             <Typography
@@ -530,31 +563,9 @@ export function Footer() {
               © {new Date().getFullYear()} Merraki Solutions. All rights
               reserved.
             </Typography>
-            <Box sx={{ display: "flex", gap: 3 }}>
-              {[
-                { label: "Privacy", href: "/privacy" },
-                { label: "Terms", href: "/terms" },
-                { label: "Refunds", href: "/refunds" },
-              ].map((l) => (
-                <Link
-                  key={l.label}
-                  href={l.href}
-                  style={{ textDecoration: "none" }}
-                >
-                  <Typography
-                    sx={{
-                      fontFamily: SANS,
-                      fontSize: "0.75rem",
-                      color: D.inkFaint,
-                      "&:hover": { color: D.blue },
-                      transition: "color 0.18s ease",
-                    }}
-                  >
-                    {l.label}
-                  </Typography>
-                </Link>
-              ))}
-            </Box>
+            <Typography sx={{ fontFamily: SANS, fontSize: "0.75rem", color: D.inkFaint }}>
+              Built for founders in 10+ countries
+            </Typography>
           </Box>
         </Container>
       </Box>

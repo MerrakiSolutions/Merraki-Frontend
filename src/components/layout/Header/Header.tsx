@@ -27,6 +27,7 @@ const SANS = `"DM Sans", system-ui, sans-serif`;
 export interface NavLink {
   label: string;
   href?: string;
+  desc?: string;
   children?: NavLink[];
 }
 
@@ -35,18 +36,14 @@ export const NAV_LINKS: NavLink[] = [
     label: "Solutions",
     href: "/solutions",
     children: [
-      { label: "Fractional CFO", href: "/fractional-cfo" },
-      { label: "Daily P&L", href: "/daily-pnl" },
-      { label: "Fundraising", href: "/fundraising" },
-    ],
-  },
-  {
-    label: "Resources",
-    children: [
-      { label: "Calculators", href: "/calculators" },
+      { label: "Fractional CFO", href: "/fractional-cfo", desc: "Your monthly finance partner" },
+      { label: "Daily P&L", href: "/daily-pnl", desc: "Profit, every morning" },
+      { label: "Fundraising", href: "/fundraising", desc: "Model, valuation and pitch deck" },
+      { label: "See all solutions →", href: "/solutions" },
     ],
   },
   { label: "Plans", href: "/pricing" },
+  { label: "Calculators", href: "/calculators" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];
@@ -196,7 +193,7 @@ export function Header() {
                         position: "absolute",
                         top: "100%",
                         left: 0,
-                        minWidth: 210,
+                        minWidth: 260,
                         background: T.surface,
                         border: `1px solid ${T.borderMid}`,
                         borderRadius: "12px",
@@ -211,7 +208,7 @@ export function Header() {
                           href={child.href!}
                           style={{
                             display: "block",
-                            padding: "9px 14px",
+                            padding: "10px 16px",
                             fontFamily: SANS,
                             fontSize: "0.875rem",
                             fontWeight: 400,
@@ -227,7 +224,10 @@ export function Header() {
                               "transparent";
                           }}
                         >
-                          {child.label}
+                          <span style={{ display: "block", fontWeight: child.desc ? 600 : 600, color: child.desc ? T.ink : "#2F9E6E" }}>{child.label}</span>
+                          {child.desc && (
+                            <span style={{ display: "block", fontSize: "0.78rem", color: "#4a5568", marginTop: 2 }}>{child.desc}</span>
+                          )}
                         </Link>
                       ))}
                     </Box>
@@ -239,29 +239,27 @@ export function Header() {
 
           {/* Right side */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            {/* Contact CTA */}
+            {/* Main CTA */}
             <Link href="/book-consultation" style={{ textDecoration: "none" }}>
               <Box
-                component="button"
+                component="span"
                 sx={{
                   display: { xs: "none", md: "flex" },
                   alignItems: "center",
-                  px: 2,
-                  py: "8px",
-                  border: `1.5px solid ${T.ink}`,
-                  borderRadius: "9px",
-                  background: "transparent",
-                  color: T.ink,
+                  px: 2.25,
+                  py: "9px",
+                  borderRadius: "10px",
+                  background: T.ink,
+                  color: "#fff",
                   fontFamily: SANS,
                   fontWeight: 600,
-                  fontSize: "0.85rem",
-                  cursor: "pointer",
+                  fontSize: "0.875rem",
                   whiteSpace: "nowrap",
-                  transition: "background 0.15s",
-                  "&:hover": { background: "rgba(37,57,87,0.05)" },
+                  transition: "background 0.15s, transform .15s",
+                  "&:hover": { background: "#14213a", transform: "translateY(-1px)" },
                 }}
               >
-                Contact
+                Book a Free Call
               </Box>
             </Link>
 
@@ -411,7 +409,7 @@ export function Header() {
         </Box>
 
         {/* Mobile CTA at bottom */}
-        <Box sx={{ mt: "auto", pt: 3 }}>
+        <Box sx={{ mt: "auto", pt: 3, pb: 9 }}>
           <Link
             href="/book-consultation"
             onClick={() => setMobileOpen(false)}
@@ -423,18 +421,16 @@ export function Header() {
                 width: "100%",
                 py: "11px",
                 borderRadius: "10px",
-                border: `1.5px solid ${T.ink}`,
-                background: "transparent",
-                color: T.ink,
+                border: "none",
+                background: T.ink,
+                color: "#fff",
                 fontFamily: SANS,
                 fontWeight: 600,
-                fontSize: "0.875rem",
+                fontSize: "0.95rem",
                 cursor: "pointer",
-                transition: "background 0.15s",
-                "&:hover": { background: "rgba(37,57,87,0.05)" },
               }}
             >
-              Book a consultation
+              Book a Free Call
             </Box>
           </Link>
         </Box>
