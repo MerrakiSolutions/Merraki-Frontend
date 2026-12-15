@@ -189,14 +189,8 @@ export async function getBlogPostBySlug(
 }
 
 export async function getBlogCategories(): Promise<BlogCategory[]> {
-    try {
-        const res = await apiFetch<ApiSuccess<BlogCategory[]>>("/blog/categories", {
-            revalidate: 300,
-            tags: ["blog-categories"],
-        })
-        const apiCats = res.data ?? []
-        return [...LOCAL_CATEGORIES, ...apiCats.filter((c) => !LOCAL_CATEGORIES.some((l) => l.slug === c.slug))]
-    } catch {
-        return LOCAL_CATEGORIES
-    }
+    // Show only categories that have at least one article on the site,
+    // so visitors never land on an empty filter.
+    const used = new Set(LOCAL_POSTS.map((p) => p.category?.slug).filter(Boolean))
+    return LOCAL_CATEGORIES.filter((c) => used.has(c.slug))
 }
