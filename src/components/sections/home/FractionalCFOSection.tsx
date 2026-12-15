@@ -55,7 +55,7 @@ export function FractionalCFOSection() {
   return (
     <Box component="section" sx={{ background: "#fff", px: { xs: 2.5, md: 4 }, py: { xs: 9, md: 12 } }}>
       <Box ref={ref} sx={{ maxWidth: 1040, mx: "auto" }}>
-        <Box sx={{ textAlign: "center", maxWidth: 700, mx: "auto" }}>
+        <Box sx={{ textAlign: "center", maxWidth: 860, mx: "auto" }}>
           <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, mb: 1.5, ...a(0) }}>
             FRACTIONAL CFO
           </Typography>
