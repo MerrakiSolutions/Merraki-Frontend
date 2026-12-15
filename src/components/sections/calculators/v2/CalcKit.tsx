@@ -192,7 +192,15 @@ function StatCell({ label, value, i }: { label: string; value: string; i: number
 
 export function Stats({ items }: { items: { label: string; value: string }[] }) {
   return (
-    <Box sx={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(items.length, 3)}, 1fr)`, gap: 1.5, mt: 3 }}>
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: items.length > 1 ? "1fr 1fr" : "1fr", sm: `repeat(${Math.min(items.length, 3)}, 1fr)` },
+        gap: 1.5,
+        mt: 3,
+        ...(items.length % 2 === 1 && items.length > 1 ? { "& > *:last-of-type": { gridColumn: { xs: "1 / -1", sm: "auto" } } } : {}),
+      }}
+    >
       {items.map((s, i) => (
         <StatCell key={s.label} label={s.label} value={s.value} i={i} />
       ))}

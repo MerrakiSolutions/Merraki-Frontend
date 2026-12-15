@@ -61,6 +61,41 @@ const COMPARE = [
   { label: "Right for", acc: "Every business", cfo: "Growing brands and startups", ft: "Larger companies" },
 ];
 
+const WHO = [
+  { key: "acc", name: "Accountant" },
+  { key: "cfo", name: "Fractional CFO" },
+  { key: "ft", name: "Full-time CFO" },
+] as const;
+
+function MobileCompare() {
+  const [sel, setSel] = useState(1);
+  const k = WHO[sel].key;
+  return (
+    <Box sx={{ display: { xs: "block", md: "none" } }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0.5, p: 0.5, background: "#eef2f7", borderRadius: "12px", mb: 2 }}>
+        {WHO.map((w, i) => (
+          <Box
+            key={w.key}
+            component="button"
+            onClick={() => setSel(i)}
+            sx={{ border: 0, cursor: "pointer", borderRadius: "9px", py: 1.1, px: 0.5, fontFamily: SANS, fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, color: sel === i ? "#fff" : NAVY, background: sel === i ? NAVY : "transparent", transition: "background .2s, color .2s" }}
+          >
+            {w.name}
+          </Box>
+        ))}
+      </Box>
+      <Box sx={{ border: "1px solid #e3e8ef", borderRadius: "16px", overflow: "hidden", background: sel === 1 ? "rgba(47,158,110,0.05)" : "#fff" }}>
+        {COMPARE.map((r, i) => (
+          <Box key={r.label} sx={{ px: 2, py: 1.75, borderTop: i ? "1px solid #edf0f4" : 0 }}>
+            <Typography sx={{ fontFamily: SANS, fontSize: 12, fontWeight: 700, letterSpacing: "0.04em", color: "#8a96a8", mb: 0.4 }}>{r.label}</Typography>
+            <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: sel === 1 ? 700 : 500, color: NAVY }}>{r[k]}</Typography>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
 const STEPS = [
   { week: "Week 1", title: "Access and kickoff", text: "A short call about your business, and read access to your store, ads and books." },
   { week: "Week 2", title: "Your numbers, live", text: "Daily P&L or MRR dashboard set up, with profit per order or unit economics." },
@@ -157,7 +192,8 @@ export default function FractionalCFOPage() {
             <Kicker>WHO DOES WHAT</Kicker>
             <H2>Accountant, fractional CFO or full-time CFO?</H2>
           </Box>
-          <Box sx={{ overflowX: "auto" }}>
+          <MobileCompare />
+          <Box sx={{ display: { xs: "none", md: "block" } }}>
             <Box sx={{ minWidth: 640, display: "grid", gridTemplateColumns: "1.1fr 1fr 1.2fr 1fr", border: "1px solid #e3e8ef", borderRadius: "18px", overflow: "hidden" }}>
               {["", "Accountant", "Fractional CFO", "Full-time CFO"].map((h, i) => (
                 <Box

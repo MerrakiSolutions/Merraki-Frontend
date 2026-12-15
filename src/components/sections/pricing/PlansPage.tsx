@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Button, Typography } from "@mui/material";
+import { useState } from "react";
 import Link from "next/link";
 import { PricingSection } from "@/components/sections/home/PricingSection";
 import { Faq } from "@/components/sections/services/ServiceTemplate";
@@ -36,6 +37,50 @@ function Mark({ c, dark }: { c: Cell; dark?: boolean }) {
   return <>{c}</>;
 }
 
+const PLANS = ["Clarity", "Growth", "CFO Partner"];
+
+/** Phone view of the comparison: pick a plan, see everything it includes. */
+function MobileCompare() {
+  const [sel, setSel] = useState(1);
+  return (
+    <Box sx={{ display: { xs: "block", md: "none" } }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0.5, p: 0.5, background: "#eef2f7", borderRadius: "12px", mb: 2 }}>
+        {PLANS.map((p, i) => (
+          <Box
+            key={p}
+            component="button"
+            onClick={() => setSel(i)}
+            sx={{
+              border: 0,
+              cursor: "pointer",
+              borderRadius: "9px",
+              py: 1.1,
+              fontFamily: SANS,
+              fontSize: 13.5,
+              fontWeight: 700,
+              color: sel === i ? "#fff" : NAVY,
+              background: sel === i ? NAVY : "transparent",
+              transition: "background .2s, color .2s",
+            }}
+          >
+            {p}
+          </Box>
+        ))}
+      </Box>
+      <Box sx={{ border: "1px solid #e3e8ef", borderRadius: "16px", overflow: "hidden" }}>
+        {ROWS.map((r, k) => (
+          <Box key={r.label} sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 2, px: 2, py: 1.6, borderTop: k ? "1px solid #edf0f4" : 0 }}>
+            <Typography sx={{ fontFamily: SANS, fontSize: 14, color: r.v[sel] === false ? "#9aa5b4" : NAVY, fontWeight: 600 }}>{r.label}</Typography>
+            <Typography component="span" sx={{ fontFamily: SANS, fontSize: 13.5, color: INK, textAlign: "right", flexShrink: 0, maxWidth: "45%" }}>
+              <Mark c={r.v[sel]} />
+            </Typography>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
 export default function PlansPage() {
   return (
     <Box sx={{ background: "#fff" }}>
@@ -50,7 +95,8 @@ export default function PlansPage() {
               What&apos;s in each plan
             </Typography>
           </Box>
-          <Box sx={{ overflowX: "auto" }}>
+          <MobileCompare />
+          <Box sx={{ display: { xs: "none", md: "block" } }}>
             <Box sx={{ minWidth: 640, display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", border: "1px solid #e3e8ef", borderRadius: "18px", overflow: "hidden" }}>
               {["", "Clarity", "Growth", "CFO Partner"].map((h, i) => (
                 <Box key={h || "blank"} sx={{ p: 2.25, fontFamily: SANS, fontSize: 15, fontWeight: 700, textAlign: i ? "center" : "left", color: i === 2 ? "#fff" : NAVY, background: i === 2 ? NAVY : "#f7f9fc" }}>

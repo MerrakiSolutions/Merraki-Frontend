@@ -147,7 +147,7 @@ export function AboutPageClient() {
 
             // More reliable than vh on mobile browsers.
             height: {
-              xs: "clamp(420px, 72svh, 620px)",
+              xs: "clamp(440px, 62svh, 520px)",
               sm: "clamp(500px, 75svh, 700px)",
               md: "clamp(580px, 82svh, 820px)",
               lg: "clamp(650px, 84svh, 900px)",
@@ -178,7 +178,7 @@ export function AboutPageClient() {
               component="svg"
               viewBox="0 0 1600 600"
               preserveAspectRatio="xMaxYMax slice"
-              sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+              sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: { xs: "none", sm: "block" } }}
             >
               <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(37,57,87,0.18)" strokeWidth={1} />
               {BARS.map(([x, h], i) => (
@@ -232,6 +232,41 @@ export function AboutPageClient() {
             </Box>
           </Box>
 
+          {/* Phone: the same chart, whole and smaller, along the bottom */}
+          <Box
+            aria-hidden="true"
+            component="svg"
+            viewBox="0 0 1600 600"
+            preserveAspectRatio="xMidYMax meet"
+            sx={{ display: { xs: "block", sm: "none" }, position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height: "46%" }}
+          >
+            <line x1="0" y1="520" x2="1600" y2="520" stroke="rgba(37,57,87,0.18)" strokeWidth={3} />
+            {BARS.map(([x, h], i) => (
+              <Box
+                component="rect"
+                key={`m${x}`}
+                x={x - 30}
+                y={520 - h}
+                width={60}
+                height={h}
+                rx={8}
+                fill={i === BARS.length - 1 ? "#2f7a5b" : "#e6ebf2"}
+                sx={{ transformOrigin: `${x}px 520px`, animation: `${rise} 0.9s cubic-bezier(.2,.8,.2,1) ${0.2 + i * 0.1}s both` }}
+              />
+            ))}
+            <Box
+              component="path"
+              d="M60 470 C220 455 360 440 520 420 S760 390 860 370 S1020 345 1100 300 S1260 262 1340 250 S1460 200 1500 160"
+              fill="none"
+              stroke="#2f7a5b"
+              strokeWidth={7}
+              strokeLinecap="round"
+              strokeDasharray="2000"
+              sx={{ animation: `${draw} 2.6s cubic-bezier(.4,0,.2,1) 1s both` }}
+            />
+            <circle cx="1500" cy="160" r="16" fill="#2f7a5b" />
+          </Box>
+
           {/* HERO CONTENT */}
           <Box
             sx={{
@@ -252,7 +287,7 @@ export function AboutPageClient() {
                 fontFamily: SANS,
                 fontWeight: 400,
                 fontSize: {
-                  xs: "1.8rem",
+                  xs: "2.3rem",
                   sm: "2.2rem",
                   md: "3.2rem",
                   lg: "3.5rem",
@@ -285,7 +320,7 @@ export function AboutPageClient() {
               sx={{
                 fontFamily: SANS,
                 fontSize: {
-                  xs: "0.82rem",
+                  xs: "1rem",
                   sm: "0.9rem",
                   md: "1.02rem",
                   lg: "1.05rem",
@@ -304,11 +339,12 @@ export function AboutPageClient() {
               <Box component="span" sx={{ fontWeight: 700 }}>
                 doing something with soul
               </Box>
-              <br />
-              And we bring that same intent to your
-              <br />
-              finances — helping you make better
-              <br />
+              .
+              <Box component="br" sx={{ display: { xs: "none", sm: "block" } }} />{" "}
+              And we bring that same intent to your{" "}
+              <Box component="br" sx={{ display: { xs: "none", sm: "block" } }} />
+              finances, helping you make better{" "}
+              <Box component="br" sx={{ display: { xs: "none", sm: "block" } }} />
               decisions and stay in control.
             </Typography>
           </Box>
