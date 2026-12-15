@@ -13,14 +13,14 @@ import {
 
 const T = {
   bg: "#FFFFFF",
-  page: "#F9FAFB",
-  text: "#111118",
-  muted: "#6B6B80",
+  page: "#f5f7fb",
+  text: "#1b2b42",
+  muted: "#4a5568",
   faint: "#A0A0B0",
   border: "rgba(10,10,20,0.07)",
-  blue: "#2563EB",
-  bluePale: "#EFF6FF",
-  blueDim: "rgba(37,99,235,0.06)",
+  blue: "#2F9E6E",
+  bluePale: "#E9F6F0",
+  blueDim: "rgba(47,158,110,0.06)",
 };
 
 const SANS = '"DM Sans", system-ui, sans-serif';
@@ -69,7 +69,8 @@ function CategoryTabs({
         display: "flex",
         gap: 1,
         flexWrap: "wrap",
-        mt: 3,
+        justifyContent: "center",
+        mt: 2.5,
       }}
     >
       {all.map((cat) => {
@@ -86,14 +87,14 @@ function CategoryTabs({
               fontWeight: isActive ? 600 : 500,
               color: isActive ? T.blue : T.muted,
               background: isActive ? T.bluePale : "transparent",
-              border: `1px solid ${isActive ? "rgba(37,99,235,0.25)" : T.border}`,
+              border: `1px solid ${isActive ? "rgba(47,158,110,0.25)" : T.border}`,
               borderRadius: "100px",
               px: 2,
               py: 0.75,
               cursor: "pointer",
               transition: "all 0.15s ease",
               "&:hover": {
-                borderColor: "rgba(37,99,235,0.25)",
+                borderColor: "rgba(47,158,110,0.25)",
                 color: T.blue,
                 background: T.bluePale,
               },
@@ -127,11 +128,12 @@ function SearchInput({
         borderRadius: "10px",
         px: 1.5,
         py: 1,
-        mt: 2,
-        maxWidth: 380,
+        mt: 3.5,
+        width: "100%",
+        maxWidth: 440,
         transition: "border-color 0.2s",
         "&:focus-within": {
-          borderColor: "rgba(37,99,235,0.35)",
+          borderColor: "rgba(47,158,110,0.35)",
         },
       }}
     >
@@ -226,7 +228,7 @@ function PaginationBar({
             cursor: hasPrev ? "pointer" : "default",
             transition: "all 0.15s",
             "&:hover": hasPrev
-              ? { borderColor: "rgba(37,99,235,0.3)", color: T.blue }
+              ? { borderColor: "rgba(47,158,110,0.3)", color: T.blue }
               : {},
           }}
         >
@@ -254,7 +256,7 @@ function PaginationBar({
                   fontWeight: page === pageNum ? 700 : 400,
                   color: page === pageNum ? T.blue : T.muted,
                   background: page === pageNum ? T.bluePale : "none",
-                  border: `1px solid ${page === pageNum ? "rgba(37,99,235,0.25)" : T.border}`,
+                  border: `1px solid ${page === pageNum ? "rgba(47,158,110,0.25)" : T.border}`,
                   borderRadius: "8px",
                   width: 36,
                   height: 36,
@@ -262,7 +264,7 @@ function PaginationBar({
                   transition: "all 0.15s",
                   "&:hover":
                     page !== pageNum
-                      ? { borderColor: "rgba(37,99,235,0.3)", color: T.blue }
+                      ? { borderColor: "rgba(47,158,110,0.3)", color: T.blue }
                       : {},
                 }}
               >
@@ -292,7 +294,7 @@ function PaginationBar({
             cursor: hasNext ? "pointer" : "default",
             transition: "all 0.15s",
             "&:hover": hasNext
-              ? { borderColor: "rgba(37,99,235,0.3)", color: T.blue }
+              ? { borderColor: "rgba(47,158,110,0.3)", color: T.blue }
               : {},
           }}
         >
@@ -415,10 +417,9 @@ export function BlogPageClient({
       {/* ── Header ──────────────────────────────────────────────── */}
       <Box
         sx={{
-          background: T.bg,
-          borderBottom: `1px solid ${T.border}`,
-          pt: { xs: 10, md: 14 },
-          pb: 4,
+          background: T.page,
+          pt: { xs: 12, md: 16 },
+          pb: { xs: 3, md: 4 },
         }}
       >
         <Container maxWidth="lg">
@@ -427,30 +428,20 @@ export function BlogPageClient({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
-            <Typography
-              component="h1"
-              sx={{
-                fontFamily: SANS,
-                fontSize: { xs: "2rem", md: "2.5rem" },
-                fontWeight: 800,
-                color: T.text,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.1,
-              }}
-            >
-              Blog
-            </Typography>
-            <Typography
-              sx={{
-                fontFamily: SANS,
-                fontSize: "0.9375rem",
-                color: T.muted,
-                mt: 0.75,
-              }}
-            >
-              Insights, guides, and ideas for founders.
-            </Typography>
+            <Box sx={{ textAlign: "center", maxWidth: 680, mx: "auto" }}>
+              <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: T.blue, mb: 1.5 }}>BLOG</Typography>
+              <Typography
+                component="h1"
+                sx={{ fontFamily: SANS, fontSize: { xs: "2rem", md: "2.8rem" }, fontWeight: 700, color: T.text, letterSpacing: "-0.025em", lineHeight: 1.1 }}
+              >
+                Finance, explained for founders.
+              </Typography>
+              <Typography sx={{ fontFamily: SANS, fontSize: { xs: 15, md: 17 }, color: T.muted, mt: 2, lineHeight: 1.6 }}>
+                Practical guides on ROAS, margins, cash and fundraising, with real examples you can use this week.
+              </Typography>
+            </Box>
 
+            <Box sx={{ maxWidth: 560, mx: "auto", "& > *": { mx: "auto" }, display: "flex", flexDirection: "column", alignItems: "center" }}>
             {/* Search */}
             <SearchInput value={localSearch} onChange={handleSearch} />
 
@@ -460,6 +451,7 @@ export function BlogPageClient({
               activeCategory={activeCategory}
               onSelect={handleCategorySelect}
             />
+            </Box>
           </motion.div>
         </Container>
       </Box>
@@ -502,7 +494,7 @@ export function BlogPageClient({
                       sx={{
                         position: "absolute",
                         inset: 0,
-                        background: `linear-gradient(90deg, transparent 0%, rgba(37,99,235,0.04) 50%, transparent 100%)`,
+                        background: `linear-gradient(90deg, transparent 0%, rgba(47,158,110,0.04) 50%, transparent 100%)`,
                         backgroundSize: "200% 100%",
                         animation: "shimmer 1.5s linear infinite",
                         "@keyframes shimmer": {

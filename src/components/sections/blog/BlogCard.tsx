@@ -7,14 +7,14 @@ import { AccessTime as TimeIcon } from "@mui/icons-material"
 
 const T = {
   bg: "#FFFFFF",
-  bgPage: "#F9FAFB",
-  ink: "#111118",
-  inkMuted: "#6B6B80",
+  bgPage: "#f5f7fb",
+  ink: "#1b2b42",
+  inkMuted: "#4a5568",
   inkFaint: "#A0A0B0",
   border: "rgba(10,10,20,0.07)",
-  blue: "#2563EB",
-  bluePale: "#EFF6FF",
-  blueDim: "rgba(37,99,235,0.06)",
+  blue: "#2F9E6E",
+  bluePale: "#E9F6F0",
+  blueDim: "rgba(47,158,110,0.06)",
 }
 
 const SANS = '"DM Sans", system-ui, sans-serif'
@@ -68,8 +68,8 @@ export function BlogCard({ post, index = 0, variant = "default" }: Props) {
             border: `1px solid ${T.border}`,
             transition: "border-color 0.25s ease, box-shadow 0.25s ease",
             "&:hover": {
-              borderColor: "rgba(37,99,235,0.22)",
-              boxShadow: "0 6px 32px rgba(37,99,235,0.09)",
+              borderColor: "rgba(47,158,110,0.22)",
+              boxShadow: "0 6px 32px rgba(47,158,110,0.09)",
               "& .card-img": { transform: "scale(1.04)" },
               "& .card-title": { color: T.blue },
             },
@@ -211,7 +211,7 @@ export function BlogCard({ post, index = 0, variant = "default" }: Props) {
                       py: 0.25,
                       borderRadius: "100px",
                       background: T.blueDim,
-                      border: "1px solid rgba(37,99,235,0.12)",
+                      border: "1px solid rgba(47,158,110,0.12)",
                     }}
                   >
                     <Typography

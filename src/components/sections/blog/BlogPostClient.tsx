@@ -7,18 +7,19 @@ import {
 } from "@mui/icons-material";
 import { motion, useScroll, useSpring } from "framer-motion";
 import Link from "next/link";
+import { LOCAL_POSTS } from "@/content/blog/posts";
 
 const T = {
   bg: "#FFFFFF",
-  bgPage: "#F9FAFB",
-  ink: "#111118",
+  bgPage: "#f5f7fb",
+  ink: "#1b2b42",
   inkMid: "#2E2E40",
-  inkMuted: "#6B6B80",
+  inkMuted: "#4a5568",
   inkFaint: "#A0A0B0",
   border: "rgba(10,10,20,0.07)",
-  blue: "#2563EB",
-  bluePale: "#EFF6FF",
-  blueDim: "rgba(37,99,235,0.07)",
+  blue: "#2F9E6E",
+  bluePale: "#E9F6F0",
+  blueDim: "rgba(47,158,110,0.07)",
 };
 
 const SANS = '"DM Sans", system-ui, sans-serif';
@@ -113,7 +114,7 @@ export function BlogPostClient({ post }: Props) {
               fontSize: "0.875rem",
               color: T.blue,
               textDecoration: "none",
-              border: `1px solid rgba(37,99,235,0.2)`,
+              border: `1px solid rgba(47,158,110,0.2)`,
               borderRadius: "8px",
               px: 2,
               py: 1,
@@ -291,7 +292,7 @@ export function BlogPostClient({ post }: Props) {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        border: `1px solid rgba(37,99,235,0.15)`,
+                        border: `1px solid rgba(47,158,110,0.15)`,
                       }}
                     >
                       <Typography
@@ -358,7 +359,7 @@ export function BlogPostClient({ post }: Props) {
                         py: 0.25,
                         borderRadius: "100px",
                         background: T.blueDim,
-                        border: "1px solid rgba(37,99,235,0.12)",
+                        border: "1px solid rgba(47,158,110,0.12)",
                       }}
                     >
                       <Typography
@@ -496,6 +497,65 @@ export function BlogPostClient({ post }: Props) {
             />
           </motion.div>
 
+          {/* ── Next step ─────────────────────────────────────── */}
+          {(() => {
+            const calc =
+              post.slug === "break-even-roas"
+                ? { href: "/calculators/break-even-roas", label: "Try the ROAS calculator" }
+                : post.slug === "profit-per-order"
+                  ? { href: "/calculators/margins", label: "Try the profit calculator" }
+                  : { href: "/calculators", label: "Try a free calculator" };
+            return (
+              <Box sx={{ mt: 8, borderRadius: "20px", background: "#1b2b42", color: "#fff", p: { xs: 3.5, md: 5 } }}>
+                <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: "#3EBE86", mb: 1.5 }}>NEXT STEP</Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: { xs: 22, md: 26 }, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2 }}>
+                  See these numbers for your own brand.
+                </Typography>
+                <Typography sx={{ fontFamily: SANS, fontSize: 15.5, color: "rgba(255,255,255,0.75)", mt: 1.25, lineHeight: 1.6 }}>
+                  Run a quick check now, or book a free call and we&apos;ll set up a daily P&amp;L that tracks it for you.
+                </Typography>
+                <Box sx={{ display: "flex", gap: 1.5, flexWrap: "wrap", mt: 3 }}>
+                  <Box component={Link} href={calc.href} sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 600, textDecoration: "none", borderRadius: "10px", px: 3, py: 1.25, background: "#fff", color: "#1b2b42", "&:hover": { background: "#e8eef5" } }}>
+                    {calc.label} →
+                  </Box>
+                  <Box component={Link} href="/book-consultation" sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 600, textDecoration: "none", borderRadius: "10px", px: 3, py: 1.25, color: "#fff", border: "1px solid rgba(255,255,255,0.3)", "&:hover": { borderColor: "#fff" } }}>
+                    Book a Free Call
+                  </Box>
+                </Box>
+              </Box>
+            );
+          })()}
+
+          {/* ── Related ───────────────────────────────────────── */}
+          {LOCAL_POSTS.filter((p) => p.slug !== post.slug).length > 0 && (
+            <Box sx={{ mt: 6 }}>
+              <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: T.blue, mb: 2 }}>KEEP READING</Typography>
+              {LOCAL_POSTS.filter((p) => p.slug !== post.slug)
+                .slice(0, 2)
+                .map((p) => (
+                  <Box
+                    key={p.slug}
+                    component={Link}
+                    href={`/blog/${p.slug}`}
+                    sx={{
+                      display: "block",
+                      textDecoration: "none",
+                      border: `1px solid ${T.border}`,
+                      borderRadius: "16px",
+                      p: 3,
+                      mb: 1.5,
+                      transition: "all .25s ease",
+                      "&:hover": { borderColor: T.blue, transform: "translateY(-2px)" },
+                    }}
+                  >
+                    <Typography sx={{ fontFamily: SANS, fontSize: 18, fontWeight: 700, color: T.ink, letterSpacing: "-0.01em" }}>{p.title}</Typography>
+                    {p.excerpt && <Typography sx={{ fontFamily: SANS, fontSize: 14.5, color: T.inkMuted, mt: 0.75, lineHeight: 1.55 }}>{p.excerpt}</Typography>}
+                    <Typography sx={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: T.blue, mt: 1.5 }}>Read article →</Typography>
+                  </Box>
+                ))}
+            </Box>
+          )}
+
           {/* ── Article footer ─────────────────────────────────── */}
           <Box
             sx={{
@@ -516,7 +576,7 @@ export function BlogPostClient({ post }: Props) {
                   py: "6px",
                   borderRadius: "100px",
                   background: T.blueDim,
-                  border: `1px solid rgba(37,99,235,0.18)`,
+                  border: `1px solid rgba(47,158,110,0.18)`,
                 }}
               >
                 <Typography

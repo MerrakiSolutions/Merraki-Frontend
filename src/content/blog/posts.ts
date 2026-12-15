@@ -114,7 +114,6 @@ export const LOCAL_POSTS: BlogPostForPage[] = [
 
 <p>If profit per order doesn't cover fixed costs per order, that is the first thing to fix before you spend more on growth.</p>
 
-<p><em>Want to check your own margins? Try our <a href="/calculators">free calculators</a>, or <a href="/book-consultation">book a call</a> and we will help you set up a daily P&amp;L for your brand.</em></p>
 `,
   },
   {
@@ -202,7 +201,6 @@ export const LOCAL_POSTS: BlogPostForPage[] = [
 
 <p>If your blended ROAS is below break-even, scaling ad spend will scale your losses. Fix the margin or the campaigns first, then scale.</p>
 
-<p><em>Want a quick check? Try our <a href="/calculators">free calculators</a>, or <a href="/book-consultation">book a call</a> and we will help you build a daily view of profit per order.</em></p>
 `,
   },
 ];
