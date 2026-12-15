@@ -6,6 +6,7 @@ import { PageWrapper } from "@/components/layout/PageWrapper/PageWrapper";
 import { generateOrganizationSchema } from "@/lib/utils/metadata";
 import { StructuredData } from "@/components/ui/StructuredData/StructuredData";
 import WhatsAppWidget from "@/components/ui/WhatsAppWidget";
+import { Cursor } from "@/components/layout/Cursor/Cursor";
 import { ClientShell } from "@/components/layout/ClientShell/ClientShell";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -121,6 +122,7 @@ export default function RootLayout({
 
           <SiteExtras>
             <ClientShell />
+            <Cursor />
             <WhatsAppWidget />
           </SiteExtras>
         </Providers>
