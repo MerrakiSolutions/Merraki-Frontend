@@ -64,7 +64,7 @@ export function BookConsultationClient() {
             Let&apos;s talk about your numbers
           </Typography>
           <Typography sx={{ fontFamily: SANS, fontSize: { xs: 16, md: 18 }, lineHeight: 1.65, color: INK, mb: 4 }}>
-            A free 30-minute call with Parag. Bring your questions on profit, cash, fundraising or your
+            A free 30-minute call with a Merraki finance expert. Bring your questions on profit, cash, fundraising or your
             financial model, and leave with clear next steps.
           </Typography>
 

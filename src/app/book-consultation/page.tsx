@@ -4,7 +4,7 @@ import { BookConsultationClient } from '@/components/sections/consultation/BookC
 export const metadata: Metadata = {
   title: 'Book a Free Call',
   description:
-    'Book a free 30-minute call with Parag Bhutani. For ecommerce and D2C brands and SaaS companies: profit, cash, fundraising and financial models.',
+    'Book a free 30-minute call with a Merraki finance expert. For ecommerce and D2C brands and SaaS companies: profit, cash, fundraising and financial models.',
 };
 
 export default function BookConsultationPage() {
