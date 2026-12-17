@@ -61,7 +61,7 @@ const PLANS = [
 ];
 
 const PROJECTS: { title: string; price: string; text: string; fixed?: boolean }[] = [
-  { title: "Profit Leak Audit", price: "$499", text: "In 7 days we show where your margin leaks. Counts toward your Daily P&L setup.", fixed: true },
+  { title: "Profit Leak Audit", price: "$499", text: "Where your margin leaks, in 7 days. Counts toward a P&L setup.", fixed: true },
   { title: "Daily P&L setup", price: "$1,299", text: "We build your daily P&L once. Your team runs it from there." },
   { title: "Financial model", price: "$1,499", text: "A 3-year model for fundraising or planning, with scenarios." },
   { title: "Valuation", price: "$999", text: "What your business is worth, with a clear report behind it." },
