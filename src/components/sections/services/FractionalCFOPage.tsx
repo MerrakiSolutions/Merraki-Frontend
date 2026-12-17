@@ -4,6 +4,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { keyframes } from "@mui/system";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CaseStudies, HOT_TUB_RETAILER, PET_BRAND } from "./CaseStudies";
 
 const SANS = `"DM Sans", system-ui, sans-serif`;
 const NAVY = "#1b2b42";
@@ -296,8 +297,10 @@ export default function FractionalCFOPage() {
         </Box>
       </Box>
 
+      <CaseStudies title="Finance work behind real brands." cases={[HOT_TUB_RETAILER, PET_BRAND]} />
+
       {/* FAQ */}
-      <Box sx={{ background: "#f5f7fb", px: { xs: 2.5, md: 4 }, py: { xs: 8, md: 11 } }}>
+      <Box sx={{ px: { xs: 2.5, md: 4 }, py: { xs: 8, md: 11 } }}>
         <Box sx={{ maxWidth: 760, mx: "auto" }}>
           <Box sx={{ textAlign: "center", mb: { xs: 3, md: 4 } }}>
             <Kicker>QUESTIONS</Kicker>

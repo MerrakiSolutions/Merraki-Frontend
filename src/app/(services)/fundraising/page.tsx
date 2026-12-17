@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import ServiceTemplate from "@/components/sections/services/ServiceTemplate";
 import { FUNDRAISING } from "@/components/sections/services/serviceContent";
+import { pageMeta } from "@/lib/utils/pageMeta";
 
-export const metadata: Metadata = {
-  title: "Fundraising Support",
-  description: " Financial Model, Valuation and Pitch Deck:Investor-ready financial models, valuations and pitch decks for pre-seed and seed ecommerce and SaaS founders.",
-};
+export const metadata: Metadata = pageMeta(
+  "Fundraising Support",
+  "Investor-ready financial models, valuations and pitch decks for pre-seed and seed ecommerce and SaaS founders.",
+  "/fundraising",
+);
 
 export default function Page() {
   return <ServiceTemplate c={FUNDRAISING} />;

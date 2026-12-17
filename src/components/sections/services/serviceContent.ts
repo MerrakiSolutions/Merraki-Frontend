@@ -1,3 +1,4 @@
+import { PET_BRAND } from "./CaseStudies";
 import type { ServiceContent } from "./ServiceTemplate";
 
 export const DAILY_PNL: ServiceContent = {
@@ -5,7 +6,7 @@ export const DAILY_PNL: ServiceContent = {
   title: "Know your profit every morning, not at month end.",
   intro:
     "Your store, marketplaces, ads and product costs in one P&L that updates daily. See what's actually left after every fee, discount and return.",
-  priceLine: "Setup from $1,299 · Included in every monthly plan",
+  priceLine: "Start with a $499 Profit Leak Audit · Setup from $1,299 · Included in every monthly plan",
   features: {
     kicker: "WHAT YOU SEE",
     title: "Every number that decides your profit",
@@ -47,6 +48,10 @@ export const DAILY_PNL: ServiceContent = {
       },
     ],
   },
+  cases: {
+    title: "Numbers that match the books.",
+    items: [PET_BRAND],
+  },
   faqs: [
     {
       q: "Which platforms can you include?",
@@ -59,6 +64,10 @@ export const DAILY_PNL: ServiceContent = {
     {
       q: "Will it match my accounting?",
       a: "Yes. We check it against your books so the daily numbers and your accountant's numbers agree.",
+    },
+    {
+      q: "Can we start smaller?",
+      a: "Yes, with a Profit Leak Audit, for brands doing about $30k a month or more. In 7 days we go through your store, marketplace, ad and cost data and show where margin is leaking: fees, discounts, returns, shipping and ad spend that doesn't pay back. It's $499, and the full fee counts toward your Daily P&L setup if you start within 30 days. If we don't find a leak worth more than $499 a month, you get your money back.",
     },
     {
       q: "Setup or monthly plan: which should I pick?",

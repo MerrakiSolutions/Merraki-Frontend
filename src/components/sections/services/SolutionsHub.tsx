@@ -83,6 +83,7 @@ const TRACKS: Record<"ecommerce" | "saas", { label: string; groups: Group[] }> =
 
 const SERVICES = [
   { title: "Fractional CFO", text: "Your monthly finance partner.", price: "from $1,199 / month", href: "/fractional-cfo" },
+  { title: "Profit Leak Audit", text: "Where your margin leaks, in 7 days.", price: "$499 fixed", href: "/daily-pnl" },
   { title: "Daily P&L setup", text: "Built once, run by your team.", price: "from $1,299", href: "/daily-pnl" },
   { title: "Financial model", text: "3 years, with scenarios.", price: "from $1,499", href: "/fundraising" },
   { title: "Valuation", text: "What your business is worth.", price: "from $999", href: "/fundraising" },
@@ -176,7 +177,7 @@ export default function SolutionsHub() {
           <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", color: GREEN, whiteSpace: "nowrap" }}>ALL SERVICES</Typography>
           <Box sx={{ flex: 1, height: "1px", background: "#dfe5ee" }} />
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(5, minmax(0,1fr))" }, gap: 2 }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, minmax(0,1fr))" }, gap: 2 }}>
           {SERVICES.map((s) => (
             <Box
               key={s.title}

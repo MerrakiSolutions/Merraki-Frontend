@@ -31,10 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.excerpt ?? "",
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
+      url: `/blog/${slug}`,
+      siteName: "Merraki Solutions",
       title: post.seoTitle ?? post.title,
       description: post.seoDescription ?? post.excerpt ?? "",
-      images: post.coverImage ? [{ url: post.coverImage }] : [],
+      images: [{ url: post.coverImage ?? "/og-image.jpg", width: 1200, height: 630 }],
       type: "article",
       publishedTime: post.publishedAt ?? undefined,
     },
@@ -42,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.seoTitle ?? post.title,
       description: post.seoDescription ?? post.excerpt ?? "",
-      images: post.coverImage ? [post.coverImage] : [],
+      images: [post.coverImage ?? "/og-image.jpg"],
     },
   };
 }

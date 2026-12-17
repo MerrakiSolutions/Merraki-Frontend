@@ -35,6 +35,9 @@ const PAGE = `<!doctype html>
 </html>`;
 
 export function proxy() {
+  // Preview deployments show the real site so changes can be reviewed while
+  // the live site stays closed.
+  if (process.env.VERCEL_ENV === "preview") return NextResponse.next();
   return new NextResponse(PAGE, {
     status: 503,
     headers: {

@@ -60,7 +60,8 @@ const PLANS = [
   },
 ];
 
-const PROJECTS = [
+const PROJECTS: { title: string; price: string; text: string; fixed?: boolean }[] = [
+  { title: "Profit Leak Audit", price: "$499", text: "In 7 days we show where your margin leaks. Counts toward your Daily P&L setup.", fixed: true },
   { title: "Daily P&L setup", price: "$1,299", text: "We build your daily P&L once. Your team runs it from there." },
   { title: "Financial model", price: "$1,499", text: "A 3-year model for fundraising or planning, with scenarios." },
   { title: "Valuation", price: "$999", text: "What your business is worth, with a clear report behind it." },
@@ -171,26 +172,6 @@ export function PricingSection({ asPage = false }: { asPage?: boolean } = {}) {
                       "&:hover": { transform: "translateY(-6px)", boxShadow: "0 30px 60px rgba(27,43,66,0.18)" },
                     }}
                   >
-                    {p.popular && (
-                      <Box
-                        sx={{
-                          position: "absolute",
-                          top: -13,
-                          right: 24,
-                          background: MINT,
-                          color: NAVY,
-                          fontFamily: SANS,
-                          fontSize: 11,
-                          fontWeight: 700,
-                          letterSpacing: "0.12em",
-                          borderRadius: "999px",
-                          px: 1.5,
-                          py: 0.5,
-                        }}
-                      >
-                        MOST CHOSEN
-                      </Box>
-                    )}
 
                     <Box sx={{ display: "flex", alignItems: "baseline", gap: 1.5, mb: 1 }}>
                       <Typography sx={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, color: dark ? MINT : GREEN, letterSpacing: "0.1em" }}>
@@ -297,7 +278,7 @@ export function PricingSection({ asPage = false }: { asPage?: boolean } = {}) {
           <Box
             sx={{
               display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, minmax(0,1fr))" },
+              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(3, minmax(0,1fr))", lg: "repeat(5, minmax(0,1fr))" },
               gap: 2,
             }}
           >
@@ -321,9 +302,9 @@ export function PricingSection({ asPage = false }: { asPage?: boolean } = {}) {
                 <Typography sx={{ fontFamily: SANS, fontSize: 15, fontWeight: 700, color: NAVY, mb: 0.5 }}>{pr.title}</Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, lineHeight: 1.5, mb: 1.25, minHeight: { md: 58 } }}>{pr.text}</Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 13, color: INK, mb: 1.5 }}>
-                  from{" "}
+                  {pr.fixed ? "" : "from "}
                   <Box component="span" sx={{ fontSize: 17, fontWeight: 700, color: NAVY }}>{pr.price}</Box>
-                  {" "}one-time
+                  {pr.fixed ? " fixed" : " one-time"}
                 </Typography>
                 <Typography sx={{ fontFamily: SANS, fontSize: 14, fontWeight: 600, color: NAVY }}>
                   Book a call{" "}

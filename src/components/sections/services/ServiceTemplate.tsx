@@ -4,6 +4,7 @@ import { Box, Button, Typography } from "@mui/material";
 import { keyframes } from "@mui/system";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { type CaseStudy, CaseStudies } from "./CaseStudies";
 
 const SANS = `"DM Sans", system-ui, sans-serif`;
 const NAVY = "#1b2b42";
@@ -22,6 +23,7 @@ export type ServiceContent = {
   features: { kicker: string; title: string; items: [string, string][] };
   steps: { kicker: string; title: string; items: { label: string; title: string; text: string }[] };
   offers: { kicker: string; title: string; items: { name: string; price: string; suffix?: string; text: string; points: string[]; dark?: boolean }[] };
+  cases?: { title: string; items: CaseStudy[] };
   faqs: { q: string; a: string }[];
   cta: string;
 };
@@ -212,8 +214,10 @@ export default function ServiceTemplate({ c }: { c: ServiceContent }) {
         </Box>
       </Box>
 
+      {c.cases && <CaseStudies title={c.cases.title} cases={c.cases.items} />}
+
       {/* FAQ */}
-      <Box sx={{ background: "#f5f7fb", px: { xs: 2.5, md: 4 }, py: { xs: 8, md: 11 } }}>
+      <Box sx={{ background: c.cases ? "#fff" : "#f5f7fb", px: { xs: 2.5, md: 4 }, py: { xs: 8, md: 11 } }}>
         <Box sx={{ maxWidth: 760, mx: "auto" }}>
           <Box sx={{ textAlign: "center", mb: { xs: 3, md: 4 } }}>
             <Kicker>QUESTIONS</Kicker>

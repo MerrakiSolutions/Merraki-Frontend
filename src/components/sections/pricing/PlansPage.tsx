@@ -27,7 +27,7 @@ const ROWS: { label: string; v: [Cell, Cell, Cell] }[] = [
 const FAQS = [
   { q: "Is there a minimum commitment?", a: "No. Plans run month to month. Pay yearly and you save 20%." },
   { q: "Can I change plans later?", a: "Yes. Move up when you're planning stock, hires or a raise, or step down when things are steady." },
-  { q: "Can I start with a one-time project?", a: "Yes. You can start with a daily P&L setup, a financial model, a valuation or a pitch deck, and move to a monthly plan later." },
+  { q: "Can I start with a one-time project?", a: "Yes. You can start with a daily P&L setup, a financial model, a valuation or a pitch deck, and move to a monthly plan later. Ecommerce brands doing about $30k a month or more can also start with a $499 Profit Leak Audit: in 7 days we show where margin is leaking, the full fee counts toward a Daily P&L setup started within 30 days, and if we don't find a leak worth more than $499 a month, you get your money back." },
   { q: "What currency are the prices in?", a: "US dollars. The final price depends on your business size and how many platforms you sell on. We confirm it on the free call." },
 ];
 
