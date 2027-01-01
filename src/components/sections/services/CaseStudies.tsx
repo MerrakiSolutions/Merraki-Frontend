@@ -19,7 +19,7 @@ export type CaseStudy = {
 // what the business is, not who it is.
 export const PET_BRAND: CaseStudy = {
   tag: "MARKETPLACE P&L",
-  brand: "Multi-brand pet products company selling on Amazon, Flipkart and quick commerce",
+  brand: "Multi-brand pet products company selling on Amazon and other marketplaces",
   problem:
     "Sales, ads, fees and tax sat in separate marketplace reports across several tax registrations, and the numbers never matched the accounting ledger.",
   built:
